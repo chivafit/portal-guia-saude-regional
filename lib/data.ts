@@ -743,7 +743,7 @@ const vettedLocalOrganizations: Organization[] = [
   { slug: "farmelhor-centro-piumhi", name: "FarMelhor Centro", aliases: ["Farmarília", "Farmácia Pereira Garcia", "Drogaria FarMelhor Farmarília"], category: "Farmácia", city: "Piumhi", address: "Rua Padre Abel, 163, Centro", phone: "(37) 99862-5112", whatsapp: "https://wa.me/5537998625112", summary: "", publicSummary: "Unidade FarMelhor no Centro de Piumhi, com atendimento presencial e pedidos por delivery.", services: ["Medicamentos", "Produtos de saúde", "Delivery"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://unidades.franquiafarmelhor.com.br/farmelhor-centro-piumhi-mg-73447", website: "https://unidades.franquiafarmelhor.com.br/farmelhor-centro-piumhi-mg-73447" },
   { slug: "drogamelo-piumhi", name: "Drogamelo", aliases: ["Drogamelo II", "Farmácia Drogamelo"], category: "Farmácia de manipulação", city: "Piumhi", address: "Praça Guia Lopes, 352, Centro", phone: "", summary: "", publicSummary: "Farmácia de manipulação com unidade identificada no Centro de Piumhi.", services: ["Manipulação de fórmulas", "Medicamentos", "Produtos farmacêuticos"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://cnpj.biz/20106498000189" },
   { slug: "drogarias-ultrapopular-piumhi", name: "Drogarias Ultrapopular", aliases: ["Drogaria Ultra Popular", "Drogaria Melo Coelho"], category: "Farmácia", city: "Piumhi", address: "Rua Padre Abel, 207, Centro", phone: "", summary: "", publicSummary: "Unidade das Drogarias Ultrapopular no Centro de Piumhi.", services: ["Medicamentos", "Produtos de saúde", "Perfumaria"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://www.econodata.com.br/consulta-empresa/08049349000120-drogaria-melo-coelho-ltda" },
-  { slug: "poupa-minas-piumhi", name: "Poupa Minas", aliases: ["Drogaria Stefany Oliveira", "Drogaria Stefany Oliveira Ltda", "Márcia Maria Lopes"], category: "Farmácia", city: "Piumhi", address: "Rua Padre Abel, 750, Centro", phone: "(37) 3412-0467", summary: "", publicSummary: "Farmácia com unidade identificada no Centro de Piumhi.", services: ["Medicamentos", "Produtos de saúde", "Perfumaria"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://www.solutudo.com.br/empresas/mg/piumhi/farmacias/drogaria-stefany-oliveira-ltda-625683" },
+  { slug: "poupa-minas-piumhi", name: "Poupa Minas", aliases: ["Drogaria Stefany Oliveira", "Drogaria Stefany Oliveira Ltda"], category: "Farmácia", city: "Piumhi", address: "Rua Padre Abel, 750, Centro", phone: "(37) 3412-0467", summary: "", publicSummary: "Farmácia com unidade identificada no Centro de Piumhi.", services: ["Medicamentos", "Produtos de saúde", "Perfumaria"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://www.solutudo.com.br/empresas/mg/piumhi/farmacias/drogaria-stefany-oliveira-ltda-625683" },
   { slug: "farmalucas-piumhi", name: "Farmalucas", aliases: ["Farmácia Faria", "Farmácia Faria Júlio", "Farmacia Faria Julio Ltda"], category: "Farmácia", city: "Piumhi", address: "Rua Severo Veloso, 1070, sala 02, Nova Esperança", phone: "", summary: "", publicSummary: "Farmácia com unidade identificada no bairro Nova Esperança, em Piumhi.", services: ["Medicamentos", "Produtos de saúde", "Perfumaria"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://cnpj.biz/15401481000114" },
   { slug: "drogamais-piumhi", name: "Drogamais", aliases: ["Drogaria Neves e Almeida", "Drogaria Neves e Almeida Ltda"], category: "Farmácia", city: "Piumhi", address: "Rua Severo Veloso, 1127, Nova Esperança", phone: "(37) 3412-1222", whatsapp: "https://wa.me/553734121222", summary: "", publicSummary: "Farmácia com unidade e contato público identificados no bairro Nova Esperança, em Piumhi.", services: ["Medicamentos", "Produtos de saúde", "Perfumaria"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://casadosdados.com.br/solucao/cnpj/drogaria-neves-e-almeida-ltda-29283051000150" },
   { slug: "biomagistral-farmaceutica-piumhi", name: "Biomagistral Farmacêutica", aliases: ["Biomagistral", "Matos Almeida Farmácia de Manipulação"], category: "Farmácia de manipulação", city: "Piumhi", address: "Praça Francisco Campos, 210, salas 218 e 228, Centro", phone: "(37) 99911-3532", whatsapp: "https://wa.me/5537999113532", summary: "", publicSummary: "Farmácia de manipulação com unidade identificada no Centro de Piumhi.", services: ["Manipulação de fórmulas", "Medicamentos", "Homeopatia"], logoUrl: "/placeholders/pharmacy-logo.svg", coverImageUrl: "/placeholders/clinic-cover.svg", source: "https://www.econodata.com.br/consulta-empresa/60624755000199-matos-almeida-farmacia-de-manipulacao-ltda" },
@@ -1144,7 +1144,6 @@ export const magazineEditions: MagazineEdition[] = [
       "uso-consciente-de-medicamentos",
     ],
     coverUrl: "/revista/capas/2025.webp",
-    pdfUrl: "/revista/guia-saude-piumhi-2025.pdf",
     flipbook: { dir: "/revista/flip-2025", pages: 74 },
   },
   {
@@ -1161,7 +1160,6 @@ export const magazineEditions: MagazineEdition[] = [
       "implantodontia-reabilitacao-oral",
     ],
     coverUrl: "/revista/capas/destaque-piumhi.webp",
-    pdfUrl: "/revista/destaque-piumhi-saude.pdf",
     flipbook: { dir: "/revista/destaque-piumhi", pages: 70 },
   },
   {
@@ -1173,7 +1171,6 @@ export const magazineEditions: MagazineEdition[] = [
     editorial: "A edição de 2023 destaca a atuação da Dra. Mírian Sansoni e apresenta profissionais, clínicas e serviços de saúde da região.",
     featured: false,
     coverUrl: "/revista/capas/2023.webp",
-    pdfUrl: "/revista/guia-saude-piumhi-2023.pdf",
     flipbook: { dir: "/revista/flip-2023", pages: 70 },
   },
   {
@@ -1185,7 +1182,6 @@ export const magazineEditions: MagazineEdition[] = [
     editorial: "Uma edição especial que celebra 10 anos de história da Guia Saúde e reúne conteúdos sobre ortopedia, tratamentos e bem-estar regional.",
     featured: false,
     coverUrl: "/revista/capas/2022.webp",
-    pdfUrl: "/revista/guia-saude-piumhi-2022.pdf",
     flipbook: { dir: "/revista/flip-2022", pages: 70 },
   },
   {
@@ -1197,7 +1193,6 @@ export const magazineEditions: MagazineEdition[] = [
     editorial: "A edição de 2021 apresenta o PHD Hospital Dia e profissionais que contribuíram para ampliar o cuidado especializado em Piumhi e região.",
     featured: false,
     coverUrl: "/revista/capas/2021.webp",
-    pdfUrl: "/revista/guia-saude-piumhi-2021.pdf",
     flipbook: { dir: "/revista/flip-2021", pages: 70 },
   },
   {

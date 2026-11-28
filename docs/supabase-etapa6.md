@@ -79,17 +79,21 @@ coerência com `featured`). Nenhum contrato, plano ou valor foi inventado:
 - Políticas `admin_manage` com `(select auth.jwt())` (mesma regra, via `ALTER POLICY`).
 - 5 índices em FKs.
 
-## Pendências reais (não resolvidas por decisão de segurança)
-1. **PDFs da revista**: `pdfUrl` de 5 edições (2021–2025) em `lib/data.ts`
-   aponta para arquivos que não existem em `public/revista/` e dão 404 também em
-   produção. O portal usa o flipbook (`flipbook.dir`), então nada quebra na tela,
-   mas os links de PDF são inválidos. Decidir: subir os PDFs ou remover `pdfUrl`.
-2. **14ª edição** sem capa e sem mídia (em produção, lançamento em 07/11/2026).
-3. **Privacidade**: `poupa-minas-piumhi` tem como alias o nome de uma pessoa física
-   (provável razão social, já pública no portal). Revisão editorial recomendada
-   antes de publicar.
-4. **Advisor `multiple_permissive_policies`** (WARN): exige separar `admin_manage`
-   em políticas por comando (DROP/CREATE). Não foi feito para não ter alteração
-   destrutiva; impacto nulo com o volume atual.
+## Pendências e decisões aplicadas
+
+Migration `20261128194000_etapa6_pending_decisions` + ajuste em `lib/data.ts`:
+
+1. **PDFs da revista (404)**: removidos os `pdfUrl` das edições 9ª a 13ª
+   (2021–2025) no código e no banco (`media_url` e `public_edition.pdfUrl`).
+   Os 10 flipbooks foram mantidos; nenhum arquivo foi excluído. A contagem de
+   "edições digitalizadas" em `/anuncie` não muda (todas têm flipbook).
+2. **14ª edição**: preservada sem capa e sem PDF até os materiais existirem.
+3. **Privacidade (Poupa Minas)**: removido o nome de pessoa física dos apelidos
+   de busca no código e no banco (coluna `aliases` e `public_record`). Ficaram
+   apenas as razões sociais da empresa. Busca confirmada: o nome não aparece mais
+   em nenhuma tabela nem no repositório.
+4. **Advisor `multiple_permissive_policies`** (WARN, desempenho): mantido. Não é
+   risco de segurança: uma política só libera leitura de registros publicados e a
+   outra só vale para administradores. Corrigir exigiria DROP/CREATE de políticas.
 5. **Publicação** (`published = true`) e troca do portal para ler do Supabase
    ficam para a etapa 7.
