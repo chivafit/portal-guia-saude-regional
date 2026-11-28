@@ -8511,3 +8511,77 @@ html body .gs-utility-card{scroll-margin-top:calc(110px + env(safe-area-inset-to
 html body :is(.gs-utility,.native-specialties-screen,.cs-page) :is(a,button,input,select,summary):focus-visible{outline:2px solid #3459D6;outline-offset:3px}
 @media(max-width:900px){html body main.gs-utility{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}}
 @media(prefers-reduced-motion:reduce){html body .sk{animation:none!important}html body .hm-cats a{transition:none!important}}
+
+/* ==========================================================================
+   Etapa 8 — Autenticação e áreas privadas (Design System Azul Digital)
+   Azul #3459D6 · Azul escuro #192D49 · Fundo #F6F8FC · Azul claro #E8EEFF · Texto 2º #52617A
+   ========================================================================== */
+.gs-auth{--auth-blue:#3459d6;--auth-navy:#192d49;--auth-bg:#f6f8fc;--auth-light:#e8eeff;--auth-muted:#52617a;--auth-line:#d8e0f0;
+  min-height:calc(100dvh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;
+  padding:40px 16px calc(120px + env(safe-area-inset-bottom));background:var(--auth-bg);color:var(--auth-navy);font-family:var(--gs-font-body)}
+.gs-auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--auth-line);border-radius:20px;padding:28px 24px;
+  box-shadow:0 8px 24px rgba(25,45,73,.06);display:flex;flex-direction:column;gap:20px}
+.gs-auth-card.is-wide{max-width:760px}
+.gs-auth-head{display:flex;flex-direction:column;gap:8px}
+.gs-auth-eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:var(--auth-blue);text-transform:uppercase}
+.gs-auth-head h1{margin:0;font-size:1.625rem;line-height:1.2;font-weight:700;color:var(--auth-navy)}
+.gs-auth-lead{margin:0;font-size:.9375rem;line-height:1.5;color:var(--auth-muted);overflow-wrap:anywhere}
+.gs-auth-form{display:flex;flex-direction:column;gap:16px}
+.gs-auth-field{display:flex;flex-direction:column;gap:6px}
+.gs-auth-field label{font-size:.875rem;font-weight:600;color:var(--auth-navy)}
+.gs-auth-field input,.gs-auth-field select,.gs-auth-field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--auth-line);border-radius:12px;
+  background:#fff;color:var(--auth-navy);font:inherit;font-size:1rem;transition:border-color .15s,box-shadow .15s}
+.gs-auth-field textarea{min-height:110px;resize:vertical}
+.gs-auth-field input:focus-visible,.gs-auth-field select:focus-visible,.gs-auth-field textarea:focus-visible{outline:none;border-color:var(--auth-blue);box-shadow:0 0 0 3px rgba(52,89,214,.22)}
+.gs-auth-field input[aria-invalid="true"]{border-color:#c2412d}
+.gs-auth-field small{font-size:.8125rem;line-height:1.4;color:var(--auth-muted)}
+.gs-auth-field small.is-error{color:#b3261e}
+.gs-auth-password{position:relative;display:flex}
+.gs-auth-password input{padding-right:52px}
+.gs-auth-password button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;
+  background:transparent;color:var(--auth-muted);cursor:pointer}
+.gs-auth-password button:hover{color:var(--auth-blue);background:var(--auth-light)}
+.gs-auth-password button:focus-visible{outline:2px solid var(--auth-blue);outline-offset:1px}
+.gs-auth-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:1px solid var(--auth-blue);border-radius:999px;
+  background:var(--auth-blue);color:#fff;font:inherit;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,box-shadow .15s}
+.gs-auth-button:hover{background:#2a4bbd}
+.gs-auth-button:focus-visible{outline:3px solid rgba(52,89,214,.35);outline-offset:2px}
+.gs-auth-button[disabled]{opacity:.7;cursor:progress}
+.gs-auth-button.is-secondary{background:#fff;color:var(--auth-blue)}
+.gs-auth-button.is-secondary:hover{background:var(--auth-light)}
+.gs-auth-link-button{min-height:44px;padding:8px 4px;border:0;background:none;color:var(--auth-blue);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gs-auth-link-button.is-danger{color:#b3261e}
+.gs-auth-link-button:focus-visible{outline:2px solid var(--auth-blue);outline-offset:2px;border-radius:6px}
+.gs-auth-spin{animation:gs-auth-spin .8s linear infinite}
+@keyframes gs-auth-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gs-auth-spin{animation:none}}
+.gs-auth-notice{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:12px;font-size:.9375rem;line-height:1.45}
+.gs-auth-notice.is-info{background:var(--auth-light);color:var(--auth-navy)}
+.gs-auth-notice.is-error{background:#fdecea;color:#8c1d18}
+.gs-auth-notice.is-success{background:#e7f6ee;color:#14532d}
+.gs-auth-loading{display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--auth-muted)}
+.gs-auth-links{margin:0;text-align:center;font-size:.9375rem}
+.gs-auth-links a,.gs-auth-small a,.gs-auth-foot a{color:var(--auth-blue);font-weight:600;text-underline-offset:3px}
+.gs-auth-small{margin:0;font-size:.875rem;line-height:1.5;color:var(--auth-muted)}
+.gs-auth-small code{padding:2px 6px;border-radius:6px;background:var(--auth-light);color:var(--auth-navy);font-size:.8125rem;word-break:break-all}
+.gs-auth-foot{margin:0;font-size:.875rem;color:var(--auth-muted)}
+.gs-auth-section{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid var(--auth-line)}
+.gs-auth-section h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.0625rem;font-weight:700;color:var(--auth-navy)}
+.gs-auth-row{display:flex;align-items:center;gap:12px}
+.gs-auth-row.is-wrap{flex-wrap:wrap}
+.gs-auth-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.gs-auth-chips li{padding:6px 12px;border-radius:999px;background:var(--auth-light);color:var(--auth-navy);font-size:.875rem;font-weight:600}
+.gs-auth-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--auth-light);color:var(--auth-navy);font-size:.8125rem;font-weight:600}
+.gs-auth-badge.is-ok,.gs-auth-badge.is-approved{background:#e7f6ee;color:#14532d}
+.gs-auth-badge.is-rejected{background:#fdecea;color:#8c1d18}
+.gs-auth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.gs-auth-grid li{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--auth-line);border-radius:14px;background:var(--auth-bg)}
+.gs-auth-grid li strong{font-size:.9375rem;color:var(--auth-navy)}
+.gs-auth-grid li small{font-size:.8125rem;color:var(--auth-muted)}
+.gs-auth-grid li a{font-size:.875rem;color:var(--auth-blue);font-weight:600}
+.gs-auth-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.gs-auth-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--auth-line);border-radius:12px;font-size:.9375rem}
+.gs-auth-list li small{flex-basis:100%;color:var(--auth-muted)}
+.gs-auth-steps{margin:0;padding-left:20px;color:var(--auth-muted);font-size:.9375rem;line-height:1.6}
+.gs-auth-qr{width:180px;height:180px;align-self:center;border:1px solid var(--auth-line);border-radius:12px;background:#fff;padding:8px}
+@media (max-width:480px){.gs-auth{padding-top:24px}.gs-auth-card{padding:22px 18px;border-radius:18px}.gs-auth-head h1{font-size:1.375rem}}

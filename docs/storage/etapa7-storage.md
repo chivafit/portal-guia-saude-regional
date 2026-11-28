@@ -224,3 +224,12 @@ O portal não depende do Storage hoje, então o rollback é só de dados:
    `public/professionals/` e rodar `npm run storage:migrate -- --apply --overwrite --only=professional-photos`.
 3. PDFs e capa da 14ª edição, quando existirem → `magazine-media`.
 4. Trocar o portal para consumir o Storage (via build) fica para etapa futura.
+
+## 12. Conclusão
+
+Etapa 7 concluída. PR #152 incorporado à `main` (merge `c4b737e`) e produção validada em READY:
+
+- 96 arquivos no Storage e 75 referências em `media_assets`;
+- portal público funcionando, com páginas principais em 200, imagens carregando e sitemap íntegro.
+
+A chave secreta usada na migração não foi reutilizada depois disso. A revogação continua pendente, no painel do Supabase (item 1 acima). A etapa 8 reaproveita os 6 buckets e acrescenta as políticas por papel (ver `docs/auth/etapa8-autenticacao.md`).

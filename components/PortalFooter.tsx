@@ -17,6 +17,7 @@ const legalLinks = [
   { label: "Política editorial", href: "/politica-editorial" },
   { label: "Correções", href: "/correcoes" },
   { label: "Contato", href: "mailto:rmproguia@gmail.com" },
+  { label: "Área restrita", href: "/login/" },
 ];
 
 /** Rodapé compacto do site: marca, links principais numa linha e, embaixo, os
