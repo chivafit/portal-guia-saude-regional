@@ -1,0 +1,242 @@
+{
+  "generatedAt": "2026-11-28T18:05:24.525Z",
+  "trackedFiles": 838,
+  "totalBytes": 86548821,
+  "byKind": {
+    "site-asset": {
+      "files": 48,
+      "bytes": 24429077
+    },
+    "organization-logo": {
+      "files": 1,
+      "bytes": 1525
+    },
+    "article-cover-unlinked": {
+      "files": 1,
+      "bytes": 3678
+    },
+    "article-cover": {
+      "files": 11,
+      "bytes": 1448900
+    },
+    "site-document": {
+      "files": 1,
+      "bytes": 9021
+    },
+    "placeholder": {
+      "files": 6,
+      "bytes": 3769
+    },
+    "podcast-image": {
+      "files": 21,
+      "bytes": 6587027
+    },
+    "podcast-image-unlinked": {
+      "files": 4,
+      "bytes": 810005
+    },
+    "professional-photo": {
+      "files": 53,
+      "bytes": 9238795
+    },
+    "magazine-cover": {
+      "files": 10,
+      "bytes": 510816
+    },
+    "magazine-flipbook-page": {
+      "files": 682,
+      "bytes": 43506208
+    }
+  },
+  "migrate": {
+    "files": 96,
+    "bytes": 17787063
+  },
+  "keepOnVercel": {
+    "files": 742,
+    "bytes": 68761758
+  },
+  "duplicates": [
+    {
+      "sha256": "47348bc896788ebaf24ef4d58ad5c58e92b86aad566d6de6c2d8fc30985b01a4",
+      "bytes": 37226,
+      "paths": [
+        "/app-icon-512.png",
+        "/app-icon-maskable-512.png"
+      ]
+    },
+    {
+      "sha256": "d78b19876958e5a53b3b8a8e6f27b11713ea8120ce14c3d6e6699a7e0ba6ed62",
+      "bytes": 610,
+      "paths": [
+        "/brand/guia-saude-wordmark-primary.svg",
+        "/brand/guia-saude-wordmark.svg"
+      ]
+    },
+    {
+      "sha256": "c82c199fc7f6cd0cfda8534e8b240688be0dbdc1b10321045ef0e23043ce2bd8",
+      "bytes": 33112,
+      "paths": [
+        "/revista/capas/2014.webp",
+        "/revista/flip-2014/page-001.webp"
+      ]
+    },
+    {
+      "sha256": "21aa845fcfc77746b988fc617edc5556bb639d352d837cb80c0666c2f9efe652",
+      "bytes": 55184,
+      "paths": [
+        "/revista/capas/2016.webp",
+        "/revista/flip-2016/page-001.webp"
+      ]
+    },
+    {
+      "sha256": "de146af6bfadb1f53b9df9f3a3590101d826a9a61d74d2c7bc668554a077e428",
+      "bytes": 43388,
+      "paths": [
+        "/revista/capas/destaque-piumhi.webp",
+        "/revista/destaque-piumhi/page-001.webp"
+      ]
+    }
+  ],
+  "orphans": [
+    {
+      "path": "/ads/banner-cidade.svg",
+      "bytes": 2289
+    },
+    {
+      "path": "/ads/banner-topo.svg",
+      "bytes": 2103
+    },
+    {
+      "path": "/ads/cidade-arcos.svg",
+      "bytes": 2258
+    },
+    {
+      "path": "/ads/cidade-bambui.svg",
+      "bytes": 2261
+    },
+    {
+      "path": "/ads/cidade-campo-belo.svg",
+      "bytes": 2260
+    },
+    {
+      "path": "/ads/cidade-capitolio.svg",
+      "bytes": 2266
+    },
+    {
+      "path": "/ads/cidade-formiga.svg",
+      "bytes": 2254
+    },
+    {
+      "path": "/ads/cidade-pimenta.svg",
+      "bytes": 2263
+    },
+    {
+      "path": "/ads/cidade-piumhi.svg",
+      "bytes": 2259
+    },
+    {
+      "path": "/ads/cidade-sao-roque-de-minas.svg",
+      "bytes": 2279
+    },
+    {
+      "path": "/ads/materia-patrocinada.svg",
+      "bytes": 2291
+    },
+    {
+      "path": "/ads/perfil-destaque.svg",
+      "bytes": 2288
+    },
+    {
+      "path": "/ads/podcast-apoiado.svg",
+      "bytes": 2280
+    },
+    {
+      "path": "/ads/revista-digital.svg",
+      "bytes": 2286
+    },
+    {
+      "path": "/brand/guia-saude-logo.svg",
+      "bytes": 905
+    },
+    {
+      "path": "/brand/guia-saude-wordmark-compact.svg",
+      "bytes": 437
+    },
+    {
+      "path": "/brand/guia-saude-wordmark-footer.svg",
+      "bytes": 625
+    },
+    {
+      "path": "/brand/guia-saude-wordmark-primary.svg",
+      "bytes": 610
+    },
+    {
+      "path": "/brand/guia-saude-wordmark.svg",
+      "bytes": 610
+    },
+    {
+      "path": "/file.svg",
+      "bytes": 391
+    },
+    {
+      "path": "/globe.svg",
+      "bytes": 1035
+    },
+    {
+      "path": "/guia-saude-mobile-home-real.png",
+      "bytes": 902252
+    },
+    {
+      "path": "/guia-saude-mobile-profile-real.png",
+      "bytes": 660906
+    },
+    {
+      "path": "/guia-saude-mobile-specialties-real.png",
+      "bytes": 2410764
+    },
+    {
+      "path": "/media-kit-guia-saude.pdf",
+      "bytes": 9021
+    },
+    {
+      "path": "/podcast/gabriela-araujo-fisioterapia-pelvica.jpg",
+      "bytes": 194869
+    },
+    {
+      "path": "/podcast/marcio-jr-neurologia.jpg",
+      "bytes": 28319
+    },
+    {
+      "path": "/podcast/patricia-terra-estetica-regenerativa.jpg",
+      "bytes": 285971
+    },
+    {
+      "path": "/podcast/simone-bonisson-endocrinologia.jpg",
+      "bytes": 300846
+    },
+    {
+      "path": "/profissionais/dra-graziele-paiz-clinica-medica/index.html",
+      "bytes": 519
+    },
+    {
+      "path": "/supporters/empresa-clinica.png",
+      "bytes": 1155
+    },
+    {
+      "path": "/supporters/empresa-farmacia.png",
+      "bytes": 1051
+    },
+    {
+      "path": "/supporters/empresa-laboratorio.png",
+      "bytes": 1133
+    },
+    {
+      "path": "/window.svg",
+      "bytes": 385
+    }
+  ],
+  "brokenRefs": [],
+  "destinationCollisions": [],
+  "buildArtifactsNotVersioned": "public/professionals/optimized/* (gerado por optimize:professional-images no build)"
+}
