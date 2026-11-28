@@ -60,6 +60,8 @@ declare
   av  uuid := '70000000-0000-4000-8000-000000000001';
   av2 uuid := '70000000-0000-4000-8000-000000000002';
   nr  uuid := '80000000-0000-4000-8000-000000000001';
+  adc uuid := '20000000-0000-4000-8000-000000000002';
+  city_a uuid; city_qa uuid;
   prof_a uuid; prof_b uuid; org_a uuid; org_b uuid; adv_a uuid; adv_b uuid; art uuid;
   total int; falhas text;
 begin
@@ -67,7 +69,7 @@ begin
   insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
   select '00000000-0000-0000-0000-000000000000', u, 'authenticated', 'authenticated', 'qa-' || left(u::text, 8) || '-' || right(u::text, 2) || '@teste.invalid',
          '{"provider":"email"}'::jsonb, '{}'::jsonb, now(), now()
-  from unnest(array[sa, sa2, ad, ed, co, pr, pr2, og, av, av2, nr]) u;
+  from unnest(array[sa, sa2, ad, ed, co, pr, pr2, og, av, av2, nr, adc]) u;
 
   insert into public.user_roles (user_id, role_key) values
     (sa, 'superadmin'), (sa2, 'superadmin'), (ad, 'admin'), (ed, 'editor'), (co, 'commercial'),
@@ -78,6 +80,11 @@ begin
   select id into org_a from public.organizations where slug = 'drogaria-americana-piumhi';
   select id into org_b from public.organizations where slug = 'santa-casa-piumhi';
   select id into art from public.articles where slug = 'prevencao-na-rotina';
+  -- Escopo por cidade: admin limitado à cidade de prof_a; prof_b passa a uma cidade de teste.
+  select city_id into city_a from public.professionals where id = prof_a;
+  insert into public.cities (slug, name, state) values ('qa-cidade-teste', 'QA Cidade', 'MG') returning id into city_qa;
+  update public.professionals set city_id = city_qa where id = prof_b;
+  insert into public.user_roles (user_id, role_key, city_id) values (adc, 'admin', city_a);
   insert into public.advertisers (name, plan, active) values ('QA Anunciante A', 'teste', true) returning id into adv_a;
   insert into public.advertisers (name, plan, active) values ('QA Anunciante B', 'teste', true) returning id into adv_b;
   insert into public.professional_memberships (user_id, professional_id, status) values (pr, prof_a, 'active'), (pr2, prof_b, 'active');
@@ -173,6 +180,23 @@ begin
     format('insert into public.privacy_requests (requester_id, request_type, resolution_note) values (%L, ''access'', ''ok'')', nr), 'erro');
   perform pg_temp.chk('health_events tem trava de publicação', pg_temp.cl(ed),
     'select 1 from pg_trigger where tgname = ''enforce_content_publish'' and tgrelid = ''public.health_events''::regclass', '1');
+
+  -- ---------------- escopo por cidade ----------------
+  perform pg_temp.chk('admin de cidade: vê cadastro da sua cidade', pg_temp.cl(adc), format('select 1 from public.professionals where id = %L', prof_a), '1');
+  perform pg_temp.chk('admin de cidade: não vê outra cidade', pg_temp.cl(adc), format('select 1 from public.professionals where id = %L', prof_b), '0');
+  perform pg_temp.chk('admin de cidade: não edita outra cidade', pg_temp.cl(adc), format('update public.professionals set bio = ''x'' where id = %L', prof_b), 'ok:0');
+  perform pg_temp.chk('admin de cidade: edita a sua cidade', pg_temp.cl(adc), format('update public.professionals set bio = ''x'' where id = %L', prof_a), 'ok:1');
+  perform pg_temp.chk('admin de cidade: não move cadastro para outra cidade', pg_temp.cl(adc),
+    format('update public.professionals set city_id = %L where id = %L', city_qa, prof_a), 'erro');
+  perform pg_temp.chk('admin de cidade: não concede papéis', pg_temp.cl(adc), format('select public.admin_grant_role(%L, %L)', nr, 'editor'), 'erro');
+  perform pg_temp.chk('admin de cidade: sem conteúdo editorial global', pg_temp.cl(adc), format('update public.articles set title = title where id = %L', art), 'ok:0');
+
+  -- ---------------- exclusão de conteúdo publicado ----------------
+  update public.articles set published = true where id = art;  -- como proprietário, desfeito no fim
+  perform pg_temp.chk('editor: não exclui matéria publicada', pg_temp.cl(ed), format('delete from public.articles where id = %L', art), 'erro');
+  perform pg_temp.chk('editor: não despublica', pg_temp.cl(ed), format('update public.articles set published = false where id = %L', art), 'erro');
+  perform pg_temp.chk('admin: exclusão de publicada permitida', pg_temp.cl(ad), format('delete from public.articles where id = %L', art), 'ok:1');
+  update public.articles set published = false where id = art;
 
   -- ---------------- LGPD e auditoria ----------------
   perform pg_temp.chk('usuário registra solicitação LGPD', pg_temp.cl(nr), format('insert into public.privacy_requests (requester_id, request_type) values (%L, ''access'')', nr), 'ok:1');

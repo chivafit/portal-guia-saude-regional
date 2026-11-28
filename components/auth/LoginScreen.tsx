@@ -8,7 +8,7 @@ import { translateAuthError } from "@/lib/auth/messages";
 import { isValidEmail } from "@/lib/auth/password";
 import { homeFor, safeNext } from "@/lib/auth/redirect";
 import { browserStorage, clearFailures, recordFailure, waitMs } from "@/lib/auth/throttle";
-import { AuthShell, Field, Notice, PasswordField, SubmitButton } from "./AuthKit";
+import { AuthShell, Field, Notice, PasswordField, SubmitButton, signOut } from "./AuthKit";
 
 async function goHome() {
   const params = new URLSearchParams(window.location.search);
@@ -19,6 +19,15 @@ async function goHome() {
   }
   const { data } = await getSupabase().rpc("my_access");
   window.location.replace(homeFor(normalizeAccess(data)));
+}
+
+/** Fator TOTP a verificar quando a sessão está em aal1 e a conta tem MFA ativo. */
+async function pendingMfaFactor(): Promise<string | null> {
+  const supabase = getSupabase();
+  const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (!level || level.nextLevel !== "aal2" || level.currentLevel === "aal2") return null;
+  const { data: factors } = await supabase.auth.mfa.listFactors();
+  return factors?.totp?.find((factor) => factor.status === "verified")?.id ?? null;
 }
 
 export function LoginScreen() {
@@ -34,8 +43,16 @@ export function LoginScreen() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    getSupabase().auth.getSession().then(({ data }) => {
+    const supabase = getSupabase();
+    supabase.auth.getSession().then(async ({ data }) => {
       if (data.session) {
+        // Sessão aal1 com MFA cadastrado (ex.: recarregou na etapa do código): retoma a verificação.
+        const factorToVerify = await pendingMfaFactor();
+        if (factorToVerify) {
+          setFactorId(factorToVerify);
+          setStep("mfa");
+          return;
+        }
         void goHome();
         return;
       }
@@ -67,16 +84,12 @@ export function LoginScreen() {
       return;
     }
     clearFailures(storage, normalized);
-    const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (level && level.nextLevel === "aal2" && level.currentLevel !== "aal2") {
-      const { data: factors } = await supabase.auth.mfa.listFactors();
-      const totp = factors?.totp?.find((factor) => factor.status === "verified");
-      if (totp) {
-        setFactorId(totp.id);
-        setStep("mfa");
-        setLoading(false);
-        return;
-      }
+    const factorToVerify = await pendingMfaFactor();
+    if (factorToVerify) {
+      setFactorId(factorToVerify);
+      setStep("mfa");
+      setLoading(false);
+      return;
     }
     await goHome();
   }
@@ -108,6 +121,9 @@ export function LoginScreen() {
             value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} autoFocus />
           <SubmitButton loading={loading}>Verificar</SubmitButton>
         </form>
+        <p className="gs-auth-links">
+          <button type="button" className="gs-auth-link-button" onClick={() => signOut()}>Entrar com outra conta</button>
+        </p>
       </AuthShell>
     );
   }

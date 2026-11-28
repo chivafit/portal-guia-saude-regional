@@ -214,7 +214,7 @@ Sem senha padrão: cada pessoa cria a própria senha, com no mínimo 10 caracter
 
 | Conjunto | Como rodar | Resultado |
 |---|---|---|
-| RLS/RBAC no banco (75 casos, transação revertida) | colar `supabase/tests/etapa8_rbac_test.sql` no SQL Editor | 75/75 |
+| RLS/RBAC no banco (85 casos, transação revertida) | colar `supabase/tests/etapa8_rbac_test.sql` no SQL Editor | 85/85 |
 | Ponta a ponta contra o Supabase real (56 verificações) | `E2E_PASSWORD=… node --import tsx tests/e2e/auth-e2e.ts`, com contas `e2e-*@teste.invalid` criadas e removidas (ver abaixo) | 56/56 |
 | Unidades da interface (redirect seguro, senha, throttle, mensagens, links) | `npm run test:auth` (roda também no build) | 8/8 |
 | Export estático (noindex, robots, sitemap, varredura de segredos, início sem Supabase) | `node --test tests/auth-routes.test.mjs` (no `npm test`) | 5/5 |
@@ -243,10 +243,13 @@ Revisão de segurança do diff: nenhuma vulnerabilidade com confiança ≥ 8. Re
 - solicitante não preenche campos de revisão (`review_note`, `handled_at`, `resolution_note`);
 - `health_events` ganhou a trava de publicação.
 
-Pontos conhecidos, para a etapa 9:
+Apontamentos do Codex corrigidos (migration `20261128216000_auth_city_scope_delete_guard.sql`):
 
-- o escopo por cidade (`city_id`) está preparado, mas as políticas ainda não filtram por cidade. Antes de criar papéis limitados a uma cidade, ligar `has_permission(perm, city_id)` nas políticas;
-- editores editam o texto de conteúdos já publicados. Se a equipe quiser revisão obrigatória, o painel da etapa 9 pode exigir rascunho e aprovação.
+- **Escopo por cidade aplicado.** Um papel de equipe com `city_id` só vale para as linhas daquela cidade: `professionals`, `organizations`, `advertisers` e `health_events`, verificados na linha atual e na nova, o que impede mover um cadastro para outra cidade. Checagens sem cidade (RPCs, tabelas sem `city_id`, concessão de papéis) só aceitam papéis globais. Para papéis externos, o limite vem dos vínculos.
+- **Exclusão de conteúdo publicado** exige `content.publish`, como publicar e despublicar.
+- **Login:** uma sessão `aal1` de conta com MFA retoma a etapa do código em vez de seguir direto.
+
+Ponto conhecido, para a etapa 9: editores editam o texto de conteúdos já publicados. Se a equipe quiser revisão obrigatória, o painel pode exigir rascunho e aprovação.
 
 ## 16. LGPD
 
