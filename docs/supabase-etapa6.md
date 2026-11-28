@@ -27,9 +27,18 @@ laboratórios 3, pilates 1, óticas 1.
 
 - `organizations` → `publishedOrganizations()` (`lib/public-directory.ts`): os
   mesmos 68 cadastros que o portal exibe hoje, na mesma ordem.
-- `scripts/supabase/export-organizations.ts` gera `out/supabase/*.json`
-  (fora do git). O registro completo vai em `organizations.public_record` (JSONB);
-  os campos de busca/listagem viram colunas.
+- `scripts/supabase/export-organizations.ts` gera, em `out/supabase/` (fora do git):
+  - `organizations.json`: visão por coluna, para conferência;
+  - `organizations-etl-payload.json` e `organizations-etl-{0..3}.json|.sql`: o
+    payload no formato exato de `etl.import_organizations`
+    (`{p, ck, cl, nb, pos, f, fk}`), em lotes de 17. Cada `.sql` pode ser
+    executado direto no SQL Editor.
+  O registro completo vai em `organizations.public_record` (JSONB); os campos
+  de busca/listagem viram colunas.
+- Reprodução: `node --import tsx scripts/supabase/export-organizations.ts` e
+  depois executar os 4 arquivos `organizations-etl-*.sql`. Validado: o payload
+  gerado tem a mesma impressão digital (md5) dos 68 registros no banco, e um lote
+  reexecutado em transação importou 17 linhas sem alterar o total.
 - `etl.import_organizations(jsonb)` faz upsert por `slug`, **nunca altera
   `published`**, e pode ser reexecutada sem duplicar (validado: 2ª execução
   atualizou as mesmas 68 linhas). Schema `etl` sem acesso para `anon`/`authenticated`.

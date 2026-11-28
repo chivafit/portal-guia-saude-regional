@@ -11,7 +11,8 @@ import { featuredProfessionalSlugs } from "../../lib/featured-professionals";
 
 function neighborhoodFrom(address: string, explicit?: string) {
   if (explicit) return explicit;
-  const tail = address.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "";
+  // Último trecho do endereço, sem complementos como "Centro — anexo à Santa Casa".
+  const tail = (address.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "").split(/\s+[—–-]\s+/)[0].trim();
   return tail && !/\d/.test(tail) && tail.length <= 40 ? tail : null;
 }
 function publicContact(value?: string) {
@@ -61,9 +62,33 @@ const rows = published.map((item, index) => {
   };
 });
 
+// Payload no formato exato de etl.import_organizations(jsonb)
+// (supabase/migrations/20261128191000_etl_import_organizations.sql):
+// {p: registro público, ck: category_key, cl: category_label, nb: bairro,
+//  pos: posição no portal, f: featured, fk: featured_kind}.
+export const etlPayload = rows.map((row) => ({
+  p: row.public_record,
+  ck: row.category_key,
+  cl: row.category_label,
+  nb: row.neighborhood,
+  pos: row.portal_position,
+  f: row.featured,
+  fk: row.featured_kind,
+}));
+// Lotes pequenos para caber no SQL Editor / execute_sql. Cada arquivo .sql pode
+// ser executado diretamente e reexecutado sem duplicar (upsert por slug).
+const CHUNK_SIZE = 17;
+
 const out = new URL("../../out/supabase/", import.meta.url);
 await mkdir(out, { recursive: true });
 await writeFile(new URL("organizations.json", out), JSON.stringify(rows, null, 1));
+await writeFile(new URL("organizations-etl-payload.json", out), JSON.stringify(etlPayload));
+for (let start = 0, part = 0; start < etlPayload.length; start += CHUNK_SIZE, part += 1) {
+  const chunk = JSON.stringify(etlPayload.slice(start, start + CHUNK_SIZE));
+  if (chunk.includes("$etl$")) throw new Error("Delimitador $etl$ encontrado nos dados");
+  await writeFile(new URL(`organizations-etl-${part}.json`, out), chunk);
+  await writeFile(new URL(`organizations-etl-${part}.sql`, out), `select etl.import_organizations($etl$${chunk}$etl$::jsonb) as importados;\n`);
+}
 await writeFile(new URL("featured-professionals.json", out), JSON.stringify([...featuredProfessionalSlugs].sort(), null, 1));
 const byCategory: Record<string, number> = {};
 for (const row of rows) byCategory[row.category_key ?? "sem-categoria"] = (byCategory[row.category_key ?? "sem-categoria"] ?? 0) + 1;
