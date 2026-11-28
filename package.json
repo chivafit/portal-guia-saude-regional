@@ -30,7 +30,10 @@
     "revista:webp": "node scripts/convert-magazine-webp.mjs",
     "podcast:sync": "node scripts/sync-youtube-podcasts.mjs",
     "app:android:apk": "npm run build:app && cd android && ./gradlew assembleDebug",
-    "app:android:release": "npm run build:app && cd android && ./gradlew bundleRelease"
+    "app:android:release": "npm run build:app && cd android && ./gradlew bundleRelease",
+    "storage:inventory": "node --import tsx scripts/storage/media-inventory.ts",
+    "storage:migrate": "node --import tsx scripts/storage/migrate-media.ts",
+    "storage:references": "node --import tsx scripts/storage/build-media-references.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
