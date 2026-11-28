@@ -120,6 +120,9 @@ begin
   -- ---------------- comercial ----------------
   perform pg_temp.chk('comercial: vê anunciantes', pg_temp.cl(co), 'select 1 from public.advertisers', '2');
   perform pg_temp.chk('comercial: altera destaque comercial', pg_temp.cl(co), 'select public.commercial_set_highlight(''organization'', ''drogaria-americana-piumhi'', true, true)', '1');
+  update public.organizations set featured = true, featured_kind = 'editorial' where id = org_b;  -- desfeito no fim
+  perform pg_temp.chk('comercial: não remove destaque editorial', pg_temp.cl(co),
+    'select public.commercial_set_highlight(''organization'', ''santa-casa-piumhi'', false, false)', 'erro');
   perform pg_temp.chk('comercial: não edita profissional', pg_temp.cl(co), format('update public.professionals set bio = ''x'' where id = %L', prof_a), 'ok:0');
   perform pg_temp.chk('comercial: não lê papéis de terceiros', pg_temp.cl(co), 'select 1 from public.user_roles', '1');
   perform pg_temp.chk('comercial: não convida', pg_temp.cl(co), 'select 1 where public.can_invite(''editor'')', '0');
