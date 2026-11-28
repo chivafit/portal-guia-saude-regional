@@ -189,6 +189,11 @@ begin
   perform pg_temp.chk('admin de cidade: não move cadastro para outra cidade', pg_temp.cl(adc),
     format('update public.professionals set city_id = %L where id = %L', city_qa, prof_a), 'erro');
   perform pg_temp.chk('admin de cidade: não concede papéis', pg_temp.cl(adc), format('select public.admin_grant_role(%L, %L)', nr, 'editor'), 'erro');
+  insert into public.health_events (city_id, title, starts_at) values (city_a, 'QA evento A', now() + interval '7 days'), (city_qa, 'QA evento B', now() + interval '7 days');
+  perform pg_temp.chk('admin de cidade: publica evento da sua cidade', pg_temp.cl(adc),
+    format('update public.health_events set published = true where city_id = %L and title like ''QA%%''', city_a), 'ok:1');
+  perform pg_temp.chk('admin de cidade: não publica evento de outra cidade', pg_temp.cl(adc),
+    format('update public.health_events set published = true where city_id = %L and title like ''QA%%''', city_qa), 'ok:0');
   perform pg_temp.chk('admin de cidade: sem conteúdo editorial global', pg_temp.cl(adc), format('update public.articles set title = title where id = %L', art), 'ok:0');
 
   -- ---------------- exclusão de conteúdo publicado ----------------
