@@ -10,7 +10,7 @@
     "predev": "npm run optimize:professional-images",
     "dev": "next dev",
     "build": "npm run build:pages",
-    "build:pages": "node scripts/generate-favicon.mjs && node scripts/sync-youtube-podcasts.mjs --build && npm run lint && npm run optimize:professional-images && npm run validate:css && npm run validate:directory && npm run validate:search && npm run validate:audit && npm run validate:podcast && next build && node --import tsx scripts/export-app-data.ts && node scripts/postbuild-seo.mjs && node --import tsx scripts/validate-public-directory.ts --check-sitemap && node scripts/strip-admin-routes.mjs && node scripts/apply-public-site.mjs && npm run validate:seo && node --test tests/*.test.mjs",
+    "build:pages": "node scripts/generate-favicon.mjs && node scripts/sync-youtube-podcasts.mjs --build && npm run lint && npm run optimize:professional-images && npm run validate:css && npm run validate:directory && npm run validate:search && npm run validate:audit && npm run validate:podcast && npm run test:auth && next build && node --import tsx scripts/export-app-data.ts && node scripts/postbuild-seo.mjs && node --import tsx scripts/validate-public-directory.ts --check-sitemap && node scripts/strip-admin-routes.mjs && node scripts/apply-public-site.mjs && npm run validate:seo && node --test tests/*.test.mjs",
     "build:app": "npm run build:pages && node scripts/strip-app-magazine.mjs && npx cap sync",
     "app:sync": "npx cap sync",
     "app:android": "npm run build:app && npx cap open android",
@@ -33,13 +33,15 @@
     "app:android:release": "npm run build:app && cd android && ./gradlew bundleRelease",
     "storage:inventory": "node --env-file-if-exists=.env.local --import tsx scripts/storage/media-inventory.ts",
     "storage:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/storage/migrate-media.ts",
-    "storage:references": "node --env-file-if-exists=.env.local --import tsx scripts/storage/build-media-references.ts"
+    "storage:references": "node --env-file-if-exists=.env.local --import tsx scripts/storage/build-media-references.ts",
+    "test:auth": "node --import tsx --test tests/auth/*.test.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
     "@capacitor/share": "^8.0.3",
+    "@supabase/supabase-js": "2.119.2",
     "lucide-react": "^1.24.0",
     "next": "^16.4.6",
     "page-flip": "^2.0.7",
