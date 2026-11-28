@@ -167,14 +167,18 @@ for (const item of candidates) {
     await mkdir(path.dirname(path.join(optimizedDir, id)), { recursive: true });
     await writeFile(path.join(optimizedDir, id), result.buffer);
 
-    const prior = done.get(id);
-    if (APPLY && prior && prior.sha256 === entry.sha256) {
-      totals.resumed += 1;
-      manifest.set(id, prior);
-      continue;
-    }
     if (APPLY) {
+      // Sempre confere o objeto no projeto configurado agora (mesmo para itens já
+      // validados antes): se foi apagado ou substituído, ou se SUPABASE_URL mudou,
+      // o item é reenviado ou reportado como conflito — nunca reaproveitado às cegas.
       const existing = await remoteSha(dest.bucket, dest.key);
+      const prior = done.get(id);
+      if (prior && prior.sha256 === entry.sha256 && prior.publicUrl === entry.publicUrl && existing === entry.sha256) {
+        totals.resumed += 1;
+        manifest.set(id, prior);
+        await writeFile(manifestPath, JSON.stringify([...manifest.values()], null, 1));
+        continue;
+      }
       if (existing === entry.sha256) {
         entry.status = "skipped-identical";
         totals.identical += 1;

@@ -1,19 +1,28 @@
 # Etapa 7 — Supabase Storage
 
 Projeto `guia-saude` (`mzhoocsabzcfrcyuhjoa`), plano **Free** (organização `analyzai`).
-Data: 2026-11-28. O portal em produção não foi alterado: continua servindo a
-mídia pela Vercel. Nenhum arquivo do repositório foi excluído.
+Data: 2026-11-28. **Etapa concluída.** Arquitetura híbrida aprovada: flipbooks
+e imagens otimizadas de publicação continuam na Vercel; o Supabase Storage é o
+repositório da mídia administrável. O portal em produção não foi alterado e
+nenhum arquivo do repositório foi excluído.
 
 ## Situação
 
 | Item | Estado |
 |---|---|
-| Inventário (838 arquivos) | ✅ concluído — `docs/storage/media-inventory.csv` |
+| Inventário (838 arquivos) | ✅ `docs/storage/media-inventory.csv` |
 | Buckets e políticas | ✅ criados e testados (migration `20261128200000`) |
-| Catálogo `media_assets` | ✅ criado (vazio) |
-| Script de migração | ✅ dry-run executado: 96 arquivos, 0 erros |
-| Envio ao Storage | ⏸ **pendente**: exige chave secreta do projeto (não fornecida) |
-| Referências no banco | ⏸ condicionadas ao envio; SQL gerado e testado em transação |
+| Envio ao Storage | ✅ 96/96 arquivos, 0 erros, 0 conflitos, SHA-256 conferido em cada URL pública |
+| Catálogo `media_assets` | ✅ 96 itens aprovados (53 fotos, 21 podcast, 11 matérias, 10 revistas, 1 logo) |
+| Referências no banco | ✅ 75 colunas apontando para o Storage (migration `20261128201000` + payload) |
+| Manifesto | ✅ `docs/storage/media-manifest.json` (origem ↔ destino ↔ SHA-256) |
+| Credencial | ⚠️ a chave usada foi colada no chat: **revogar** (ver `credencial-segura.md`) |
+
+Conferência final no banco: 0 referências sem objeto, 0 objetos sem catálogo,
+0 divergências de tamanho, 0 fotos ainda em caminho local, snapshots JSONB com
+os caminhos originais preservados, 0 registros publicados, Security Advisor sem
+alertas. Leitura pública com CDN (`cache-control: public, max-age=86400`,
+`cf-cache-status: HIT`); upload e listagem sem chave recusados.
 
 ## 1. Inventário
 
@@ -92,9 +101,9 @@ Nenhum executável, HTML ou script é aceito (lista de MIME por bucket). SVG só
 | anônimo lendo `media_assets` | `permission denied` |
 | Security Advisor | 0 alertas |
 
-## 4. Otimização (dry-run)
+## 4. Otimização
 
-`npm run storage:migrate` (sem `--apply`) gera os arquivos em `out/storage/optimized/`.
+Os arquivos otimizados ficam em `out/storage/optimized/` (conferência local); os enviados são exatamente esses (SHA-256 no manifesto).
 
 | Bucket | Arquivos | Antes | Depois |
 |---|---:|---:|---:|
@@ -117,15 +126,23 @@ perceptível.
   sem `--overwrite`; manifesto gravado a cada arquivo (retomada); erros em
   `out/storage/media-errors.log`; valida cada envio baixando a URL pública;
   lista órfãos remotos. Manifesto final em `docs/storage/media-manifest.json`.
-- `scripts/storage/build-media-references.ts` — gera o SQL de referências e o de
-  rollback **somente para itens validados** (`--preview` só para teste).
+- `scripts/storage/build-media-references.ts` — gera, **somente para itens
+  validados** do manifesto, o payload de `etl.apply_media_references`
+  (`--preview` só para teste). Comandos: `npm run storage:inventory`,
+  `npm run storage:migrate [-- --apply]`, `npm run storage:references`
+  (carregam `.env.local` se existir).
+- Credencial: ver [`credencial-segura.md`](credencial-segura.md).
 
-## 6. Integração com o banco (pronta, não aplicada)
+## 6. Integração com o banco (aplicada)
 
-- 96 linhas em `media_assets` (origem, destino, SHA-256 de origem e final,
-  dimensões, status) e 75 atualizações de colunas: `professionals.photo_url` (53),
+- Funções em `etl` (privado): `apply_media_references(payload)` e
+  `rollback_media_references()` — migration `20261128201000`.
+- Aplicado em 3 lotes: 96 linhas em `media_assets` (origem, destino, SHA-256 de
+  origem e final, dimensões, status) e 75 colunas: `professionals.photo_url` (53),
   `articles.cover_url` (11), `magazines.cover_url` (10), `organizations.logo_url` (1).
-- Cada `UPDATE` só altera a coluna se ela ainda tiver o caminho original
+  As 21 imagens de podcast só entram no catálogo (não há coluna de mídia para elas;
+  as capas de episódio continuam no YouTube). A 14ª edição segue sem capa.
+- Cada atualização só altera a coluna se ela ainda tiver o caminho original
   (reexecução não muda nada; edição manual não é sobrescrita).
 - Snapshots JSONB (`public_profile`, `public_record`, `public_article`,
   `public_edition`, `public_episode`) **não são alterados**: guardam o caminho
@@ -165,21 +182,42 @@ perceptível.
 
 ## 9. Rollback
 
-1. Banco: executar `out/storage/media-references-rollback.sql` (gerado junto
-   com o SQL de aplicação) — colunas voltam aos caminhos originais e o catálogo
-   fica `archived`.
-2. Portal: nada a fazer — continua lendo `public/` (nenhum arquivo removido).
-3. Storage: os objetos podem permanecer (inofensivos) ou ser removidos por um
-   administrador. Buckets e políticas não afetam o portal.
+O portal não depende do Storage hoje, então o rollback é só de dados:
 
-## 10. Pendências reais
+1. **Referências no banco** (SQL Editor ou MCP, como administrador):
+   ```sql
+   -- tudo o que foi migrado:
+   select * from etl.rollback_media_references();
+   -- ou só alguns objetos:
+   select * from etl.rollback_media_references('["professional-photos/<slug>/profile.webp"]'::jsonb);
+   ```
+   Devolve `photo_url`, `logo_url`, `cover_image_url` e `cover_url` ao caminho
+   original (`media_assets.source_path`) somente onde ainda apontam para a URL do
+   Storage daquele item, e arquiva no catálogo apenas o que foi revertido (mais as
+   imagens de podcast dentro do escopo). `out/storage/media-references-rollback.sql`
+   já sai limitado aos objetos do payload gerado.
+   Testado em transação: 1 item → (1 restaurada, 1 arquivada, 95 aprovados);
+   reaplicar → status volta a `approved`; rollback total → (75 restauradas,
+   96 arquivadas), estado idêntico ao anterior à aplicação.
+   Para reaplicar: `npm run storage:references` e executar `out/storage/media-references.sql`.
+2. **Portal**: nada a fazer — continua lendo `public/` (nenhum arquivo removido).
+3. **Storage**: os objetos podem permanecer (inofensivos). Se for preciso
+   remover, um administrador apaga pelo painel do Supabase (Storage → bucket).
+   Buckets e políticas não afetam o portal.
+4. **Snapshots JSONB** nunca foram alterados e servem de referência adicional.
 
-1. **Envio ao Storage**: precisa de uma chave secreta do projeto
-   (`sb_secret_…`, Project Settings → API Keys). Recomendado salvá-la como
-   *network secret* do ambiente para o host `mzhoocsabzcfrcyuhjoa.supabase.co`
-   (cabeçalho `apikey`) e rodar `npm run storage:migrate -- --apply`, depois
-   `npm run storage:references` e aplicar o SQL gerado.
-2. Decidir o destino dos 34 arquivos órfãos (5,2 MB), sem urgência.
-3. Foto de `jaqueline-viana-modesto-psicologia-piumhi` tem só 220×220 px —
-   pedir versão maior.
-4. PDFs e capa da 14ª edição, quando existirem → `magazine-media`.
+## 10. Decisões registradas
+
+- Arquitetura híbrida aprovada (flipbooks e variantes de publicação na Vercel).
+- Os 34 arquivos sem uso são **preservados**; nada foi excluído.
+- A foto atual de `jaqueline-viana-modesto-psicologia-piumhi` (220×220 px) é
+  mantida até haver uma de melhor qualidade; não bloqueia a etapa.
+
+## 11. Pendências reais
+
+1. **Revogar a chave secreta usada** (colada no chat) e, para manutenções
+   futuras, criar uma chave exclusiva seguindo `credencial-segura.md`.
+2. Foto melhor de Jaqueline Viana Modesto, quando disponível: substituir em
+   `public/professionals/` e rodar `npm run storage:migrate -- --apply --overwrite --only=professional-photos`.
+3. PDFs e capa da 14ª edição, quando existirem → `magazine-media`.
+4. Trocar o portal para consumir o Storage (via build) fica para etapa futura.
