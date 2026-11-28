@@ -9,7 +9,8 @@
 //   media-references.sql           → select etl.apply_media_references('<payload>'::jsonb);
 //   media-references-rollback.sql  → select etl.rollback_media_references(<objetos deste payload>);
 // As funções estão em supabase/migrations/20261128201000_media_references_functions.sql
-// e 20261128202000_media_rollback_scoped.sql:
+// 20261128202000_media_rollback_scoped.sql e 20261128203000_media_references_url_from_manifest.sql
+// (a URL usada é a publicUrl validada do manifesto, campo "u"):
 // só atualizam a coluna se ela ainda tiver o caminho original, não tocam nos
 // snapshots JSONB, slugs ou URLs canônicas, e podem ser reexecutadas.
 import { existsSync, readFileSync } from "node:fs";
@@ -39,7 +40,7 @@ const payload = ready.flatMap((entry) => {
   const [kind, slug, role] = entity.split(":");
   const map = roles[`${kind}:${role}`];
   if (!map || !slug) return [];
-  return [{ t: map[0], s: slug, r: map[1], src: entry.source, b: entry.bucket, k: entry.key, m: entry.mime, n: entry.bytes, w: entry.width ?? null, h: entry.height ?? null, sha: entry.sha256, ssha: entry.sourceSha256 }];
+  return [{ t: map[0], s: slug, r: map[1], src: entry.source, b: entry.bucket, k: entry.key, m: entry.mime, n: entry.bytes, w: entry.width ?? null, h: entry.height ?? null, sha: entry.sha256, ssha: entry.sourceSha256, u: entry.publicUrl }];
 });
 const json = JSON.stringify(payload);
 if (json.includes("$media$")) throw new Error("Delimitador $media$ encontrado nos dados");

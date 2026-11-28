@@ -14,7 +14,7 @@ nenhum arquivo do repositório foi excluído.
 | Buckets e políticas | ✅ criados e testados (migration `20261128200000`) |
 | Envio ao Storage | ✅ 96/96 arquivos, 0 erros, 0 conflitos, SHA-256 conferido em cada URL pública |
 | Catálogo `media_assets` | ✅ 96 itens aprovados (53 fotos, 21 podcast, 11 matérias, 10 revistas, 1 logo) |
-| Referências no banco | ✅ 75 colunas apontando para o Storage (migration `20261128201000` + payload) |
+| Referências no banco | ✅ 75 colunas apontando para o Storage (migrations `20261128201000`–`20261128203000` + payload) |
 | Manifesto | ✅ `docs/storage/media-manifest.json` (origem ↔ destino ↔ SHA-256) |
 | Credencial | ⚠️ a chave usada foi colada no chat: **revogar** (ver `credencial-segura.md`) |
 
@@ -136,7 +136,10 @@ perceptível.
 ## 6. Integração com o banco (aplicada)
 
 - Funções em `etl` (privado): `apply_media_references(payload)` e
-  `rollback_media_references()` — migration `20261128201000`.
+  `rollback_media_references([objetos])` — migrations `20261128201000`,
+  `20261128202000` (rollback com escopo) e `20261128203000` (a URL gravada é a
+  `publicUrl` validada do manifesto, campo `u`, aceita só se terminar em
+  `/storage/v1/object/public/<bucket>/<objeto>`; URL inválida é recusada).
 - Aplicado em 3 lotes: 96 linhas em `media_assets` (origem, destino, SHA-256 de
   origem e final, dimensões, status) e 75 colunas: `professionals.photo_url` (53),
   `articles.cover_url` (11), `magazines.cover_url` (10), `organizations.logo_url` (1).
