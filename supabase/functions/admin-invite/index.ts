@@ -82,6 +82,7 @@ Deno.serve(async (req) => {
   if ((count ?? 0) >= MAX_INVITES_PER_HOUR) return reply(origin, 429, { error: "Limite de convites por hora atingido. Tente mais tarde." });
 
   // 3) Convite pelo Supabase Auth (o convidado define a própria senha).
+  const startedAt = Date.now();
   const site = origin && ALLOWED_ORIGINS.some((pattern) => pattern.test(origin)) ? origin : DEFAULT_SITE;
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
     redirectTo: `${site}/confirmar-email/`,
@@ -93,6 +94,13 @@ Deno.serve(async (req) => {
         ? "Já existe uma conta com este e-mail. Conceda o papel pela área administrativa."
         : "Não foi possível enviar o convite agora. Verifique a configuração de e-mail do Supabase.",
     });
+  }
+
+  // Conta que já existia sem confirmação (ex.: cadastro antigo): não recebe papel por convite
+  // e nunca é apagada aqui. O papel deve ser concedido pela administração depois de verificada.
+  const createdAt = Date.parse(invited.user.created_at ?? "");
+  if (!Number.isFinite(createdAt) || createdAt < startedAt - 60_000) {
+    return reply(origin, 409, { error: "Já existe uma conta com este e-mail. Conceda o papel pela área administrativa." });
   }
 
   // 4) Registro administrativo, papel, vínculo e auditoria (regras revalidadas no banco).

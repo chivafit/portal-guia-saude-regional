@@ -121,6 +121,8 @@ Testado: o titular envia para a própria pasta; não envia para a pasta de outra
    - valida o token e a permissão com o próprio token do autor (`can_invite`), com limite de 20 convites por hora por autor;
    - envia o convite pelo Supabase Auth com `redirectTo = /confirmar-email/`;
    - registra convite, papel e vínculo via `service_register_invitation` (executável só pelo `service_role`) e grava auditoria;
+   - recusa contas que já existiam (não concede papel nem as apaga): papel para conta existente só pela administração;
+   - vínculos com profissional/estabelecimento exigem `directory.manage` e com anunciante `commercial.manage`;
    - se o registro falhar, apaga a conta recém-criada (compensação testada).
 3. A pessoa abre o link, cria a senha em `/confirmar-email/` e `accept_my_invitation` marca o convite como aceito.
 
@@ -212,7 +214,7 @@ Sem senha padrão: cada pessoa cria a própria senha, com no mínimo 10 caracter
 
 | Conjunto | Como rodar | Resultado |
 |---|---|---|
-| RLS/RBAC no banco (72 casos, transação revertida) | colar `supabase/tests/etapa8_rbac_test.sql` no SQL Editor | 72/72 |
+| RLS/RBAC no banco (75 casos, transação revertida) | colar `supabase/tests/etapa8_rbac_test.sql` no SQL Editor | 75/75 |
 | Ponta a ponta contra o Supabase real (56 verificações) | `E2E_PASSWORD=… node --import tsx tests/e2e/auth-e2e.ts`, com contas `e2e-*@teste.invalid` criadas e removidas (ver abaixo) | 56/56 |
 | Unidades da interface (redirect seguro, senha, throttle, mensagens, links) | `npm run test:auth` (roda também no build) | 8/8 |
 | Export estático (noindex, robots, sitemap, varredura de segredos, início sem Supabase) | `node --test tests/auth-routes.test.mjs` (no `npm test`) | 5/5 |
@@ -232,7 +234,21 @@ Contas de teste: criadas por SQL com hash bcrypt gerado localmente e senha aleat
 - `/painel/` já mostra os cadastros vinculados e permite solicitar atualizações. O envio de fotos usa o bucket `media-submissions` (políticas prontas).
 - Métricas próprias (`metrics.own`, `commercial.read_metrics`) estão reservadas para a etapa de indicadores.
 
-## 15. LGPD
+## 15. Revisão de segurança
+
+Revisão de segurança do diff: nenhuma vulnerabilidade com confiança ≥ 8. Reforços aplicados (migration `20261128215000_auth_hardening.sql` e Edge Function v2):
+
+- vínculos no convite passam a exigir a mesma permissão de `admin_set_membership`;
+- convite não atribui papel a conta preexistente e a compensação nunca apaga conta antiga;
+- solicitante não preenche campos de revisão (`review_note`, `handled_at`, `resolution_note`);
+- `health_events` ganhou a trava de publicação.
+
+Pontos conhecidos, para a etapa 9:
+
+- o escopo por cidade (`city_id`) está preparado, mas as políticas ainda não filtram por cidade. Antes de criar papéis limitados a uma cidade, ligar `has_permission(perm, city_id)` nas políticas;
+- editores editam o texto de conteúdos já publicados. Se a equipe quiser revisão obrigatória, o painel da etapa 9 pode exigir rascunho e aprovação.
+
+## 16. LGPD
 
 - **Minimização:** perfil com nome, status e consentimentos; nenhum dado clínico. Auditoria sem senhas, tokens ou conteúdo de solicitações.
 - **Direitos do titular:** em `/minha-conta/` a pessoa pede cópia, correção ou exclusão (`privacy_requests`); quem tem `privacy.review` responde via `review_privacy_request`. A anonimização usa o status `anonymized`.

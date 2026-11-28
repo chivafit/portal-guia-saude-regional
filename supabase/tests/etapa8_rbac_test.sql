@@ -167,6 +167,13 @@ begin
   perform pg_temp.chk('anunciante: não vê o de outro', pg_temp.cl(av), format('select 1 from public.advertisers where id = %L', adv_b), '0');
   perform pg_temp.chk('anunciante: não altera plano', pg_temp.cl(av), format('update public.advertisers set plan = ''premium'' where id = %L', adv_a), 'ok:0');
 
+  perform pg_temp.chk('profissional: não preenche campos de revisão', pg_temp.cl(pr),
+    format('insert into public.profile_update_requests (requester_id, target_type, target_id, changes, review_note) values (%L, ''professional'', %L, ''{"phone":"1"}'', ''aprovado'')', pr, prof_a), 'erro');
+  perform pg_temp.chk('LGPD: solicitante não preenche resolução', pg_temp.cl(nr),
+    format('insert into public.privacy_requests (requester_id, request_type, resolution_note) values (%L, ''access'', ''ok'')', nr), 'erro');
+  perform pg_temp.chk('health_events tem trava de publicação', pg_temp.cl(ed),
+    'select 1 from pg_trigger where tgname = ''enforce_content_publish'' and tgrelid = ''public.health_events''::regclass', '1');
+
   -- ---------------- LGPD e auditoria ----------------
   perform pg_temp.chk('usuário registra solicitação LGPD', pg_temp.cl(nr), format('insert into public.privacy_requests (requester_id, request_type) values (%L, ''access'')', nr), 'ok:1');
   perform pg_temp.chk('auditoria não pode ser alterada', pg_temp.cl(sa), 'update public.audit_logs set action = ''x''', 'erro');
