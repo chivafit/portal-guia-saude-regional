@@ -30,7 +30,13 @@ for (const role of ["commercial", "superadmin"]) {
   assert.equal(login.status, 200, `Auth: ${role}`);
   tokens[role] = login.data.access_token;
 }
+const city = await request(rest, "/cities?select=id&slug=eq.piumhi", "GET", undefined, tokens.superadmin);
+assert.equal(city.status, 200);
+assert.equal(city.data.length, 1);
+const city_id = city.data[0].id;
 const cases = {
+  professionals: { name: "Profissional sintético", city_id },
+  organizations: { name: "Estabelecimento sintético", city_id, category: "Clínica" },
   articles: { title: "Matéria sintética", category: "Homologação", excerpt: "Resumo sintético" },
   magazines: { title: "Revista sintética", edition: 99991, year: 2099 },
   podcasts: { title: "Episódio sintético", guest: "Convidado fictício", media_url: "https://www.youtube.com/watch?v=00000000000" },
@@ -66,6 +72,18 @@ for (const [table, fields] of Object.entries(cases)) {
   assert.equal(create.status, 201, `${table} rascunho: ${create.data?.code ?? ""}`);
   try {
     await absent();
+    if (table === "professionals" || table === "organizations") {
+      const changed = await request(rest, route, "PATCH", {
+        name: fields.name + " revisado",
+        ...(table === "professionals"
+          ? { photo_url: "https://example.invalid/foto-sintetica.webp" }
+          : { phone: "(00) 0000-0000" }),
+      }, tokens.superadmin);
+      assert.equal(changed.status, 200, `${table} edição: ${changed.data?.code ?? ""}`);
+      assert.equal(changed.data[0]?.name, fields.name + " revisado");
+      assert.equal(changed.data[0]?.[table === "professionals" ? "photo_url" : "phone"],
+        table === "professionals" ? "https://example.invalid/foto-sintetica.webp" : "(00) 0000-0000");
+    }
     await transition("in_review");
     await transition("approved");
     await transition("published");
