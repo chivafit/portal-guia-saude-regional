@@ -9050,3 +9050,25 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 @media (prefers-reduced-motion:reduce) {
   :is(.official-home,.gsm-home) :is(a,button) { transition:none!important; animation:none!important; }
 }
+
+/* Etapa 11.11 — acabamento administrativo */
+.ga-app .ga-page-head > div:first-child { flex:1 1 320px; min-width:0; }
+.ga-app .ga-page-actions { flex:0 1 auto; align-items:center; }
+.ga-app .ga-nav { scrollbar-width:thin; scrollbar-color:#cbd5e1 transparent; }
+.ga-app .ga-toolbar .ga-filter.is-search { flex:2 1 260px; min-width:min(100%,240px); max-width:none; }
+.ga-app .ga-toolbar .ga-filter:not(.is-search) { flex:1 1 145px; max-width:100%; }
+.ga-app .ga-toolbar .ga-filter select { width:100%; min-width:0; max-width:100%; }
+.ga-app .ga-toolbar .ga-filter.is-search input { width:100%; }
+.ga-app .ga-thumb.is-empty { display:grid; place-items:center; color:var(--ga-muted); font-size:1rem; }
+.ga-app .ga-table-date { white-space:nowrap; font-variant-numeric:tabular-nums; font-size:.8125rem; }
+.ga-app .ga-account-identity { margin:8px 10px 4px; font-weight:600; overflow-wrap:anywhere; }
+.ga-app .ga-stats-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ga-app .ga-stats-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ga-app .ga-stats-five { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+.ga-app .ga-subtitle { color:var(--ga-navy); font-weight:600; margin-top:24px; }
+@media(max-width:640px) {
+ .ga-app .ga-page-head > div:first-child { flex-basis:100%; }
+ .ga-app .ga-toolbar .ga-filter.is-search { flex-basis:100%; }
+ .ga-app .ga-stats-two,.ga-app .ga-stats-three,.ga-app .ga-stats-five { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+ .ga-app .ga-table-date { white-space:normal; }
+}
