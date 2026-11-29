@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GuiaSaudeLogo } from "@/components/GuiaSaudeLogo";
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
@@ -45,7 +46,7 @@ function Sidebar({ access, collapsed, onCollapse, open, onClose }: { access: Acc
     <aside id="ga-admin-sidebar" className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
       <div className="ga-sidebar-head">
         <Link href="/admin/" className="ga-brand" onClick={onClose}>
-          <span className="ga-brand-mark" aria-hidden="true">GS</span>
+          <span className="ga-brand-mark" aria-hidden="true"><GuiaSaudeLogo compact /></span>
           <span className="ga-brand-text">Guia Saúde<small>Painel administrativo</small></span>
         </Link>
         <button type="button" className="ga-icon-button ga-only-mobile" onClick={onClose} aria-label="Fechar menu"><X size={18} aria-hidden="true" /></button>
