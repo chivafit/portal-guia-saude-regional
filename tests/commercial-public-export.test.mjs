@@ -1,0 +1,17 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import test from "node:test";
+
+test("Anuncie exportado mantém catálogo comercial e seleção de interesse", () => {
+  const html = readFileSync(new URL("../out/anuncie/index.html", import.meta.url), "utf8");
+  for (const value of ["Profissionais Fundadores", "R$ 49,90/mês", "R$ 99,90/mês", "R$ 199,90/mês", "R$ 69,90/mês", "R$ 499/ano", "R$ 999/ano", "R$ 1.999/ano", "R$ 149,90/mês", "R$ 299,90/mês", "R$ 499,90/mês", "R$ 990/mês"]) {
+    assert.ok(html.includes(value), value);
+  }
+  assert.ok(html.includes('id="planos"'));
+  assert.ok(html.includes('id="form-proposta"'));
+  const formats = JSON.parse(html.match(/var FORMATOS = (\[[^\n]+\]);/)[1]);
+  for (let i = 0; i < formats.length; i++) {
+    assert.ok(html.includes('data-chip="' + i + '"'), formats[i]);
+    assert.ok(html.includes('data-pick="' + i + '"'), formats[i]);
+  }
+});
