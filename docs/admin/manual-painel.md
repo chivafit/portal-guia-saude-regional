@@ -108,6 +108,15 @@ O calendário mostra o mês. Se dois plantões da mesma farmácia se sobrepusere
 
 ## 11. Comercial e financeiro
 
+### Funil comercial
+
+O funil exige acesso de gestão comercial e depende da liberação do CRM. Se aparecer **Funil indisponível**, registre a mensagem para a administração e use **Tentar novamente** após a confirmação de liberação.
+
+1. Crie a oportunidade e registre a próxima ação e a data do retorno para que ela apareça na agenda.
+2. Registre cada contato no histórico da oportunidade. Inclua somente as informações necessárias para acompanhar a negociação.
+3. Abra a proposta da oportunidade, revise valor, periodicidade, entregas e validade e use **Arquivar nova revisão**. Para compartilhar um PDF, visualize a revisão arquivada e salve pela janela de impressão.
+4. Quando o cliente confirmar, abra **Registrar aceite** na revisão correspondente e informe quem aceitou e a referência da evidência. O registro guarda o aceite administrativo. A formalização do contrato e o lançamento do pagamento seguem pelos módulos comerciais.
+
 > Não há cobrança automática. O painel registra o que foi combinado e pago; nada é cobrado do cliente pelo sistema.
 
 - **Planos comerciais:** crie o plano (nome, público, preço mensal e anual). Ele começa como **Rascunho**; mude a situação para **Ativo** quando for vender e para **Arquivado** quando sair de linha (contratos antigos não mudam). Plano gratuito: deixe o preço vazio.
