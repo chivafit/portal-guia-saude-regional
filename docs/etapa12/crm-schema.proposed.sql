@@ -35,4 +35,25 @@ create policy crm_insert on public.crm_opportunities for insert to authenticated
 create policy crm_update on public.crm_opportunities for update to authenticated using ((select authz.has_permission('commercial.manage'))) with check ((select authz.has_permission('commercial.manage')));
 create policy crm_contacts_read on public.crm_contacts for select to authenticated using ((select authz.has_permission('commercial.manage')));
 create policy crm_contacts_insert on public.crm_contacts for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()));
+create table public.crm_proposals (
+ id uuid primary key default gen_random_uuid(),
+ opportunity_id uuid not null references public.crm_opportunities(id),
+ revision bigint generated always as identity unique,
+ customer text not null check (char_length(trim(customer)) between 1 and 160),
+ plan text not null check (char_length(trim(plan)) between 1 and 100),
+ amount_cents integer not null check (amount_cents>=0),
+ billing text not null check (billing in ('Mensal','Anual','Avulso')),
+ validity date not null,
+ benefits text not null check (char_length(trim(benefits)) between 1 and 4000),
+ terms text not null default '' check (char_length(terms)<=2000),
+ created_by uuid not null default auth.uid() references auth.users(id),
+ created_at timestamptz not null default now()
+);
+create index crm_proposals_opportunity_idx on public.crm_proposals(opportunity_id,revision desc);
+alter table public.crm_proposals enable row level security;
+revoke all on public.crm_proposals from public, anon, authenticated;
+grant select on public.crm_proposals to authenticated;
+grant insert(opportunity_id,customer,plan,amount_cents,billing,validity,benefits,terms) on public.crm_proposals to authenticated;
+create policy crm_proposals_read on public.crm_proposals for select to authenticated using ((select authz.has_permission('commercial.manage')));
+create policy crm_proposals_insert on public.crm_proposals for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()) and validity >= (now() at time zone 'America/Sao_Paulo')::date);
 commit;
