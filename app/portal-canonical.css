@@ -9087,3 +9087,24 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 .ga-app .ga-dashboard .ga-card { overflow-wrap: anywhere; }
 .ga-app .ga-dashboard a.ga-stat:hover { border-color: var(--ga-blue); }
 .ga-app .ga-dashboard :is(a, button):focus-visible { outline-offset: 4px; }
+
+/* Priority routes: readable at narrow widths, consistent focus and contact. */
+html body :is(.official-search-form,.gsm-search,.ms-search,.gss-search):focus-within {
+  outline: 2px solid #2448bd;
+  outline-offset: 3px;
+}
+html body :is(.ms,.gss,.pf-page,.desktop-home,.gsm-home) :focus-visible {
+  outline: 2px solid #2448bd;
+  outline-offset: 3px;
+}
+html body .gss-aside {
+  align-self: start;
+}
+@media (max-width: 430px) {
+  html body .gsm-top { flex-wrap: wrap; gap: 8px; }
+  html body .hm-search-row > form { min-width: 0; }
+  html body .ms-results-toolbar { flex-wrap: wrap; gap: 8px; }
+  html body .ms-chips { flex-wrap: wrap; }
+  html body .pf-hero-info { min-width: 0; overflow-wrap: anywhere; }
+  html body .pf-contact-actions .pf-btn { min-height: 46px; }
+}
