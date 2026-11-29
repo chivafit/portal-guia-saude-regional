@@ -1,6 +1,6 @@
 # Etapa 10 — Relatório consolidado
 
-Data: 2026-11-29. Referência: `main` em `f423b72` (produção READY). Branch de revisão: `claude/etapa10-integracao`, [PR #171](https://github.com/chivafit/portal-guia-saude-regional/pull/171).
+Data: 2026-11-29, atualizado depois dos PRs #171, #172, #173 e #175. Produção READY a partir da `main`.
 
 Consolida o trabalho do Claude (blocos 10.1–10.4), do Codex (sombra, homologação, manifesto, correção da Vercel) e do ChatGPT (etapa 11), com uma auditoria independente feita nesta data.
 
@@ -18,7 +18,10 @@ Legenda:
 | Diagnóstico e arquitetura (10.1/10.2) | Aprovado | Claude | `diagnostico.md` |
 | Camada pública segura (views `security_invoker`, privilégio por coluna, `public_data` por lista de campos) | **Aplicado** (`public_layer`, versão registrada `20261129123819`) | Claude | `10.3-camada-publica.md`; SQL 49/49; API real |
 | Rotação da chave pública (`sb_publishable_BPCz…`) na Vercel (Production/Preview) | **Publicado** | Claude | JS de produção só com a publishable nova |
-| Chave fora do código-fonte e workflows dos apps | **Implementado** (PR #171) | Claude | `npm test` OK; o build falha sem chave ou com chave privilegiada |
+| Chave fora do código-fonte e workflows dos apps | **Publicado** (PR #171) | Claude | `npm test` OK; o build falha sem chave ou com chave privilegiada |
+| Detecção de chave privilegiada decodificando o JWT (apontamento P1 do Codex no #171) | **Publicado** (PR #173) | Claude | O caso `service_role` reproduzido agora é recusado; 5 testes |
+| Edição controlada de posições e datas pelo painel (`20261130102000`) | **Implementado, não aplicado** | Claude | `npm run test:editorial-staff` em Postgres embarcado: anônimo, sem papel, leitura, gravação, escopo por cidade, restrições, auditoria e rollback |
+| Catálogo comercial em `/anuncie/` (etapa 12) | **Publicado** (PRs #172 e #175) | ChatGPT | Preços aprovados visíveis em produção |
 | Leitor opcional de metadados editoriais (`lib/public-editorial-metadata.ts`) | **Publicado inativo** (snapshot `null`) | Codex | `tests/vercel-build.test.mjs` exige `null` em produção |
 | Migration de posições e datas públicas (`20261130101000`) | **Implementado, não aplicado** | Codex | Homologado em Postgres embarcado; ausente do histórico de produção |
 | Sombra e reconciliação (302 HTML, sitemap, JSON dos apps) | **Homologado** | Codex (e sombra independente do Claude) | 0 diferenças após normalização (Codex); perfis 150/150 e podcasts 27/27 idênticos (Claude) |
@@ -53,7 +56,7 @@ Legenda:
   - não há JWT legado, `sb_secret_` nem `service_role`;
   - a Vercel tem uma única variável.
 - **Security Advisor:** apenas a proteção contra senhas vazadas, que exige o plano Pro.
-- **Contas:** 2 superadministradoras ativas. O login do responsável foi registrado às 13h06; a segunda ainda não entrou.
+- **Contas:** 2 superadministradoras ativas. O login de `c***@cadarquitetura.com.br` está registrado. `r***@hotmail.com` (Renata) **ainda não tem login registrado no Supabase** (`last_sign_in_at` vazio na consulta de 2026-11-29, mesmo com o acesso informado); vale confirmar a conta usada.
 
 ### Integridade dos dados
 
@@ -91,23 +94,34 @@ A conexão `guia-saude-backup` (Codex) será a primeira a usar a senha nova.
 | 2 | `tests/e2e/admin-e2e.mjs` usa `sb_publishable_uQDT…`, que **não está mais registrada**. O E2E falharia | Média | Corrigido no PR #171 |
 | 3 | Os workflows dos apps não recebem a chave pública | Média | Corrigido no PR #171. Falta cadastrar a variável no GitHub |
 | 4 | Falhas de produção #169/#170: o `buildCommand` começava com `test "$VERCEL_ENV" = preview && …`, que falha em produção | Alta (já resolvida) | Corrigido em `f423b72`, com teste de proteção |
-| 5 | A migration `20261130101000` não dá à equipe permissão para ler ou editar posições e datas: só o dono do banco grava | Funcional | Pendente: acrescentar políticas `rbac_manage` antes de aplicar, se a edição pelo painel for desejada |
+| 5 | A migration `20261130101000` não dá à equipe permissão para ler ou editar posições e datas: só o dono do banco grava | Funcional | Resolvido sem aplicar: `20261130102000_editorial_metadata_staff.sql`, com rollback e teste `npm run test:editorial-staff` |
 | 6 | **Histórico de migrations divergente:** os arquivos do Git têm versões diferentes das registradas no banco (ex.: `public_layer` é `20261130100000` no Git e `20261129123819` no banco). A migration inicial `20261127155728` e as três de snapshot que vieram logo depois **não estão no Git**. A recuperação das 30 históricas feita pelo Codex não está na `main` | Alta para reconstruções | Pendente: versionar as migrations recuperadas e alinhar o histórico (`supabase migration repair`) antes de usar a CLI contra produção |
 | 7 | A etapa 11 também alterou estilos do **portal público** (início, busca, filtros, foco visível), não só do painel | Informativo | Sem regressão de SEO; revisão visual fica com o responsável |
-| 8 | Divergências de dados que precisam ser corrigidas antes de trocar a fonte, com aprovação: imagem de 18 podcasts no banco (foto do convidado em vez da capa do episódio); `aliases` e `website` ausentes da projeção em 1 registro cada; ordem dos profissionais sem campo no banco; `lastVerifiedAt` exibido no site mas fora da lista pública (o Codex resolveu com `organization_public_update_dates`) | Média | Pendente (10.5) |
+| 8 | Divergências de dados que precisam ser corrigidas antes de trocar a fonte, com aprovação: imagem de 18 podcasts no banco (foto do convidado em vez da capa do episódio); `aliases` e `website` ausentes da projeção em 1 registro cada; ordem dos profissionais sem campo no banco; `lastVerifiedAt` exibido no site mas fora da lista pública (o Codex resolveu com `organization_public_update_dates`) | Média | Valores atuais e propostos em `correcoes-cadastrais.md`, aguardando aprovação |
+| 9 | PR #172: as mudanças em `app/anuncie/` não apareciam no site, porque `apply-public-site.mjs` substitui a rota pelo HTML de `site-publico/` | Média | Corrigido pelo ChatGPT no PR #175 |
+| 10 | O PR #175 adicionou `tests/commercial-public-export.test.mjs`, que exige o site público aplicado. O `npm test` **falhava** fora da Vercel, inclusive nos builds dos apps (`build:app`) | Alta para os apps | Corrigido no PR desta revisão: o teste roda na Vercel e com `APPLY_PUBLIC_SITE=1` e é pulado, com motivo, nos demais builds |
+| 11 | Preços comerciais públicos em `/anuncie/` com a Vercel no plano **Hobby**, que os Termos restringem a uso não comercial. O próprio PR #175 pedia para aguardar a regularização da hospedagem | Contratual | Pendente: decisão do responsável |
 
 Não foram encontrados conflitos de código entre os trabalhos depois da integração. A camada de snapshot do Claude, que duplicava a sombra do Codex, foi descartada; prevalece o mecanismo do Codex.
 
-## 4. Pendências para encerrar a etapa 10
+## 4. Pendências em ordem de prioridade
 
-1. Fazer o merge do PR #171, depois de cadastrar `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` em *GitHub → Settings → Secrets and variables → Actions → Variables*.
-2. **Backup real do banco e restauração isolada** (Codex), mais a cópia do Storage já validada. Pré-requisito de qualquer publicação.
-3. Versionar as migrations históricas recuperadas e alinhar o histórico (achado 6).
-4. Decidir as políticas de edição da migration `20261130101000` (achado 5) e aprovar sua aplicação.
-5. Aprovar as correções de dados do achado 8.
-6. Autorizar a publicação de conciliação, com build e preview conferidos contra o manifesto.
-7. Primeiro acesso da segunda superadministradora.
-8. Antes da operação comercial: plano Pro da Vercel (os Termos restringem o Hobby a uso não comercial).
+**Bloqueiam a publicação dos registros do banco**
+1. **Backup real do banco e restauração isolada** (Codex), mais a cópia já validada dos 96 objetos do Storage. O plano Free não tem backup automático.
+2. **Recuperar e versionar o histórico de migrations** (Codex): a migration inicial e as três de snapshot que vieram logo depois, e o alinhamento das versões do Git com as do banco. Precede qualquer uso da CLI contra produção.
+3. **Homologação final** no Supabase isolado das migrations `20261130101000` (Codex) e `20261130102000` (edição pela equipe), com PostgREST e RBAC reais. Depois, aprovação da aplicação em produção.
+4. **Aprovação das correções cadastrais** em `correcoes-cadastrais.md`: imagem de 18 podcasts, 1 apelido, 1 site e a ordem de exibição dos profissionais.
+5. **Publicação de conciliação** (150 profissionais, 68 estabelecimentos, 11 matérias, 27 podcasts, 11 revistas), conferida contra o manifesto do Codex em build e prévia. Exige autorização explícita.
+
+**Operação e contrato**
+6. **Hospedagem comercial:** os preços já estão públicos com a Vercel no Hobby. Regularizar o plano (Pro) ou decidir como tratar isso.
+7. Confirmar o primeiro login registrado da Renata.
+8. Cadastrar `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` nas variáveis do GitHub Actions, antes de gerar os apps.
+9. Novas versões dos apps nas lojas, depois da integração. As versões instaladas usam a chave antiga e o login dentro delas não funciona.
+
+**Mantidas adiadas por decisão**
+10. Fila automática (Deploy Hook, Vault, `pg_cron`, `pg_net`), Turnstile, MFA obrigatório, SMTP e Resend.
+11. Desativar as chaves legadas, depois de migrar a Edge Function `admin-invite` para as chaves novas.
 
 ## 5. Rollback e retirada emergencial
 
