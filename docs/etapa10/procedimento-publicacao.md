@@ -24,7 +24,7 @@ Como foi feito:
 - SHA-256: `287478cf622801af00acaec5bc24fca8f0a2fdf51ac47aee18cbc1428bd765a8`
 - MD5: `36238fb522f0797d6b060992e688ffb2`
 
-O manifesto de 333 do Codex está no pacote privado. **Ele precisa confirmar que o seu manifesto gera esta mesma impressão digital.** Sem essa confirmação a execução não começa.
+O manifesto original de 333 do Codex no pacote privado foi conferido com este formato e produziu o SHA-256 esperado. Uma leitura independente do Supabase confirmou os mesmos 333 rascunhos. Revalide ambos antes da janela.
 
 ## Condições para executar
 
@@ -32,7 +32,7 @@ Todas obrigatórias, nesta ordem:
 
 1. **Alinhamento das migrations confirmado pelo Codex:**
    - ledger em `ledger-historico.tsv`;
-   - `scripts/assemble-etapa10-migrations.py`;
+   - `scripts/assemble-etapa10-migrations.py DIRETORIO_SQL_PRIVADO DESTINO_NOVO --through 20261130104000` monta somente as 30 históricas e as quatro desta janela;
    - o histórico remoto continua sendo a referência.
 2. **Backup atualizado no dia da janela**, com checksum registrado, além da cópia já validada dos 96 objetos do Storage.
 3. **Impressão digital dos 333** confirmada pelo Codex.

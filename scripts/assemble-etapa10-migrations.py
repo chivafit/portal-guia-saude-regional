@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("historical_sql", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--through", help="Última versão incluída, para isolar uma janela de migrations.")
     args = parser.parse_args()
     ledger = ROOT / "docs/etapa10/ledger-historico.tsv"
     with ledger.open() as stream:
@@ -27,6 +28,9 @@ def main():
         verified.append(source)
     aliases = {row["git_version"]: row["git_sha256"] for row in rows if row["git_version"] != "-"}
     current = sorted((ROOT / "supabase/migrations").glob("*.sql"))
+    current_versions = [source.name.split("_", 1)[0] for source in current]
+    if len(set(current_versions)) != len(current_versions):
+        parser.error("O Git contém arquivos com versões duplicadas.")
     for source in current:
         version = source.name.split("_", 1)[0]
         if version in aliases:
@@ -36,6 +40,11 @@ def main():
         if version <= versions[-1]:
             parser.error(f"Migration nova fora de ordem: {source.name}")
         verified.append(source)
+    if args.through:
+        retained_versions = {source.name.split("_", 1)[0] for source in verified}
+        if args.through not in retained_versions or args.through < versions[-1]:
+            parser.error("Versão final deve estar na cadeia e preservar o histórico completo.")
+        verified = [source for source in verified if source.name.split("_", 1)[0] <= args.through]
     args.destination.mkdir(mode=0o700, parents=False, exist_ok=False)
     for source in verified:
         shutil.copyfile(source, args.destination / source.name)
