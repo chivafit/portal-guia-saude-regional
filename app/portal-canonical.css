@@ -9187,3 +9187,7 @@ html body .hos-podcast-page .hos-podcast-row p:not(#gs):not(#p):not(#z) {
     opacity: 1 !important;
   }
 }
+html body .official-featured .official-professional-copy > em:not(#gs):not(#p):not(#z) {
+  color: #43536b !important;
+  opacity: 1 !important;
+}
