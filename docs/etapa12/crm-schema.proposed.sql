@@ -56,4 +56,20 @@ grant select on public.crm_proposals to authenticated;
 grant insert(opportunity_id,customer,plan,amount_cents,billing,validity,benefits,terms) on public.crm_proposals to authenticated;
 create policy crm_proposals_read on public.crm_proposals for select to authenticated using ((select authz.has_permission('commercial.manage')));
 create policy crm_proposals_insert on public.crm_proposals for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()) and validity >= (now() at time zone 'America/Sao_Paulo')::date);
+create table public.crm_acceptances (
+ proposal_id uuid primary key references public.crm_proposals(id),
+ accepted_by_name text not null check (char_length(trim(accepted_by_name)) between 1 and 160),
+ evidence text not null check (char_length(trim(evidence)) between 1 and 2000),
+ recorded_by uuid not null default auth.uid() references auth.users(id),
+ recorded_at timestamptz not null default now()
+);
+alter table public.crm_acceptances enable row level security;
+revoke all on public.crm_acceptances from public, anon, authenticated;
+grant select on public.crm_acceptances to authenticated;
+grant insert(proposal_id,accepted_by_name,evidence) on public.crm_acceptances to authenticated;
+create policy crm_acceptances_read on public.crm_acceptances for select to authenticated using ((select authz.has_permission('commercial.manage')));
+create policy crm_acceptances_insert on public.crm_acceptances for insert to authenticated with check (
+ (select authz.has_permission('commercial.manage')) and recorded_by=(select auth.uid())
+ and exists(select 1 from public.crm_proposals p where p.id=proposal_id and p.validity >= (now() at time zone 'America/Sao_Paulo')::date)
+);
 commit;
