@@ -316,6 +316,9 @@ export function FieldInput({ field, value, onChange, values, error, disabled, sl
     case "number":
       input = <input {...common} type="number" value={value === null || value === undefined ? "" : String(value)} onChange={(event) => onChange(event.target.value === "" ? null : Number(event.target.value))} />;
       break;
+    case "money":
+      input = <input {...common} type="number" inputMode="decimal" min={0} step="0.01" value={value === null || value === undefined ? "" : String(value)} onChange={(event) => onChange(event.target.value === "" ? null : Math.round(Number(event.target.value) * 100) / 100)} />;
+      break;
     case "boolean":
       input = <label className="ga-switch"><input {...common} type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} /><span>{value ? "Sim" : "Não"}</span></label>;
       break;

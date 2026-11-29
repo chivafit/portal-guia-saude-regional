@@ -5,7 +5,7 @@ import { isHttpUrl, isYoutubeUrl, isEmail } from "./format";
 
 export type FieldType =
   | "text" | "textarea" | "number" | "boolean" | "select" | "date" | "datetime" | "url" | "email" | "tel"
-  | "slug" | "tags" | "list" | "image" | "images" | "file" | "richtext" | "fk" | "uuids" | "m2m" | "locations" | "readonly";
+  | "money" | "slug" | "tags" | "list" | "image" | "images" | "file" | "richtext" | "fk" | "uuids" | "m2m" | "locations" | "readonly";
 
 export type RefConfig = { table: string; label: string; filter?: { column: string; op: "eq" | "ilike"; value: string } };
 
@@ -31,7 +31,7 @@ export type Field = {
   editPermission?: string;
 };
 
-export type Column = { key: string; label: string; kind?: "text" | "status" | "date" | "datetime" | "bool" | "featured" | "image" | "count" | "badge"; sortable?: boolean };
+export type Column = { key: string; label: string; options?: { value: string; label: string }[]; kind?: "text" | "money" | "status" | "date" | "datetime" | "bool" | "featured" | "image" | "count" | "badge"; sortable?: boolean };
 
 export type Filter = {
   key: string;
@@ -68,6 +68,8 @@ export type Resource = {
   publicPath?: (row: Record<string, unknown>) => string | null;
   description?: string;
   allowDelete?: boolean;
+  /** Campos do formulário novo que podem vir pré-preenchidos pela URL (?campo=valor). */
+  prefill?: string[];
 };
 
 const STATUS_FILTER: Filter = {
@@ -78,6 +80,18 @@ const STATUS_FILTER: Filter = {
   ],
 };
 const CITY_REF: RefConfig = { table: "cities", label: "name" };
+const PLAN_REF: RefConfig = { table: "commercial_plans", label: "name" };
+const ADVERTISER_REF: RefConfig = { table: "advertisers", label: "name" };
+export const PLAN_STATUS = [{ value: "draft", label: "Rascunho" }, { value: "active", label: "Ativo" }, { value: "archived", label: "Arquivado" }];
+export const AUDIENCE = [{ value: "professional", label: "Profissionais" }, { value: "organization", label: "Estabelecimentos" }, { value: "any", label: "Todos" }];
+export const PROMO_KIND = [{ value: "discount", label: "Desconto" }, { value: "campaign", label: "Campanha" }, { value: "founder", label: "Parceiro fundador" }];
+export const BILLING_CYCLE = [{ value: "monthly", label: "Mensal" }, { value: "yearly", label: "Anual" }, { value: "one_time", label: "Avulso" }];
+export const CONTRACT_STATUS = [{ value: "draft", label: "Rascunho" }, { value: "active", label: "Vigente" }, { value: "suspended", label: "Suspenso" }, { value: "cancelled", label: "Cancelado" }, { value: "ended", label: "Encerrado" }];
+export const PAYMENT_STATUS = [{ value: "pending", label: "Pendente" }, { value: "paid", label: "Pago" }, { value: "cancelled", label: "Cancelado" }, { value: "refunded", label: "Estornado" }];
+export const PAYMENT_METHOD = [{ value: "pix", label: "Pix" }, { value: "boleto", label: "Boleto" }, { value: "cartao", label: "Cartão" }, { value: "transferencia", label: "Transferência" }, { value: "dinheiro", label: "Dinheiro" }, { value: "outro", label: "Outro" }];
+export const AD_CHANNEL = [{ value: "portal_banner", label: "Banner no portal" }, { value: "portal_highlight", label: "Destaque patrocinado" }, { value: "sponsored_content", label: "Conteúdo patrocinado" }, { value: "magazine", label: "Revista" }, { value: "podcast", label: "Podcast" }, { value: "instagram", label: "Instagram" }, { value: "one_off", label: "Avulso" }];
+export const BOOKING_STATUS = [{ value: "reserved", label: "Reservado" }, { value: "active", label: "Em veiculação" }, { value: "finished", label: "Finalizado" }, { value: "cancelled", label: "Cancelado" }];
+
 const CITY_FILTER: Filter = { key: "city_id", label: "Cidade", mode: "eq", ref: CITY_REF };
 const FEATURED_FILTER: Filter = {
   key: "featured", label: "Destaque", mode: "featured",
@@ -410,17 +424,190 @@ export const RESOURCES: Record<string, Resource> = {
 
   commercial_plans: {
     key: "commercial_plans", path: "/admin/planos/", title: "Planos comerciais", singular: "plano",
-    table: "commercial_plans", permission: "commercial.manage", readPermission: "commercial.manage",
-    select: "id, name, benefits, active, updated_at",
+    table: "commercial_plans", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, name, audience, price_monthly, price_yearly, status, sort_order, updated_at",
     titleField: "name", searchColumns: ["name"],
-    columns: [{ key: "name", label: "Plano", sortable: true }, { key: "benefits", label: "Benefícios" }, { key: "active", label: "Ativo", kind: "bool" }],
-    filters: [], workflow: false, orderBy: { column: "name", ascending: true }, defaults: { active: true },
-    description: "Planos configuráveis, sem preços. Valores e contratos são tratados fora do portal.",
+    columns: [
+      { key: "name", label: "Plano", sortable: true }, { key: "audience", label: "Público", kind: "badge", options: AUDIENCE },
+      { key: "price_monthly", label: "Mensal", kind: "money", sortable: true }, { key: "price_yearly", label: "Anual", kind: "money", sortable: true },
+      { key: "status", label: "Situação", kind: "badge", options: PLAN_STATUS },
+    ],
+    filters: [
+      { key: "status", label: "Situação", mode: "eq", options: PLAN_STATUS },
+      { key: "audience", label: "Público", mode: "eq", options: AUDIENCE },
+    ],
+    workflow: false, orderBy: { column: "sort_order", ascending: true }, defaults: { status: "draft", audience: "professional" },
+    description: "Os preços são cadastrados pela equipe e só valem para contratos registrados. Um plano novo começa como rascunho; nenhum plano é atribuído automaticamente a profissionais.",
     fields: [
-      { key: "name", label: "Nome do plano", type: "text", required: true, maxLength: 80 },
+      { key: "name", label: "Nome do plano", type: "text", required: true, maxLength: 80, section: "Plano" },
+      { key: "audience", label: "Público", type: "select", options: AUDIENCE, required: true, section: "Plano" },
+      { key: "status", label: "Situação", type: "select", options: PLAN_STATUS, required: true, section: "Plano", help: "Arquivar tira o plano das novas vendas sem afetar contratos existentes." },
+      { key: "sort_order", label: "Ordem de exibição", type: "number", section: "Plano" },
+      { key: "description", label: "Descrição", type: "textarea", maxLength: 2000, wide: true, section: "Plano" },
+      { key: "price_monthly", label: "Preço mensal (R$)", type: "money", section: "Preços", help: "Deixe vazio para plano gratuito ou sob consulta." },
+      { key: "price_yearly", label: "Preço anual (R$)", type: "money", section: "Preços", help: "Valor total cobrado por 12 meses." },
+      { key: "benefits", label: "Resumo dos benefícios", type: "list", section: "Benefícios", help: "Um por linha. Para quantidades e detalhes, use Comercial → Benefícios." },
+    ],
+  },
+
+  plan_benefits: {
+    key: "plan_benefits", path: "/admin/beneficios/", title: "Benefícios dos planos", singular: "benefício",
+    table: "plan_benefits", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, label, quantity, active, sort_order, plan_id, plan:commercial_plans(name), updated_at",
+    titleField: "label", searchColumns: ["label"],
+    columns: [{ key: "label", label: "Benefício", sortable: true }, { key: "plan.name", label: "Plano" }, { key: "quantity", label: "Quantidade" }, { key: "active", label: "Ativo", kind: "bool" }],
+    filters: [{ key: "plan_id", label: "Plano", mode: "eq", ref: PLAN_REF }, { key: "active", label: "Situação", mode: "bool", options: [{ value: "true", label: "Ativos" }, { value: "false", label: "Inativos" }] }],
+    workflow: false, orderBy: { column: "sort_order", ascending: true }, defaults: { active: true }, prefill: ["plan_id"],
+    description: "Cada benefício é configurado individualmente por plano (ex.: fotos na galeria, destaques por mês).",
+    fields: [
+      { key: "plan_id", label: "Plano", type: "fk", ref: PLAN_REF, required: true },
+      { key: "label", label: "Benefício", type: "text", required: true, maxLength: 160 },
+      { key: "quantity", label: "Quantidade", type: "number", help: "Opcional. Ex.: 10 fotos, 2 destaques por mês." },
+      { key: "sort_order", label: "Ordem", type: "number" },
+      { key: "active", label: "Benefício ativo", type: "boolean" },
+      { key: "description", label: "Detalhes", type: "textarea", maxLength: 1000, wide: true },
+    ],
+  },
+
+  commercial_promotions: {
+    key: "commercial_promotions", path: "/admin/promocoes/", title: "Promoções e condições especiais", singular: "promoção",
+    table: "commercial_promotions", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, name, kind, discount_type, discount_value, starts_on, ends_on, status, plan:commercial_plans(name), updated_at",
+    titleField: "name", searchColumns: ["name"],
+    columns: [
+      { key: "name", label: "Promoção", sortable: true }, { key: "kind", label: "Tipo", kind: "badge", options: PROMO_KIND }, { key: "plan.name", label: "Plano" },
+      { key: "discount_value", label: "Desconto" }, { key: "starts_on", label: "Início", kind: "date", sortable: true },
+      { key: "ends_on", label: "Término", kind: "date", sortable: true }, { key: "status", label: "Situação", kind: "badge", options: PLAN_STATUS },
+    ],
+    filters: [{ key: "kind", label: "Tipo", mode: "eq", options: PROMO_KIND }, { key: "status", label: "Situação", mode: "eq", options: PLAN_STATUS }],
+    workflow: false, orderBy: { column: "starts_on", ascending: false }, defaults: { status: "draft", kind: "discount" },
+    description: "Descontos, campanhas e condições de parceiros fundadores. São aplicados manualmente ao registrar um contrato.",
+    fields: [
+      { key: "name", label: "Nome", type: "text", required: true, maxLength: 120, section: "Promoção" },
+      { key: "kind", label: "Tipo", type: "select", options: PROMO_KIND, required: true, section: "Promoção" },
+      { key: "status", label: "Situação", type: "select", options: PLAN_STATUS, required: true, section: "Promoção" },
+      { key: "plan_id", label: "Plano (opcional)", type: "fk", ref: PLAN_REF, section: "Promoção", help: "Vazio = vale para qualquer plano." },
+      { key: "discount_type", label: "Tipo de desconto", type: "select", options: [{ value: "percent", label: "Percentual (%)" }, { value: "amount", label: "Valor fixo (R$)" }], section: "Desconto" },
+      { key: "discount_value", label: "Desconto", type: "money", section: "Desconto", validate: (v) => (v !== null && v !== undefined && Number(v) < 0 ? "Informe um valor positivo." : null) },
+      { key: "starts_on", label: "Início", type: "date", section: "Vigência" },
+      { key: "ends_on", label: "Término", type: "date", section: "Vigência" },
+      { key: "max_redemptions", label: "Limite de contratos", type: "number", section: "Vigência", help: "Ex.: primeiros 20 parceiros fundadores." },
+      { key: "conditions", label: "Condições", type: "textarea", maxLength: 3000, wide: true, section: "Condições" },
+    ],
+  },
+
+  commercial_contracts: {
+    key: "commercial_contracts", path: "/admin/contratos/", title: "Contratos", singular: "contrato",
+    table: "commercial_contracts", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, title, advertiser_id, billing_cycle, amount, starts_on, ends_on, auto_renew, status, advertiser:advertisers(name), plan:commercial_plans(name), updated_at",
+    titleField: "title", searchColumns: ["title", "notes"],
+    columns: [
+      { key: "advertiser.name", label: "Anunciante" }, { key: "plan.name", label: "Plano" }, { key: "billing_cycle", label: "Ciclo", kind: "badge", options: BILLING_CYCLE },
+      { key: "amount", label: "Valor", kind: "money", sortable: true }, { key: "starts_on", label: "Início", kind: "date", sortable: true },
+      { key: "ends_on", label: "Término", kind: "date", sortable: true }, { key: "status", label: "Situação", kind: "badge", options: CONTRACT_STATUS },
+    ],
+    filters: [
+      { key: "status", label: "Situação", mode: "eq", options: CONTRACT_STATUS },
+      { key: "billing_cycle", label: "Ciclo", mode: "eq", options: BILLING_CYCLE },
+      { key: "advertiser_id", label: "Anunciante", mode: "eq", ref: ADVERTISER_REF },
+      { key: "plan_id", label: "Plano", mode: "eq", ref: PLAN_REF },
+    ],
+    workflow: false, orderBy: { column: "starts_on", ascending: false }, defaults: { status: "draft", billing_cycle: "monthly", auto_renew: false },
+    prefill: ["advertiser_id", "plan_id", "promotion_id", "professional_id", "organization_id", "billing_cycle", "amount", "starts_on", "ends_on", "auto_renew", "renewed_from"],
+    description: "Registro interno do que foi efetivamente contratado. Não há cobrança automática: os pagamentos são lançados manualmente.",
+    fields: [
+      { key: "advertiser_id", label: "Anunciante", type: "fk", ref: ADVERTISER_REF, required: true, section: "Contrato" },
+      { key: "plan_id", label: "Plano", type: "fk", ref: PLAN_REF, section: "Contrato" },
+      { key: "promotion_id", label: "Promoção ou condição especial", type: "fk", ref: { table: "commercial_promotions", label: "name" }, section: "Contrato" },
+      { key: "status", label: "Situação", type: "select", options: CONTRACT_STATUS, required: true, section: "Contrato" },
+      { key: "professional_id", label: "Profissional beneficiado", type: "fk", ref: { table: "professionals", label: "name" }, section: "Beneficiário" },
+      { key: "organization_id", label: "Estabelecimento beneficiado", type: "fk", ref: { table: "organizations", label: "name" }, section: "Beneficiário" },
+      { key: "billing_cycle", label: "Ciclo", type: "select", options: BILLING_CYCLE, required: true, section: "Valores" },
+      { key: "amount", label: "Valor acordado por ciclo (R$)", type: "money", required: true, section: "Valores", help: "Valor final, já com descontos." },
+      { key: "starts_on", label: "Início", type: "date", required: true, section: "Vigência" },
+      { key: "ends_on", label: "Término", type: "date", section: "Vigência" },
+      { key: "auto_renew", label: "Renovação prevista", type: "boolean", section: "Vigência", help: "Apenas um lembrete; nada é cobrado automaticamente." },
+      { key: "renewed_from", label: "Renovação do contrato", type: "readonly", section: "Vigência" },
+      { key: "notes", label: "Observações internas", type: "textarea", maxLength: 5000, wide: true, section: "Observações" },
+    ],
+  },
+
+  commercial_payments: {
+    key: "commercial_payments", path: "/admin/pagamentos/", title: "Pagamentos", singular: "pagamento",
+    table: "commercial_payments", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, contract_id, due_date, amount, status, paid_at, method, reference, contract:commercial_contracts(title, advertiser:advertisers(name)), updated_at",
+    titleField: "contract.title", searchColumns: ["reference", "notes"],
+    columns: [
+      { key: "contract.advertiser.name", label: "Anunciante" }, { key: "due_date", label: "Vencimento", kind: "date", sortable: true },
+      { key: "amount", label: "Valor", kind: "money", sortable: true }, { key: "status", label: "Situação", kind: "badge", options: PAYMENT_STATUS },
+      { key: "paid_at", label: "Pago em", kind: "date", sortable: true }, { key: "method", label: "Forma", kind: "badge", options: PAYMENT_METHOD },
+    ],
+    filters: [{ key: "status", label: "Situação", mode: "eq", options: PAYMENT_STATUS }, { key: "method", label: "Forma", mode: "eq", options: PAYMENT_METHOD }],
+    workflow: false, orderBy: { column: "due_date", ascending: false }, defaults: { status: "pending" }, prefill: ["contract_id", "amount", "due_date"],
+    description: "Lançamento manual. Um pagamento pendente com vencimento passado aparece como inadimplente no Financeiro. Pagamentos não são apagados: use Cancelado ou Estornado.",
+    fields: [
+      { key: "contract_id", label: "Contrato", type: "fk", ref: { table: "commercial_contracts", label: "title" }, required: true, help: "Abra pelo contrato (botão Lançar pagamento) para preencher automaticamente." },
+      { key: "due_date", label: "Vencimento", type: "date", required: true },
+      { key: "amount", label: "Valor (R$)", type: "money", required: true },
+      { key: "status", label: "Situação", type: "select", options: PAYMENT_STATUS, required: true },
+      { key: "paid_at", label: "Data do pagamento", type: "date", help: "Obrigatória quando a situação é Pago." },
+      { key: "method", label: "Forma de pagamento", type: "select", options: PAYMENT_METHOD },
+      { key: "reference", label: "Referência", type: "text", maxLength: 200, help: "Nº do comprovante, nota fiscal ou boleto." },
+      { key: "notes", label: "Observações", type: "textarea", maxLength: 2000, wide: true },
+    ],
+  },
+
+  ad_inventory: {
+    key: "ad_inventory", path: "/admin/espacos/", title: "Espaços publicitários", singular: "espaço",
+    table: "ad_inventory", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, name, channel, capacity, unit, reference_price, status, updated_at",
+    titleField: "name", searchColumns: ["name", "description"],
+    columns: [
+      { key: "name", label: "Espaço", sortable: true }, { key: "channel", label: "Canal", kind: "badge", options: AD_CHANNEL }, { key: "capacity", label: "Quantidade" },
+      { key: "unit", label: "Unidade" }, { key: "reference_price", label: "Preço de referência", kind: "money" }, { key: "status", label: "Situação", kind: "badge", options: PLAN_STATUS },
+    ],
+    filters: [{ key: "channel", label: "Canal", mode: "eq", options: AD_CHANNEL }, { key: "status", label: "Situação", mode: "eq", options: PLAN_STATUS }],
+    workflow: false, orderBy: { column: "name", ascending: true }, defaults: { status: "draft", capacity: 1, unit: "espaço" },
+    description: "Inventário comercial: banners, destaques patrocinados, revista, podcast e Instagram. Destaques editoriais não entram aqui.",
+    fields: [
+      { key: "name", label: "Nome", type: "text", required: true, maxLength: 120, help: "Ex.: Banner da página inicial, Página inteira da revista." },
+      { key: "channel", label: "Canal", type: "select", options: AD_CHANNEL, required: true },
+      { key: "capacity", label: "Quantidade disponível ao mesmo tempo", type: "number", required: true, validate: (v) => (Number(v) > 0 ? null : "Informe ao menos 1.") },
+      { key: "unit", label: "Unidade", type: "text", maxLength: 40, help: "Ex.: posição, página, inserção, post." },
+      { key: "reference_price", label: "Preço de referência (R$)", type: "money", help: "Opcional. O valor real fica no contrato." },
+      { key: "status", label: "Situação", type: "select", options: PLAN_STATUS, required: true },
       { key: "description", label: "Descrição", type: "textarea", maxLength: 2000, wide: true },
-      { key: "benefits", label: "Benefícios", type: "list", help: "Um benefício por linha." },
-      { key: "active", label: "Plano disponível", type: "boolean" },
+    ],
+  },
+
+  ad_bookings: {
+    key: "ad_bookings", path: "/admin/veiculacoes/", title: "Veiculações e anúncios avulsos", singular: "veiculação",
+    table: "ad_bookings", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
+    select: "id, starts_on, ends_on, quantity, status, inventory:ad_inventory(name, channel), advertiser:advertisers(name), updated_at",
+    titleField: "inventory.name", searchColumns: ["notes"],
+    columns: [
+      { key: "inventory.name", label: "Espaço" }, { key: "inventory.channel", label: "Canal", kind: "badge", options: AD_CHANNEL }, { key: "advertiser.name", label: "Anunciante" },
+      { key: "starts_on", label: "Início", kind: "date", sortable: true }, { key: "ends_on", label: "Término", kind: "date", sortable: true },
+      { key: "quantity", label: "Qtd." }, { key: "status", label: "Situação", kind: "badge", options: BOOKING_STATUS },
+    ],
+    filters: [
+      { key: "status", label: "Situação", mode: "eq", options: BOOKING_STATUS },
+      { key: "inventory_id", label: "Espaço", mode: "eq", ref: { table: "ad_inventory", label: "name" } },
+      { key: "advertiser_id", label: "Anunciante", mode: "eq", ref: ADVERTISER_REF },
+    ],
+    workflow: false, orderBy: { column: "starts_on", ascending: false }, defaults: { status: "reserved", quantity: 1 }, prefill: ["advertiser_id", "contract_id", "inventory_id"],
+    description: "O banco impede reservar mais unidades do que o espaço comporta no mesmo período.",
+    fields: [
+      { key: "inventory_id", label: "Espaço", type: "fk", ref: { table: "ad_inventory", label: "name" }, required: true, section: "Veiculação" },
+      { key: "advertiser_id", label: "Anunciante", type: "fk", ref: ADVERTISER_REF, required: true, section: "Veiculação" },
+      { key: "contract_id", label: "Contrato (opcional)", type: "fk", ref: { table: "commercial_contracts", label: "title" }, section: "Veiculação", help: "Vazio para anúncio avulso sem contrato recorrente." },
+      { key: "status", label: "Situação", type: "select", options: BOOKING_STATUS, required: true, section: "Veiculação" },
+      { key: "starts_on", label: "Início", type: "date", required: true, section: "Período" },
+      { key: "ends_on", label: "Término", type: "date", required: true, section: "Período" },
+      { key: "quantity", label: "Quantidade", type: "number", required: true, section: "Período" },
+      { key: "creative_url", label: "Arte (link https)", type: "url", validate: urlCheck, section: "Material" },
+      { key: "link_url", label: "Link de destino", type: "url", validate: urlCheck, section: "Material" },
+      { key: "notes", label: "Observações", type: "textarea", maxLength: 2000, wide: true, section: "Material" },
     ],
   },
 };
@@ -453,7 +640,14 @@ export const NAV: NavGroup[] = [
   ] },
   { label: "Comercial", items: [
     { label: "Anunciantes", href: "/admin/anunciantes/", permission: "commercial.manage", icon: "Megaphone" },
+    { label: "Financeiro", href: "/admin/financeiro/", permission: ["commercial.manage", "commercial.read_metrics"], icon: "Wallet" },
+    { label: "Contratos", href: "/admin/contratos/", permission: "commercial.manage", icon: "FileSignature" },
+    { label: "Pagamentos", href: "/admin/pagamentos/", permission: "commercial.manage", icon: "Receipt" },
     { label: "Planos comerciais", href: "/admin/planos/", permission: "commercial.manage", icon: "Layers" },
+    { label: "Benefícios", href: "/admin/beneficios/", permission: "commercial.manage", icon: "ListChecks" },
+    { label: "Promoções", href: "/admin/promocoes/", permission: "commercial.manage", icon: "Percent" },
+    { label: "Espaços publicitários", href: "/admin/espacos/", permission: "commercial.manage", icon: "LayoutTemplate" },
+    { label: "Veiculações", href: "/admin/veiculacoes/", permission: "commercial.manage", icon: "CalendarRange" },
     { label: "Destaques", href: "/admin/destaques/", permission: ["commercial.highlights", "directory.manage"], icon: "Star" },
     { label: "Indicadores", href: "/admin/indicadores/", permission: ["directory.read_private", "content.manage", "commercial.read_metrics", "requests.review"], icon: "BarChart3" },
   ] },

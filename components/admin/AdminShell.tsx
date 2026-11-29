@@ -6,7 +6,7 @@ import { createContext, Suspense, useContext, useEffect, useId, useMemo, useRef,
 import {
   BadgeCheck, BarChart3, BookOpen, Building2, CalendarDays, ChevronsLeft, ChevronsRight, Images, Inbox, KeyRound, Layers,
   LayoutDashboard, LogOut, MapPin, Megaphone, Menu, Mic, Newspaper, PenLine, Pill, RefreshCw, ScrollText, Search, Settings,
-  ShieldCheck, Siren, Star, Stethoscope, Tags, UserRound, Users, X,
+  ShieldCheck, Siren, Star, Stethoscope, Tags, UserRound, Users, X, Wallet, FileSignature, Receipt, ListChecks, Percent, LayoutTemplate, CalendarRange,
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import type { Access } from "@/lib/auth/access";
@@ -18,6 +18,7 @@ import { ConfirmProvider, EmptyState, Skeleton, ToastProvider } from "./ui";
 const ICONS: Record<string, typeof LayoutDashboard> = {
   LayoutDashboard, ShieldCheck, Stethoscope, Building2, Tags, BadgeCheck, MapPin, Newspaper, BookOpen, Mic, Images, Pill, CalendarDays,
   Siren, Megaphone, Layers, Star, BarChart3, Inbox, RefreshCw, PenLine, Users, KeyRound, ScrollText, Settings, UserRound,
+  Wallet, FileSignature, Receipt, ListChecks, Percent, LayoutTemplate, CalendarRange,
 };
 
 type AdminContextValue = { access: Access; state: AuthState; can: (permission: string | string[]) => boolean };

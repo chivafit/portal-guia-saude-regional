@@ -106,19 +106,27 @@ O calendário mostra o mês. Se dois plantões da mesma farmácia se sobrepusere
 - Os campos são: tipo (vacinação, palestra, mutirão…), descrição, cidade, local, data e hora, organizador, público, fonte, link e imagem.
 - O calendário mostra os eventos do mês.
 
-## 11. Anunciantes e destaques
+## 11. Comercial e financeiro
 
-- **Comercial → Planos comerciais:** cadastre os planos e seus benefícios, sem preços.
-- **Comercial → Anunciantes:**
-  - cadastre nome, responsável, contatos, plano, início e término, e marque **Anunciante ativo**;
-  - vincule os profissionais e estabelecimentos do anunciante;
-  - as observações internas não aparecem no site.
-- **Comercial → Destaques:** cada destaque é de um tipo.
-  - **Editorial:** escolha da equipe, nunca pago.
-  - **Comercial:** contratado.
+> Não há cobrança automática. O painel registra o que foi combinado e pago; nada é cobrado do cliente pelo sistema.
 
-  Um destaque editorial não pode virar comercial.
-- **Comercial → Indicadores:** contagens reais com exportação CSV, incluindo os contratos que vencem em até 60 dias.
+- **Planos comerciais:** crie o plano (nome, público, preço mensal e anual). Ele começa como **Rascunho**; mude a situação para **Ativo** quando for vender e para **Arquivado** quando sair de linha (contratos antigos não mudam). Plano gratuito: deixe o preço vazio.
+- **Benefícios:** no plano, clique em **Adicionar benefício**. Cada benefício tem nome, quantidade (ex.: 10 fotos) e pode ser desativado sem apagar.
+- **Promoções:** desconto em % ou em R$, campanha com período, ou **Parceiro fundador** com limite de contratos (ex.: os 20 primeiros).
+- **Anunciantes:** nome, responsável, contatos e vínculos. No cadastro, a lista **Contratos** mostra tudo o que o anunciante contratou e tem o botão **Novo contrato**.
+- **Contratos:** anunciante, plano, promoção, ciclo (mensal, anual ou avulso), **valor acordado** (já com desconto), início e término. Situação **Vigente** entra no MRR. Contratos não são apagados: use **Encerrado** ou **Cancelado**.
+  - **Lançar pagamento:** dentro do contrato; vencimento e valor já vêm preenchidos.
+  - **Renovar contrato:** cria um novo contrato em rascunho com a vigência seguinte. Depois, encerre o antigo.
+- **Pagamentos:** marque **Pago** com a data e a forma (Pix, boleto…). Pendente com vencimento passado = **inadimplente**. Pagamentos não são apagados: use **Cancelado** ou **Estornado**.
+- **Espaços publicitários:** cadastre cada espaço (banner do portal, destaque patrocinado, conteúdo patrocinado, revista, podcast, Instagram, avulso) e **quantos podem ser vendidos ao mesmo tempo**.
+- **Veiculações:** reserve um espaço para um anunciante, com período e quantidade. O sistema **não deixa vender mais do que existe** no mesmo período.
+- **Financeiro:** MRR (receita recorrente mensal), ARR (anual), recebido no mês e no ano, atrasos, renovações próximas, receita por plano, ocupação dos espaços e histórico, com CSV.
+- **Destaques:** cada destaque é de um tipo.
+  - **Editorial:** escolha da equipe, nunca pago, fora dos contratos.
+  - **Comercial:** contratado. Um destaque editorial não pode virar comercial.
+- **Indicadores:** contagens reais com exportação CSV.
+
+Os valores de referência (Plus R$ 59,90, Premium R$ 119,90, Premium 360 R$ 249,90, Empresarial R$ 149,90, Empresarial Premium R$ 299,90; Essencial gratuito) **não estão cadastrados**: cadastre-os quando a decisão comercial for tomada.
 
 ## 12. Solicitações
 

@@ -7,7 +7,7 @@ import { readFile } from "node:fs/promises";
 
 const ROUTES = ["", "qualidade", "indicadores", "profissionais", "estabelecimentos", "especialidades", "convenios", "cidades", "materias",
   "revistas", "podcasts", "midia", "plantoes", "agenda", "emergencia", "anunciantes", "planos", "destaques", "solicitacoes", "usuarios",
-  "permissoes", "auditoria", "configuracoes"];
+  "permissoes", "auditoria", "configuracoes", "financeiro", "contratos", "pagamentos", "beneficios", "promocoes", "espacos", "veiculacoes"];
 const built = existsSync("out/index.html");
 
 test("todas as rotas do painel existem com noindex", { skip: !built }, async () => {

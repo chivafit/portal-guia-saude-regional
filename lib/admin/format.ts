@@ -133,3 +133,9 @@ export function downloadText(filename: string, content: string, type = "text/csv
 export function searchTerm(value: string): string {
   return value.replace(/[,()*%\\:"]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
 }
+
+const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+/** Valor em reais (pt-BR). */
+export function formatMoney(value: number | null | undefined): string {
+  return value === null || value === undefined || Number.isNaN(value) ? "—" : BRL.format(value);
+}

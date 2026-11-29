@@ -45,7 +45,10 @@ Supabase (PostgREST / Storage / RPC)
 | `/admin/plantoes/` | Farmácias de plantão, com calendário e sobreposições | `directory.read_private` |
 | `/admin/agenda/` | Agenda da saúde, com calendário | `content.manage` |
 | `/admin/emergencia/` | Serviços de emergência e rede pública | `directory.read_private` |
-| `/admin/anunciantes/`, `/admin/planos/` | Comercial | `commercial.manage` |
+| `/admin/anunciantes/`, `/admin/planos/`, `/admin/beneficios/`, `/admin/promocoes/` | Anunciantes, planos com preços, benefícios, promoções e condições de fundadores | `commercial.manage` |
+| `/admin/contratos/`, `/admin/pagamentos/` | Contratos (vigência, renovação) e pagamentos manuais | `commercial.manage` |
+| `/admin/espacos/`, `/admin/veiculacoes/` | Inventário publicitário e veiculações (banners, destaques patrocinados, revista, podcast, Instagram, avulsos) | `commercial.manage` |
+| `/admin/financeiro/` | MRR, ARR, recebimentos, inadimplência, renovações, ocupação e histórico (CSV) | `commercial.manage` ou `commercial.read_metrics` |
 | `/admin/destaques/` | Destaques editoriais e comerciais | `commercial.highlights` ou `directory.manage` |
 | `/admin/indicadores/` | Relatórios operacionais com CSV | conforme a seção |
 | `/admin/solicitacoes/?tipo=inclusion\|update\|correction\|commercial` | Central de solicitações | `requests.review` |
@@ -62,6 +65,7 @@ Todas são aditivas, sem remoção de dados.
 | `20261129100000_admin_schema.sql` | Fluxo editorial, campos de gestão, histórico de slug, sincronização de JSON, tabelas comerciais, estados de solicitações, mídia, gatilhos de auditoria e RLS das tabelas novas |
 | `20261129101000_admin_rpc.sql` | `admin_dashboard`, `admin_list_users`, `admin_entity_history`, `admin_data_quality`, `admin_reports`, `admin_set_request_status` |
 | `20261129102000_admin_media_index.sql` | Índice da FK `media_assets.replaced_by` (Performance Advisor) |
+| `20261129103000_commercial_finance.sql` | Planos com público, preços e situação; benefícios; promoções; contratos; pagamentos manuais; inventário e veiculações com controle de capacidade; `admin_finance_summary`; auditoria dos valores |
 
 ### 3.1 Fluxo editorial
 
@@ -93,9 +97,31 @@ O banco recusa `<script>`, `on*=`, `javascript:` e outras marcas perigosas (`art
 
 ### 3.5 Comercial
 
-- `commercial_plans`: planos configuráveis, sem preços.
+- `commercial_plans`: público (`professional`, `organization`, `any`), `price_monthly` e `price_yearly` (opcionais, em BRL), situação (`draft`, `active`, `archived`) e ordem. Um plano novo nasce como **rascunho**; `active` é mantido em sincronia com a situação.
+- `plan_benefits`: benefícios individuais por plano (texto, detalhes, quantidade, ordem, ativo).
+- `commercial_promotions`: desconto, campanha ou condição de **parceiro fundador**; percentual (≤ 100) ou valor fixo; vigência; limite de contratos; condições.
+- `commercial_contracts`: anunciante, plano, promoção, profissional/estabelecimento beneficiado, ciclo (mensal, anual, avulso), valor acordado, vigência, renovação prevista (só lembrete), situação, contrato de origem (`renewed_from`) e rótulo gerado (`title`). **Não pode ser excluído** (encerra-se ou cancela-se).
+- `commercial_payments`: lançamento manual (vencimento, valor, situação, data do pagamento, forma, referência). “Pago” exige data. **Não pode ser excluído** (cancela-se ou estorna-se). Inadimplência = pendente com vencimento passado.
+- `ad_inventory`: espaços por canal (`portal_banner`, `portal_highlight`, `sponsored_content`, `magazine`, `podcast`, `instagram`, `one_off`) com quantidade simultânea e preço de referência opcional.
+- `ad_bookings`: veiculação por espaço, anunciante e contrato opcional, com período e quantidade. O gatilho `ad_capacity_guard` recusa reservas que ultrapassem a capacidade em qualquer dia do período (reservas canceladas ou finalizadas não contam).
+- `admin_finance_summary()`: MRR (mensais + anuais ÷ 12 dos contratos vigentes), ARR (MRR × 12), avulsos do mês, recebido no mês e no ano, inadimplência, renovações (−30 a +60 dias), MRR por plano, ocupação do inventário e últimos 20 pagamentos.
 - Novos campos em `advertisers`: responsável, contatos, plano, início e término, destaques contratados e observações internas.
 - `advertiser_professionals` e `advertiser_organizations`: vínculos.
+- **Destaque editorial × comercial:** o destaque editorial (`featured_kind = 'editorial'`) é escolha da equipe e não passa por contrato nem inventário; publicidade paga é registrada em contratos e veiculações (`ad_*`). O inventário não tem canal editorial.
+- **Sem cobrança automática:** não há gateway nem cobrança; nenhum plano, preço, contrato ou anunciante foi pré-cadastrado, e nenhum profissional recebeu plano.
+
+#### Estratégia de monetização (referência preliminar, não cadastrada)
+
+Os valores abaixo **não estão no código nem no banco**. Quando a equipe decidir, cadastre cada plano em **Comercial → Planos comerciais** (começa como rascunho) e ative-o manualmente.
+
+| Público | Plano | Mensal |
+|---|---|---|
+| Profissionais | Essencial | gratuito (preço vazio) |
+| Profissionais | Plus | R$ 59,90 |
+| Profissionais | Premium | R$ 119,90 |
+| Profissionais | Premium 360 | R$ 249,90 |
+| Estabelecimentos | Empresarial | R$ 149,90 |
+| Estabelecimentos | Empresarial Premium | R$ 299,90 |
 
 ### 3.6 Diretório
 
@@ -158,6 +184,7 @@ São as mesmas da etapa 8 (`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PU
 | Conjunto | Resultado |
 |---|---|
 | SQL etapa 9 (`supabase/tests/etapa9_admin_test.sql`, transação revertida) | 47/47 |
+| SQL financeiro (`supabase/tests/etapa9_finance_test.sql`, transação revertida) | 43/43 |
 | SQL etapa 8 (RBAC/RLS, reexecutado) | 88/88 |
 | Ponta a ponta no navegador (`tests/e2e/admin-e2e.mjs`, Playwright + Supabase real) | 58/58 |
 | Unidades (`npm run test:auth`: sanitização/XSS, CSV, slugs, datas + autenticação) | 15/15 |
@@ -198,6 +225,8 @@ Os dados de teste usam o prefixo QA e contas `e2e9-*@teste.invalid`, todos remov
       execute format('drop trigger if exists track_slug on public.%I', t);
       execute format('drop trigger if exists public_json_sync on public.%I', t);
     end loop; end $$;
+  -- Módulo financeiro: as tabelas novas podem ficar; para desligar a interface basta reverter o PR.
+  drop function if exists public.admin_finance_summary();
   drop function if exists public.admin_dashboard(), public.admin_list_users(text), public.admin_entity_history(text, text, text),
     public.admin_data_quality(), public.admin_reports(), public.admin_set_request_status(text, uuid, text, text);
   ```
@@ -210,4 +239,4 @@ Os dados de teste usam o prefixo QA e contas `e2e9-*@teste.invalid`, todos remov
 3. Ligar o formulário público de inclusão a `inclusion_requests` (insert anônimo com limite e captcha).
 4. Exibir farmácias de plantão e a agenda somente com fonte confiável.
 5. Configurar no Supabase: Site URL, redirecionamentos, cadastro público desligado e SMTP (pendências da etapa 8).
-6. Security Advisor: ativar a proteção contra senhas vazadas (Authentication → Policies). É um ajuste do painel do Supabase; verifique se está disponível no plano atual antes de ativar.
+6. Proteção contra senhas vazadas (Security Advisor): **exige o plano Pro do Supabase** (“Leaked password protection is available on the Pro Plan and above” — https://supabase.com/docs/guides/auth/password-security). O projeto está no plano Free; não foi ativada. Alternativas sem custo: senha mínima forte (Authentication → Providers → Email) e MFA obrigatório para a equipe.

@@ -296,6 +296,66 @@ const commercial = await session("comercial");
   check("anunciante criado inativo com plano", advertiser?.active === false && Boolean(advertiser.plan_id) && advertiser.ends_on === "2027-11-30");
   const menu = await nav(page);
   check("comercial não vê Diretório nem Usuários", !menu.includes("Profissionais") && !menu.includes("Usuários") && menu.includes("Anunciantes"));
+  check("comercial vê Financeiro, Contratos e Espaços", menu.includes("Financeiro") && menu.includes("Contratos") && menu.includes("Espaços publicitários"));
+
+  // Plano com preços e benefício configurado individualmente
+  const { data: plan } = await db.from("commercial_plans").select("id, status, active").eq("name", `QA Plano ${RUN}`).single();
+  check("plano novo nasce como rascunho", plan?.status === "draft" && plan.active === false);
+  await page.goto(`${BASE}/admin/planos/?id=${plan.id}`);
+  await page.getByLabel("Preço mensal (R$)").fill("59.9");
+  await page.getByLabel("Preço anual (R$)").fill("599");
+  await page.getByRole("button", { name: "Salvar alterações" }).click();
+  await toastText(page);
+  await page.getByRole("link", { name: "Adicionar benefício" }).click();
+  await page.waitForURL(/beneficios\/\?novo=1&plan_id=/);
+  await page.getByLabel("Benefício", { exact: true }).fill("QA Fotos na galeria");
+  await page.getByLabel("Quantidade").fill("10");
+  await page.getByRole("button", { name: "Salvar rascunho" }).click();
+  await page.waitForURL(/beneficios\/\?id=/, { timeout: 15000 });
+  const { data: benefit } = await db.from("plan_benefits").select("plan_id, quantity").eq("label", "QA Fotos na galeria").eq("plan_id", plan.id).single();
+  const { data: priced } = await db.from("commercial_plans").select("price_monthly, price_yearly").eq("id", plan.id).single();
+  check("preços mensal/anual e benefício salvos", Number(priced?.price_monthly) === 59.9 && Number(priced?.price_yearly) === 599 && benefit?.quantity === 10);
+
+  // Contrato a partir do anunciante, pagamento manual e indicadores
+  const { data: adv } = await db.from("advertisers").select("id").eq("name", `QA Anunciante ${RUN}`).single();
+  await page.goto(`${BASE}/admin/anunciantes/?id=${adv.id}`);
+  await page.getByRole("link", { name: "Novo contrato" }).click();
+  await page.waitForURL(/contratos\/\?novo=1&advertiser_id=/);
+  const past = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);
+  await page.getByLabel("Plano", { exact: true }).selectOption({ label: `QA Plano ${RUN}` });
+  await page.locator(`option[value="${adv.id}"]`).first().waitFor({ state: "attached" });
+  check("contrato pré-preenche o anunciante", (await page.getByLabel("Anunciante", { exact: true }).inputValue()) === adv.id);
+  await page.getByLabel("Situação", { exact: true }).selectOption("active");
+  await page.getByLabel("Valor acordado por ciclo (R$)").fill("100");
+  await page.locator("main").getByLabel("Início", { exact: true }).fill(past);
+  await page.locator("main").getByLabel("Término", { exact: true }).fill(new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10));
+  await page.getByRole("button", { name: "Salvar rascunho" }).click();
+  await page.waitForURL(/contratos\/\?id=/, { timeout: 15000 });
+  await page.getByRole("link", { name: "Lançar pagamento" }).click();
+  await page.waitForURL(/pagamentos\/\?novo=1/);
+  check("pagamento pré-preenche valor e vencimento", (await page.getByLabel("Valor (R$)").inputValue()) === "100" && (await page.getByLabel("Vencimento").inputValue()) === past);
+  await page.getByRole("button", { name: "Salvar rascunho" }).click();
+  await page.waitForURL(/pagamentos\/\?id=/, { timeout: 15000 });
+  await page.goto(`${BASE}/admin/financeiro/`);
+  await page.getByText("Receita recorrente mensal (MRR)").waitFor();
+  const finance = await page.locator("main").innerText();
+  check("financeiro mostra MRR, ARR e inadimplência", /R\$\s?100,00/.test(finance) && /R\$\s?1\.200,00/.test(finance) && finance.includes(`QA Anunciante ${RUN}`));
+
+  // Espaço publicitário com capacidade 1: segunda reserva no mesmo período é recusada
+  await page.goto(`${BASE}/admin/espacos/?novo=1`);
+  await page.getByLabel("Nome", { exact: true }).fill(`QA Banner ${RUN}`);
+  await page.getByLabel("Canal").selectOption("portal_banner");
+  await page.getByRole("button", { name: "Salvar rascunho" }).click();
+  await page.waitForURL(/espacos\/\?id=/, { timeout: 15000 });
+  const { data: slot } = await db.from("ad_inventory").select("id").eq("name", `QA Banner ${RUN}`).single();
+  for (const [index, expectOk] of [[1, true], [2, false]]) {
+    await page.goto(`${BASE}/admin/veiculacoes/?novo=1&inventory_id=${slot.id}&advertiser_id=${adv.id}`);
+    await page.locator("main").getByLabel("Início", { exact: true }).fill("2027-03-01");
+    await page.locator("main").getByLabel("Término", { exact: true }).fill("2027-03-31");
+    await page.getByRole("button", { name: "Salvar rascunho" }).click();
+    if (expectOk) await page.waitForURL(/veiculacoes\/\?id=/, { timeout: 15000 });
+    else check(`reserva ${index} além da capacidade recusada`, (await toastText(page)).includes("Sem espaço disponível") && !page.url().includes("?id="));
+  }
 }
 
 // ------------------------------------------------------------------ celular

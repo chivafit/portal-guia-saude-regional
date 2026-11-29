@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowUp, Download, ExternalLink, Plus, Save, Search } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
-import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
+import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, formatMoney, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
 import { htmlToText, sanitizeHtml, textToHtml } from "@/lib/admin/sanitize";
 import type { Field, Filter, Resource } from "@/lib/admin/resources";
 import { useAdmin, useOptions } from "./AdminShell";
@@ -30,7 +30,8 @@ function cell(row: Row, column: Resource["columns"][number]): ReactNode {
     case "date": return formatDate(value as string);
     case "datetime": return formatDateTime(value as string);
     case "bool": return value ? <Badge tone="ok">Sim</Badge> : <Badge tone="muted">Não</Badge>;
-    case "badge": return value ? <Badge>{String(value)}</Badge> : <span className="ga-muted">—</span>;
+    case "badge": return value ? <Badge>{column.options?.find((option) => option.value === value)?.label ?? String(value)}</Badge> : <span className="ga-muted">—</span>;
+    case "money": return value === null || value === undefined ? <span className="ga-muted">—</span> : formatMoney(Number(value));
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
       return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" aria-label="Sem imagem" />;
@@ -78,8 +79,11 @@ function selectWithEmbeds(resource: Resource, filters: Record<string, string>, b
 export function ResourceList({ resource, extra }: { resource: Resource; extra?: ReactNode }) {
   const { can } = useAdmin();
   const toast = useToast();
+  const params = useSearchParams();
   const [query, setQuery] = useState("");
-  const [filters, setFilters] = useState<Record<string, string>>({});
+  // Filtros iniciais pela URL (ex.: /admin/pagamentos/?status=paid), só para filtros declarados.
+  const [filters, setFilters] = useState<Record<string, string>>(() =>
+    Object.fromEntries(resource.filters.map((filter) => [filter.key, params.get(filter.key) ?? ""]).filter(([, value]) => value)));
   const [sort, setSort] = useState(resource.orderBy);
   const [page, setPage] = useState(0);
   const [exporting, setExporting] = useState(false);
@@ -200,14 +204,32 @@ function jsonPath(field: Field): [string, string] | null {
   return dot > 0 ? [field.key.slice(0, dot), field.key.slice(dot + 1)] : null;
 }
 
-function initialValues(resource: Resource, row: Row | null, links: Record<string, string[]>): Record<string, unknown> {
+/** Valores iniciais vindos da URL (?campo=valor), só para campos declarados em `prefill`. */
+function prefillValues(resource: Resource, params: URLSearchParams): Row {
+  const values: Row = {};
+  for (const key of resource.prefill ?? []) {
+    const raw = params.get(key);
+    if (raw === null || raw === "") continue;
+    const field = resource.fields.find((item) => item.key === key);
+    if (field?.type === "number" || field?.type === "money") {
+      const number = Number(raw);
+      if (Number.isFinite(number)) values[key] = number;
+    } else if (field?.type === "boolean") values[key] = raw === "true";
+    else if (field?.type === "date") { if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) values[key] = raw; }
+    else if (field?.type === "select") { if (field.options?.some((option) => option.value === raw)) values[key] = raw; }
+    else if (/^[0-9a-f-]{36}$/i.test(raw)) values[key] = raw;
+  }
+  return values;
+}
+
+function initialValues(resource: Resource, row: Row | null, links: Record<string, string[]>, prefill: Row = {}): Record<string, unknown> {
   const values: Record<string, unknown> = {};
   for (const field of resource.fields) {
     const path = jsonPath(field);
     if (field.type === "m2m") values[field.key] = links[field.key] ?? [];
     else if (path) values[field.key] = (row?.[path[0]] as Row | undefined)?.[path[1]] ?? (field.type === "list" || field.type === "locations" ? [] : "");
     else if (field.type === "richtext") values[field.key] = (row?.[field.key] as string) || textToHtml(String(row?.body ?? ""));
-    else values[field.key] = row ? row[field.key] ?? null : resource.defaults?.[field.key] ?? null;
+    else values[field.key] = row ? row[field.key] ?? null : prefill[field.key] ?? resource.defaults?.[field.key] ?? null;
   }
   return values;
 }
@@ -311,8 +333,10 @@ const TRANSITIONS: { from: EditorialStatus[]; to: EditorialStatus; label: string
 export function ResourceEditor({ resource, id }: { resource: Resource; id: string | null }) {
   const { can } = useAdmin();
   const router = useRouter();
+  const params = useSearchParams();
   const toast = useToast();
   const confirm = useConfirm();
+  const prefill = useMemo(() => (id ? {} : prefillValues(resource, new URLSearchParams(params.toString()))), [id, resource, params]);
   const [tab, setTab] = useState("data");
   const [values, setValues] = useState<Record<string, unknown> | null>(null);
   const [loadedKey, setLoadedKey] = useState("");
@@ -338,10 +362,10 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   useEffect(() => {
     if (!data || dataKey === loadedKey) return;
     queueMicrotask(() => {
-      setValues(initialValues(resource, data.row, data.links));
+      setValues(initialValues(resource, data.row, data.links, prefill));
       setLoadedKey(dataKey);
     });
-  }, [data, dataKey, loadedKey, resource]);
+  }, [data, dataKey, loadedKey, resource, prefill]);
 
   const row = data?.row ?? null;
   const status = (row?.editorial_status as EditorialStatus | undefined) ?? "draft";
@@ -393,7 +417,9 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
         const { error: updateError } = await supabase.from(resource.table).update(payload).eq("id", id);
         if (updateError) throw updateError;
       } else {
-        const { data: created, error: insertError } = await supabase.from(resource.table).insert({ ...(resource.defaults ?? {}), ...payload }).select("id").single();
+        // Campos somente leitura pré-preenchidos (ex.: contrato de origem de uma renovação).
+        const fixed = Object.fromEntries(resource.fields.filter((field) => field.type === "readonly" && prefill[field.key] !== undefined).map((field) => [field.key, prefill[field.key]]));
+        const { data: created, error: insertError } = await supabase.from(resource.table).insert({ ...(resource.defaults ?? {}), ...fixed, ...payload }).select("id").single();
         if (insertError) throw insertError;
         savedId = String((created as Row).id);
       }
@@ -412,7 +438,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
           if (linkError) throw linkError;
         }
       }
-      toast("success", row ? "Alterações salvas no banco de dados." : `${resource.singular[0].toUpperCase()}${resource.singular.slice(1)} cadastrado como rascunho.`);
+      toast("success", row ? "Alterações salvas no banco de dados." : resource.workflow ? `${resource.singular[0].toUpperCase()}${resource.singular.slice(1)} cadastrado como rascunho.` : "Registro salvo no banco de dados.");
       setSlugUnlocked(false);
       if (!row) router.replace(`${resource.path}?id=${savedId}`);
       else reload();
