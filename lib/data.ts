@@ -1,4 +1,5 @@
 import { applyEditorialOrder, applyOrganizationDates } from "./public-editorial-metadata";
+import { sourceArticles, sourceMagazines, sourceOrganizations, sourcePodcasts, sourceProfessionals } from "./source";
 import { resolveProfessionalImage } from "./avatars";
 import { directoryAuditOrganizations } from "./data/directory-audit-organizations";
 import { rehabilitationOrganizations } from "./data/rehabilitation-organizations";
@@ -594,7 +595,7 @@ const professionalPublicationDefaults: Pick<Professional, "publicationStatus" | 
   commercialStatus: "organic",
 };
 
-export const professionals: Professional[] = [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
+export const professionals: Professional[] = sourceProfessionals ?? [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
   .filter(notDemo)
   .map((professional) => ({
     ...professional,
@@ -795,7 +796,7 @@ const staticOrganizations: Organization[] = [...piumhiImportedOrganizations.filt
     mapUrl: org.mapUrl ?? mapSearchUrl(org),
   }))
   .sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
-export const organizations = applyOrganizationDates(staticOrganizations);
+export const organizations = applyOrganizationDates(sourceOrganizations ?? staticOrganizations);
 
 export { cityNames as cities, cityDetails } from "./cities";
 export const professions = ["Médico", "Dentista", "Psicólogo", "Fisioterapeuta", "Nutricionista", "Fonoaudiólogo", "Enfermeiro", "Farmacêutico", "Educador físico", "Terapeuta Ocupacional", "Psicanalista", "Tecnólogo em radiologia"];
@@ -1014,7 +1015,7 @@ const staticArticles: Article[] = [
     ],
   },
 ];
-export const articles = applyEditorialOrder(staticArticles, "articles");
+export const articles = applyEditorialOrder(sourceArticles ?? staticArticles, "articles");
 
 // Episódios reais do podcast Conexão Saúde (Revista Guia Saúde / Rede Megga),
 // coletados do Instagram @saudeguia (25/07/2026). Terças, 19h, ao vivo na Rede
@@ -1077,7 +1078,7 @@ const youtubePodcasts: PodcastEpisode[] = (youtubeEpisodes as { videoId: string;
   }));
 
 /** Todos os episódios, do mais recente para o mais antigo. */
-export const podcasts: PodcastEpisode[] = [...editorialPodcasts, ...youtubePodcasts]
+export const podcasts: PodcastEpisode[] = sourcePodcasts ?? [...editorialPodcasts, ...youtubePodcasts]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 
@@ -1255,4 +1256,4 @@ const staticMagazineEditions: MagazineEdition[] = [
   },
 ];
 
-export const magazineEditions = applyEditorialOrder(staticMagazineEditions, "magazines");
+export const magazineEditions = applyEditorialOrder(sourceMagazines ?? staticMagazineEditions, "magazines");

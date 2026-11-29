@@ -9,6 +9,7 @@ import { applyProfessionalOverride } from "./data/professional-overrides";
 import { applyMedicalSequenceOverride } from "./data/medical-sequence-overrides";
 import { applyNonMedicalSequenceOverride } from "./data/nonmedical-sequence-overrides";
 import { podcastImageForProfessional } from "./podcast-guests";
+import { dataSourceMode, sourceOrganizationSlugs } from "./source";
 import { resolveProfessionalImage } from "./avatars";
 
 function normalizedProfessionalIdentity(value: string) {
@@ -37,6 +38,7 @@ function enrichProfessional(professional: Professional) {
 }
 
 function professionalDirectory(source: Professional[] = professionals) {
+  if (dataSourceMode === "snapshot" && source === professionals) return source;
   const enriched = source.map(enrichProfessional);
 
   const additions = source === professionals
@@ -138,9 +140,12 @@ export function organizationForProfessional(item: Pick<Professional, "city" | "o
 
 /** Todos os locais explicitamente nomeados, sem inferir vínculo por endereço. */
 export function organizationsForProfessional(
-  item: Pick<Professional, "city" | "organization" | "locations">,
+  item: Pick<Professional, "city" | "organization" | "locations"> & Partial<Pick<Professional, "slug">>,
   source: Organization[] = organizations,
 ): Organization[] {
+  if (source === organizations && item.slug && dataSourceMode === "snapshot") {
+    return sourceOrganizationSlugs(item.slug).map((slug) => source.find((entry) => entry.slug === slug && entry.city === item.city)).filter((entry): entry is Organization => Boolean(entry));
+  }
   const matches = [item.organization, ...(item.locations ?? []).map((location) => location.name)]
     .map((organization) => organizationForProfessional({ city: item.city, organization }, source))
     .filter((organization): organization is Organization => Boolean(organization));
