@@ -339,6 +339,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   const prefill = useMemo(() => (id ? {} : prefillValues(resource, new URLSearchParams(params.toString()))), [id, resource, params]);
   const [tab, setTab] = useState("data");
   const [values, setValues] = useState<Record<string, unknown> | null>(null);
+  const [baseline, setBaseline] = useState("");
   const [loadedKey, setLoadedKey] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -362,7 +363,9 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   useEffect(() => {
     if (!data || dataKey === loadedKey) return;
     queueMicrotask(() => {
-      setValues(initialValues(resource, data.row, data.links, prefill));
+      const initial = initialValues(resource, data.row, data.links, prefill);
+      setValues(initial);
+      setBaseline(JSON.stringify(initial));
       setLoadedKey(dataKey);
     });
   }, [data, dataKey, loadedKey, resource, prefill]);
@@ -400,15 +403,17 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     if (ok) setSlugUnlocked(true);
   }
 
-  async function save() {
-    if (!values) return;
+  /** Salva o formulário; devolve true se tudo foi gravado. */
+  async function save(): Promise<boolean> {
+    if (!values) return false;
     const found = validate(resource, values);
     setErrors(found);
     if (Object.values(found).some(Boolean)) {
       toast("error", "Revise os campos destacados.");
-      return;
+      return false;
     }
     setSaving(true);
+    let createdId: string | null = null;
     try {
       const supabase = getSupabase();
       const payload = buildPayload(resource, row, values, canEditField);
@@ -422,6 +427,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
         const { data: created, error: insertError } = await supabase.from(resource.table).insert({ ...(resource.defaults ?? {}), ...fixed, ...payload }).select("id").single();
         if (insertError) throw insertError;
         savedId = String((created as Row).id);
+        createdId = savedId;
       }
       for (const field of resource.fields.filter((item) => item.type === "m2m" && item.join && canEditField(item))) {
         const join = field.join!;
@@ -442,14 +448,25 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
       setSlugUnlocked(false);
       if (!row) router.replace(`${resource.path}?id=${savedId}`);
       else reload();
+      return true;
     } catch (saveError) {
-      toast("error", errorMessage(saveError));
+      if (createdId) {
+        // O registro principal já foi gravado: abre-o em edição para não duplicar ao tentar de novo.
+        toast("error", `Registro criado, mas os vínculos não foram salvos: ${errorMessage(saveError)} Revise e salve novamente.`);
+        router.replace(`${resource.path}?id=${createdId}`);
+      } else toast("error", errorMessage(saveError));
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
   async function transition(to: EditorialStatus, message?: string) {
+    // Alterações não salvas são gravadas (e validadas) antes de mudar a situação.
+    if (values && JSON.stringify(values) !== baseline) {
+      const ok = await confirm({ title: "Há alterações não salvas", message: "As alterações do formulário serão salvas antes de mudar a situação.", confirmLabel: "Salvar e continuar" });
+      if (!ok || !(await save())) return;
+    }
     if (message && !(await confirm({ title: "Confirmar mudança de situação", message, confirmLabel: "Confirmar" }))) return;
     const { error: statusError } = await getSupabase().from(resource.table).update({ editorial_status: to }).eq("id", id);
     if (statusError) toast("error", errorMessage(statusError));

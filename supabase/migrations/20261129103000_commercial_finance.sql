@@ -306,7 +306,8 @@ begin
     left join public.user_profiles p on p.user_id = l.actor_id);
 end $$;
 
--- Valores financeiros entram na auditoria (sem dados pessoais).
+-- Valores financeiros entram na auditoria (sem dados pessoais) e, em exclusões de
+-- tabelas de vínculo, o identificador composto vem da linha antiga.
 create or replace function authz.audit_row()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
@@ -319,16 +320,18 @@ declare
   changed text[];
   values_j jsonb := '{}'::jsonb;
   col text;
+  -- Em DELETE new_j é '{}' (não NULL): o identificador composto vem da linha antiga.
+  cur_j jsonb := case when tg_op = 'DELETE' then old_j else new_j end;
   row_id text := coalesce(new_j ->> 'id', old_j ->> 'id', new_j ->> 'user_id', old_j ->> 'user_id',
-    concat_ws(':', coalesce(new_j, old_j) ->> 'advertiser_id', coalesce(new_j, old_j) ->> 'organization_id',
-      coalesce(new_j, old_j) ->> 'professional_id', coalesce(new_j, old_j) ->> 'specialty_id', coalesce(new_j, old_j) ->> 'insurance_id'));
+    concat_ws(':', cur_j ->> 'advertiser_id', cur_j ->> 'organization_id',
+      cur_j ->> 'professional_id', cur_j ->> 'specialty_id', cur_j ->> 'insurance_id'));
 begin
   if tg_op = 'UPDATE' then
     select array_agg(k) into changed from jsonb_object_keys(new_j) k
       where k not in ('updated_at', 'updated_by') and new_j -> k is distinct from old_j -> k;
     if changed is null then return new; end if;
   else
-    select array_agg(k) into changed from jsonb_object_keys(case when tg_op = 'INSERT' then new_j else old_j end) k;
+    select array_agg(k) into changed from jsonb_object_keys(cur_j) k;
   end if;
   foreach col in array coalesce(changed, '{}') loop
     if col = any (safe_columns) then
@@ -339,7 +342,7 @@ begin
   end loop;
   perform authz.write_audit(tg_table_name || '.' || lower(tg_op), tg_table_name, row_id,
     jsonb_build_object('changed', to_jsonb(coalesce(changed, '{}')), 'values', values_j),
-    nullif(coalesce(new_j ->> 'city_id', old_j ->> 'city_id'), '')::uuid);
+    nullif(cur_j ->> 'city_id', '')::uuid);
   return coalesce(new, old);
 end $$;
 
