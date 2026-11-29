@@ -1,0 +1,3112 @@
+{
+  "commit": "b6d7672047eb618c1fca7e91e5cc129b2aa00397",
+  "routes": [
+    "/",
+    "/404.html",
+    "/404/",
+    "/_not-found/",
+    "/admin/",
+    "/admin/agenda/",
+    "/admin/anunciantes/",
+    "/admin/auditoria/",
+    "/admin/beneficios/",
+    "/admin/cidades/",
+    "/admin/configuracoes/",
+    "/admin/contratos/",
+    "/admin/convenios/",
+    "/admin/destaques/",
+    "/admin/emergencia/",
+    "/admin/espacos/",
+    "/admin/especialidades/",
+    "/admin/estabelecimentos/",
+    "/admin/financeiro/",
+    "/admin/indicadores/",
+    "/admin/materias/",
+    "/admin/midia/",
+    "/admin/pagamentos/",
+    "/admin/permissoes/",
+    "/admin/planos/",
+    "/admin/plantoes/",
+    "/admin/podcasts/",
+    "/admin/profissionais/",
+    "/admin/promocoes/",
+    "/admin/qualidade/",
+    "/admin/revistas/",
+    "/admin/solicitacoes/",
+    "/admin/usuarios/",
+    "/admin/veiculacoes/",
+    "/anuncie/",
+    "/aplicativo/",
+    "/buscar/",
+    "/buscar/especialidades/",
+    "/cidades/piumhi/",
+    "/confirmar-email/",
+    "/correcoes/",
+    "/empresas/",
+    "/empresas/academia-equilibrio-piumhi/",
+    "/empresas/barufarma-piumhi/",
+    "/empresas/biomagistral-farmaceutica-piumhi/",
+    "/empresas/borboletando-piumhi/",
+    "/empresas/caps-ad-desafio-piumhi/",
+    "/empresas/caps-ii-piumhi/",
+    "/empresas/central-municipal-vacinacao-piumhi/",
+    "/empresas/central-otica-piumhi/",
+    "/empresas/centro-medico-odontologico-de-piumhi/",
+    "/empresas/centro-reabilitacao-hidroterapia-piumhi/",
+    "/empresas/ceo-socrates-alves-da-costa-piumhi/",
+    "/empresas/certus-laboratorio-piumhi/",
+    "/empresas/clinapsi-piumhi/",
+    "/empresas/clinica-do-coracao-piumhi/",
+    "/empresas/clinica-mais-saude-gms-piumhi/",
+    "/empresas/clinica-moviment-piumhi/",
+    "/empresas/clinica-olhos-roberto-santos-piumhi/",
+    "/empresas/clinica-ophtalmocenter-piumhi/",
+    "/empresas/clinica-priorizze-piumhi/",
+    "/empresas/clinica-sao-judas-tadeu-piumhi/",
+    "/empresas/clinica-sao-rafael-unimed-piumhi/",
+    "/empresas/drogamais-piumhi/",
+    "/empresas/drogamelo-piumhi/",
+    "/empresas/drogaria-americana-piumhi/",
+    "/empresas/drogaria-nossa-senhora-livramento-piumhi/",
+    "/empresas/drogarias-ultrapopular-piumhi/",
+    "/empresas/entrefarma-piumhi/",
+    "/empresas/farmacia-municipal-helvidio-menezes-piumhi/",
+    "/empresas/farmalucas-piumhi/",
+    "/empresas/farmelhor-centro-piumhi/",
+    "/empresas/fisiocenter-piumhi/",
+    "/empresas/instituto-nomma-piumhi/",
+    "/empresas/laboratorio-bioanalise-piumhi/",
+    "/empresas/life-mais-fisioterapia-pilates-piumhi/",
+    "/empresas/mergulho-natacao-piumhi/",
+    "/empresas/michelle-freire-pilates-fisioterapia-piumhi/",
+    "/empresas/natus-farma-piumhi/",
+    "/empresas/nucleo-atencao-saude-unimed-piumhi/",
+    "/empresas/nucleo-dermatologico-cirurgico-piumhi/",
+    "/empresas/odant-medicina-diagnostica-piumhi/",
+    "/empresas/oficina-do-corpo-piumhi/",
+    "/empresas/oraldents-piumhi/",
+    "/empresas/orthoclinicas-piumhi/",
+    "/empresas/phd-piumhi-hospital-dia/",
+    "/empresas/piumhi-tenis-clube-academia/",
+    "/empresas/poupa-minas-piumhi/",
+    "/empresas/primelab-piumhi/",
+    "/empresas/psf-bossuet-costa-piumhi/",
+    "/empresas/psf-inho-firmino-piumhi/",
+    "/empresas/psf-joaquim-terra-dos-santos-piumhi/",
+    "/empresas/psf-jose-martins-de-faria-piumhi/",
+    "/empresas/psf-sarah-vitoria-piumhi/",
+    "/empresas/psf-sudario-dos-santos-piumhi/",
+    "/empresas/pulmocardio-fisioterapia-piumhi/",
+    "/empresas/recuperarte-fisioterapia-estetica-piumhi/",
+    "/empresas/rfitness-piumhi/",
+    "/empresas/rizo-centro-odontologico-piumhi/",
+    "/empresas/rosa-farma-manipulacao-piumhi/",
+    "/empresas/santa-casa-piumhi/",
+    "/empresas/secretaria-municipal-saude-piumhi/",
+    "/empresas/servico-municipal-diagnostico-piumhi/",
+    "/empresas/solucao-farma-piumhi/",
+    "/empresas/sport-mais-academia-piumhi/",
+    "/empresas/ubs-arlindo-barbosa-neto-piumhi/",
+    "/empresas/ubs-joao-guilherme-to-rural-piumhi/",
+    "/empresas/ubs-mitermyer-alves-terra-piumhi/",
+    "/empresas/ubs-totonha-tome-dona-tina-piumhi/",
+    "/empresas/ws-medicos-piumhi/",
+    "/favoritos/",
+    "/inclusao/",
+    "/login/",
+    "/materias/",
+    "/materias/cirurgia-refrativa-enxergar-sem-oculos/",
+    "/materias/cuidados-com-a-pele-dermatologia/",
+    "/materias/fisioterapia-respiratoria-quando-buscar/",
+    "/materias/implantodontia-reabilitacao-oral/",
+    "/materias/prevencao-na-rotina/",
+    "/materias/radiologia-odontologica-diagnostico/",
+    "/materias/respiracao-na-infancia-sinais/",
+    "/materias/terapia-regenerativa-lesoes/",
+    "/materias/uso-consciente-de-medicamentos/",
+    "/materias/vida-saudavel-pequenas-mudancas/",
+    "/materias/vinculos-afetivos-saude-mental/",
+    "/minha-conta/",
+    "/painel/",
+    "/podcast/",
+    "/politica-editorial/",
+    "/privacidade/",
+    "/profissionais-destaque/",
+    "/profissionais/adenilson-leandro-ortodontia-piumhi/",
+    "/profissionais/adriana-oliveira-psicologia-piumhi/",
+    "/profissionais/aldo-jose-costa-psicologia-piumhi/",
+    "/profissionais/amanda-morais-psicologia-piumhi/",
+    "/profissionais/bruna-lopes-fisioterapia-piumhi/",
+    "/profissionais/cintia-bonisson-psicanalise-piumhi/",
+    "/profissionais/clarissa-freitas-psicologia-piumhi/",
+    "/profissionais/cristiane-rezende-oliveira-endodontia-piumhi/",
+    "/profissionais/cristina-sansoni-psicologia-piumhi/",
+    "/profissionais/cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi/",
+    "/profissionais/daisy-cristina-de-faria-nutricao-piumhi/",
+    "/profissionais/daniela-melo-farmacia-piumhi/",
+    "/profissionais/dayse-mara-rodrigues-nutricao-piumhi/",
+    "/profissionais/debora-araujo-sulzbacher-psicologia-piumhi/",
+    "/profissionais/deborah-faria-de-moura-psicologia-piumhi/",
+    "/profissionais/dr-adir-batista-medicina-do-trabalho-piumhi/",
+    "/profissionais/dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi/",
+    "/profissionais/dr-andre-fares-dias-angiologia-piumhi/",
+    "/profissionais/dr-andre-luiz-da-silva-clinica-geral-piumhi/",
+    "/profissionais/dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi/",
+    "/profissionais/dr-antonio-carlos-de-faria-cirurgia-geral-piumhi/",
+    "/profissionais/dr-arthur-costa-mota-oftalmologia-piumhi/",
+    "/profissionais/dr-arthur-santos-rezende-melo-generalista-piumhi/",
+    "/profissionais/dr-bernardo-guimaraes-maia-anestesiologia-piumhi/",
+    "/profissionais/dr-cesar-francisco-batista-pediatria-piumhi/",
+    "/profissionais/dr-christopher-goncalves-clinica-medica-piumhi/",
+    "/profissionais/dr-decio-amaral-faria-ginecologia-piumhi/",
+    "/profissionais/dr-diego-mota-fernandes-ortopedia-piumhi/",
+    "/profissionais/dr-edson-antonio-julio-pediatria-piumhi/",
+    "/profissionais/dr-eduardo-belizario-xavier-pediatria-piumhi/",
+    "/profissionais/dr-elton-henrique-alves-cardiologia-piumhi/",
+    "/profissionais/dr-everton-arantes-melo-cardiologia-piumhi/",
+    "/profissionais/dr-gabriel-gueba-ginecologia-piumhi/",
+    "/profissionais/dr-gabriel-tavares-pediatria-piumhi/",
+    "/profissionais/dr-gabriel-wobeto-clinica-medica-piumhi/",
+    "/profissionais/dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi/",
+    "/profissionais/dr-gil-cesar-paiva-otorrinolaringologia-piumhi/",
+    "/profissionais/dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi/",
+    "/profissionais/dr-gilson-oliveira-implantodontia-piumhi/",
+    "/profissionais/dr-goncalo-da-rocha-rolla-odontologia-piumhi/",
+    "/profissionais/dr-gustavo-craide-ortopedia-piumhi/",
+    "/profissionais/dr-gustavo-sansoni-soares-ortopedia-piumhi/",
+    "/profissionais/dr-heraldo-francisco-costa-ginecologia-piumhi/",
+    "/profissionais/dr-hiago-antunis-silva-neurologia-piumhi/",
+    "/profissionais/dr-hildebrando-rosa-junior-endocrinologia-piumhi/",
+    "/profissionais/dr-humberto-franca-ferreira-radiologia-piumhi/",
+    "/profissionais/dr-humberto-leite-ginecologia-piumhi/",
+    "/profissionais/dr-itamar-lopes-da-cunha-anestesiologia-piumhi/",
+    "/profissionais/dr-ivo-de-andrade-generalista-piumhi/",
+    "/profissionais/dr-joao-batista-soares-clinica-geral-piumhi/",
+    "/profissionais/dr-joao-de-oliveira-terra-junior-ortopedia-piumhi/",
+    "/profissionais/dr-jose-antonio-dias-dermatologia-piumhi/",
+    "/profissionais/dr-jose-luiz-da-costa-neto-clinica-medica-piumhi/",
+    "/profissionais/dr-jose-maria-veiga-azzi-radiologia-piumhi/",
+    "/profissionais/dr-jose-orlando-da-silva-pereira-urologia-piumhi/",
+    "/profissionais/dr-jose-teodoro-alves-neto-cardiologia-piumhi/",
+    "/profissionais/dr-jose-vaz-lara-pediatria-piumhi/",
+    "/profissionais/dr-kenio-da-costa-lopes-medicina-de-familia-piumhi/",
+    "/profissionais/dr-lancaster-de-souza-ortopedia-piumhi/",
+    "/profissionais/dr-lucas-camargos-silva-felix-clinica-geral-piumhi/",
+    "/profissionais/dr-luis-augusto-rodrigues-cardiologia-piumhi/",
+    "/profissionais/dr-luis-gustavo-belizario-xavier-radiologia-piumhi/",
+    "/profissionais/dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi/",
+    "/profissionais/dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi/",
+    "/profissionais/dr-marcelo-messias-lopes-pediatria-piumhi/",
+    "/profissionais/dr-marcio-alves-da-cruz-junior-neurologia-piumhi/",
+    "/profissionais/dr-matheus-fonseca-cirurgia-geral-piumhi/",
+    "/profissionais/dr-matheus-lopes-sansoni-cirurgia-piumhi/",
+    "/profissionais/dr-messias-eustaquio-faria-alergologia-piumhi/",
+    "/profissionais/dr-nelson-soares-de-melo-oftalmologia-piumhi/",
+    "/profissionais/dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi/",
+    "/profissionais/dr-paulo-dos-reis-jardim-ortopedia-piumhi/",
+    "/profissionais/dr-paulo-henrique-faria-silva-oftalmologia-piumhi/",
+    "/profissionais/dr-renato-antonio-soares-lima-medicina-de-familia-piumhi/",
+    "/profissionais/dr-roberto-de-oliveira-santos-oftalmologia-piumhi/",
+    "/profissionais/dr-rodrigo-lana-martins-clinica-geral-piumhi/",
+    "/profissionais/dr-rodrigo-terra-lasmar-ortopedia-piumhi/",
+    "/profissionais/dr-rogerio-castro-reis-reumatologia-piumhi/",
+    "/profissionais/dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi/",
+    "/profissionais/dr-rui-manuel-dos-prazeres-xavier-ginecologia-piumhi/",
+    "/profissionais/dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi/",
+    "/profissionais/dr-saulo-rosa-ferreira-psiquiatria-piumhi/",
+    "/profissionais/dr-sergio-medeiros-urologia-piumhi/",
+    "/profissionais/dr-sergio-paulo-mota-soares-oftalmologia-piumhi/",
+    "/profissionais/dr-silvio-cesar-mastologia-piumhi/",
+    "/profissionais/dr-vinicius-costa-mota-dermatologia-piumhi/",
+    "/profissionais/dr-wagner-de-oliveira-dornela-pediatria-piumhi/",
+    "/profissionais/dr-wallace-costa-mota-clinica-medica-piumhi/",
+    "/profissionais/dr-wenner-terra-freitas-otorrino-piumhi/",
+    "/profissionais/dr-wenner-terra-freitas-otorrinolaringologia-piumhi/",
+    "/profissionais/dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi/",
+    "/profissionais/dra-adriana-correa-diniz-dermatologia-piumhi/",
+    "/profissionais/dra-amanda-s-matos-generalista-piumhi/",
+    "/profissionais/dra-ana-paula-soares-salviano-odontologia-piumhi/",
+    "/profissionais/dra-fernanda-helena-craide-dermatologia-piumhi/",
+    "/profissionais/dra-fernanda-mesquita-odontologia-piumhi/",
+    "/profissionais/dra-fernanda-piazza-endocrinologia-piumhi/",
+    "/profissionais/dra-franceliz-moleta-odontologia-piumhi/",
+    "/profissionais/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi/",
+    "/profissionais/dra-gabriela-rezende-odontologia-piumhi/",
+    "/profissionais/dra-graziele-paiz-clinica-medica-piumhi/",
+    "/profissionais/dra-graziele-paiz-clinica-medica/",
+    "/profissionais/dra-julia-amelia-ricci-dermatologia-piumhi/",
+    "/profissionais/dra-keila-faria-odontologia-piumhi/",
+    "/profissionais/dra-larissa-vaz-ginecologia-piumhi/",
+    "/profissionais/dra-laura-gomes-machado-pneumologia-piumhi/",
+    "/profissionais/dra-lorrane-moura-generalista-piumhi/",
+    "/profissionais/dra-lucia-alves-da-silva-lara-ginecologia-piumhi/",
+    "/profissionais/dra-ludimila-souza-endocrinologia-piumhi/",
+    "/profissionais/dra-luisa-polcaro-odontologia-piumhi/",
+    "/profissionais/dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi/",
+    "/profissionais/dra-melissa-lopes-batista-medicina-do-trabalho-piumhi/",
+    "/profissionais/dra-mirian-sansoni-oftalmologia-piumhi/",
+    "/profissionais/dra-raiza-luna-peixoto-anestesiologia-piumhi/",
+    "/profissionais/dra-renata-oliveira-prado-odontologia-piumhi/",
+    "/profissionais/dra-saygra-batista-sousa-pediatria-piumhi/",
+    "/profissionais/dra-simone-mota-bonisson-endocrinologia-piumhi/",
+    "/profissionais/dra-thayna-camargo-odontologia-piumhi/",
+    "/profissionais/dra-wanessa-dornela-de-oliveira-otorrino-piumhi/",
+    "/profissionais/dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi/",
+    "/profissionais/dra-wanessa-terra-nutricao-piumhi/",
+    "/profissionais/elisangela-lima-psicologia-piumhi/",
+    "/profissionais/erika-costa-psicologia-piumhi/",
+    "/profissionais/gabriela-araujo-fisioterapia-pelvica-piumhi/",
+    "/profissionais/giovanna-oliveira-beraldo-fisioterapia-piumhi/",
+    "/profissionais/giuliano-souza-fisioterapia-piumhi/",
+    "/profissionais/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi/",
+    "/profissionais/jaine-reis-psicologia-piumhi/",
+    "/profissionais/jaqueline-dias-silva-psicologia-piumhi/",
+    "/profissionais/jaqueline-viana-modesto-psicologia-piumhi/",
+    "/profissionais/joao-paulo-soares-psicologia-piumhi/",
+    "/profissionais/jose-ferreira-leite-psicologia-piumhi/",
+    "/profissionais/julia-augusta-oliveira-lopes-fonoaudiologia-piumhi/",
+    "/profissionais/karina-honorio-psicologia-piumhi/",
+    "/profissionais/karla-soares-lopes-teixeira-ortodontia-piumhi/",
+    "/profissionais/katia-aparecida-soares-enfermagem-piumhi/",
+    "/profissionais/kelly-cristina-do-prado-psicologia-piumhi/",
+    "/profissionais/livia-pereira-implantodontia-piumhi/",
+    "/profissionais/luana-cassini-nutricao-piumhi/",
+    "/profissionais/luana-pessoa-costa-psicologia-piumhi/",
+    "/profissionais/maria-carolina-tome-moura-terapia-ocupacional-piumhi/",
+    "/profissionais/maria-isabel-de-melo-psicologia-piumhi/",
+    "/profissionais/marisa-de-fatima-ferreira-fisioterapia-piumhi/",
+    "/profissionais/miriam-terra-garcia-lopes-psicologia-piumhi/",
+    "/profissionais/nayara-garcia-pediatria-pneumologia-infantil-piumhi/",
+    "/profissionais/patricia-terra-odontologia-piumhi/",
+    "/profissionais/philippe-andrade-nutricao-piumhi/",
+    "/profissionais/reinaldo-lopes-soares-ortodontia-piumhi/",
+    "/profissionais/rodrigo-soares-costa-radiologia-piumhi/",
+    "/profissionais/roseli-soares-terra-odontologia-piumhi/",
+    "/profissionais/sandra-cristina-goncalves-psicologia-piumhi/",
+    "/profissionais/sandra-siris-faria-psicologia-piumhi/",
+    "/profissionais/talitha-cristina-da-silva-psicologia-piumhi/",
+    "/profissionais/victor-lopes-soares-ortodontia-piumhi/",
+    "/recuperar-senha/",
+    "/redefinir-senha/",
+    "/revista/",
+    "/revista/10a-edicao/",
+    "/revista/11a-edicao/",
+    "/revista/12a-edicao/",
+    "/revista/13a-edicao/",
+    "/revista/14a-edicao/",
+    "/revista/1a-edicao/",
+    "/revista/2a-edicao/",
+    "/revista/4a-edicao/",
+    "/revista/6a-edicao/",
+    "/revista/8a-edicao/",
+    "/revista/9a-edicao/",
+    "/sobre/",
+    "/termos/",
+    "/utilidade-publica/"
+  ],
+  "sitemapUrls": [
+    "https://www.guiasaude.app.br/",
+    "https://www.guiasaude.app.br/empresas/",
+    "https://www.guiasaude.app.br/materias/",
+    "https://www.guiasaude.app.br/podcast/",
+    "https://www.guiasaude.app.br/revista/",
+    "https://www.guiasaude.app.br/anuncie/",
+    "https://www.guiasaude.app.br/sobre/",
+    "https://www.guiasaude.app.br/inclusao/",
+    "https://www.guiasaude.app.br/privacidade/",
+    "https://www.guiasaude.app.br/termos/",
+    "https://www.guiasaude.app.br/politica-editorial/",
+    "https://www.guiasaude.app.br/correcoes/",
+    "https://www.guiasaude.app.br/materias/radiologia-odontologica-diagnostico/",
+    "https://www.guiasaude.app.br/materias/fisioterapia-respiratoria-quando-buscar/",
+    "https://www.guiasaude.app.br/materias/cuidados-com-a-pele-dermatologia/",
+    "https://www.guiasaude.app.br/materias/vida-saudavel-pequenas-mudancas/",
+    "https://www.guiasaude.app.br/materias/respiracao-na-infancia-sinais/",
+    "https://www.guiasaude.app.br/materias/implantodontia-reabilitacao-oral/",
+    "https://www.guiasaude.app.br/materias/uso-consciente-de-medicamentos/",
+    "https://www.guiasaude.app.br/materias/vinculos-afetivos-saude-mental/",
+    "https://www.guiasaude.app.br/materias/terapia-regenerativa-lesoes/",
+    "https://www.guiasaude.app.br/materias/cirurgia-refrativa-enxergar-sem-oculos/",
+    "https://www.guiasaude.app.br/materias/prevencao-na-rotina/",
+    "https://www.guiasaude.app.br/revista/14a-edicao/",
+    "https://www.guiasaude.app.br/revista/13a-edicao/",
+    "https://www.guiasaude.app.br/revista/12a-edicao/",
+    "https://www.guiasaude.app.br/revista/11a-edicao/",
+    "https://www.guiasaude.app.br/revista/10a-edicao/",
+    "https://www.guiasaude.app.br/revista/9a-edicao/",
+    "https://www.guiasaude.app.br/revista/8a-edicao/",
+    "https://www.guiasaude.app.br/revista/6a-edicao/",
+    "https://www.guiasaude.app.br/revista/4a-edicao/",
+    "https://www.guiasaude.app.br/revista/2a-edicao/",
+    "https://www.guiasaude.app.br/revista/1a-edicao/",
+    "https://www.guiasaude.app.br/profissionais/dr-wallace-costa-mota-clinica-medica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gabriel-wobeto-clinica-medica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-paulo-henrique-faria-silva-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-diego-mota-fernandes-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-wenner-terra-freitas-otorrinolaringologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-elton-henrique-alves-cardiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-everton-arantes-melo-cardiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-wagner-de-oliveira-dornela-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-antonio-dias-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-gabriela-rezende-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gilson-oliveira-implantodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-goncalo-da-rocha-rolla-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/adenilson-leandro-ortodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-franceliz-moleta-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/giuliano-souza-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/giovanna-oliveira-beraldo-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/marisa-de-fatima-ferreira-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/jaqueline-viana-modesto-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/cristina-sansoni-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/amanda-morais-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/kelly-cristina-do-prado-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/erika-costa-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/sandra-siris-faria-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/joao-paulo-soares-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/karina-honorio-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/debora-araujo-sulzbacher-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/maria-isabel-de-melo-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/jaqueline-dias-silva-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/elisangela-lima-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/clarissa-freitas-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/aldo-jose-costa-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/jose-ferreira-leite-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/sandra-cristina-goncalves-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/jaine-reis-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-wanessa-terra-nutricao-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-graziele-paiz-clinica-medica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/julia-augusta-oliveira-lopes-fonoaudiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gabriel-tavares-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/bruna-lopes-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-andre-fares-dias-angiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-ludimila-souza-endocrinologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-luiz-da-costa-neto-clinica-medica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-bernardo-guimaraes-maia-anestesiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-silvio-cesar-mastologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-sergio-medeiros-urologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-rogerio-castro-reis-reumatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/miriam-terra-garcia-lopes-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gabriel-gueba-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-laura-gomes-machado-pneumologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-luis-gustavo-belizario-xavier-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-fernanda-piazza-endocrinologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-lorrane-moura-generalista-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-melissa-lopes-batista-medicina-do-trabalho-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-humberto-leite-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/nayara-garcia-pediatria-pneumologia-infantil-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/daisy-cristina-de-faria-nutricao-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/reinaldo-lopes-soares-ortodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/victor-lopes-soares-ortodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/karla-soares-lopes-teixeira-ortodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-lucas-camargos-silva-felix-clinica-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-hildebrando-rosa-junior-endocrinologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gil-cesar-paiva-otorrinolaringologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-maria-veiga-azzi-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-renato-antonio-soares-lima-medicina-de-familia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-amanda-s-matos-generalista-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-arthur-santos-rezende-melo-generalista-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-saulo-rosa-ferreira-psiquiatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-rodrigo-lana-martins-clinica-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-renata-oliveira-prado-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-ana-paula-soares-salviano-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-luisa-polcaro-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/roseli-soares-terra-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-keila-faria-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/philippe-andrade-nutricao-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/luana-cassini-nutricao-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dayse-mara-rodrigues-nutricao-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/deborah-faria-de-moura-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/luana-pessoa-costa-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-paulo-dos-reis-jardim-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-messias-eustaquio-faria-alergologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-hiago-antunis-silva-neurologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-matheus-fonseca-cirurgia-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gustavo-sansoni-soares-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-marcelo-messias-lopes-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-saygra-batista-sousa-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-cesar-francisco-batista-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-vaz-lara-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-edson-antonio-julio-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-eduardo-belizario-xavier-pediatria-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-nelson-soares-de-melo-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-joao-batista-soares-clinica-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-ivo-de-andrade-generalista-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-itamar-lopes-da-cunha-anestesiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-raiza-luna-peixoto-anestesiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-kenio-da-costa-lopes-medicina-de-familia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-heraldo-francisco-costa-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-mirian-sansoni-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-rodrigo-terra-lasmar-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/cristiane-rezende-oliveira-endodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-roberto-de-oliveira-santos-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/maria-carolina-tome-moura-terapia-ocupacional-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/katia-aparecida-soares-enfermagem-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-christopher-goncalves-clinica-medica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-teodoro-alves-neto-cardiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-luis-augusto-rodrigues-cardiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-arthur-costa-mota-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-lucia-alves-da-silva-lara-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-decio-amaral-faria-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gustavo-craide-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-joao-de-oliveira-terra-junior-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-antonio-carlos-de-faria-cirurgia-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-adir-batista-medicina-do-trabalho-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-fernanda-helena-craide-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-julia-amelia-ricci-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-adriana-correa-diniz-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-vinicius-costa-mota-dermatologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/talitha-cristina-da-silva-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/gabriela-araujo-fisioterapia-pelvica-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/patricia-terra-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-simone-mota-bonisson-endocrinologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/rodrigo-soares-costa-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/livia-pereira-implantodontia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/daniela-melo-farmacia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/cintia-bonisson-psicanalise-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-marcio-alves-da-cruz-junior-neurologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-sergio-paulo-mota-soares-oftalmologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-larissa-vaz-ginecologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-humberto-franca-ferreira-radiologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-matheus-lopes-sansoni-cirurgia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/adriana-oliveira-psicologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-fernanda-mesquita-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-andre-luiz-da-silva-clinica-geral-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-lancaster-de-souza-ortopedia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dr-jose-orlando-da-silva-pereira-urologia-piumhi/",
+    "https://www.guiasaude.app.br/profissionais/dra-thayna-camargo-odontologia-piumhi/",
+    "https://www.guiasaude.app.br/empresas/oraldents-piumhi/",
+    "https://www.guiasaude.app.br/empresas/instituto-nomma-piumhi/",
+    "https://www.guiasaude.app.br/empresas/centro-medico-odontologico-de-piumhi/",
+    "https://www.guiasaude.app.br/empresas/rizo-centro-odontologico-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-sao-rafael-unimed-piumhi/",
+    "https://www.guiasaude.app.br/empresas/odant-medicina-diagnostica-piumhi/",
+    "https://www.guiasaude.app.br/empresas/nucleo-atencao-saude-unimed-piumhi/",
+    "https://www.guiasaude.app.br/empresas/fisiocenter-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-mais-saude-gms-piumhi/",
+    "https://www.guiasaude.app.br/empresas/recuperarte-fisioterapia-estetica-piumhi/",
+    "https://www.guiasaude.app.br/empresas/life-mais-fisioterapia-pilates-piumhi/",
+    "https://www.guiasaude.app.br/empresas/phd-piumhi-hospital-dia/",
+    "https://www.guiasaude.app.br/empresas/clinica-priorizze-piumhi/",
+    "https://www.guiasaude.app.br/empresas/michelle-freire-pilates-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/empresas/pulmocardio-fisioterapia-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-ophtalmocenter-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-do-coracao-piumhi/",
+    "https://www.guiasaude.app.br/empresas/nucleo-dermatologico-cirurgico-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-moviment-piumhi/",
+    "https://www.guiasaude.app.br/empresas/sport-mais-academia-piumhi/",
+    "https://www.guiasaude.app.br/empresas/rfitness-piumhi/",
+    "https://www.guiasaude.app.br/empresas/oficina-do-corpo-piumhi/",
+    "https://www.guiasaude.app.br/empresas/mergulho-natacao-piumhi/",
+    "https://www.guiasaude.app.br/empresas/piumhi-tenis-clube-academia/",
+    "https://www.guiasaude.app.br/empresas/academia-equilibrio-piumhi/",
+    "https://www.guiasaude.app.br/empresas/drogaria-americana-piumhi/",
+    "https://www.guiasaude.app.br/empresas/natus-farma-piumhi/",
+    "https://www.guiasaude.app.br/empresas/farmelhor-centro-piumhi/",
+    "https://www.guiasaude.app.br/empresas/drogamelo-piumhi/",
+    "https://www.guiasaude.app.br/empresas/drogarias-ultrapopular-piumhi/",
+    "https://www.guiasaude.app.br/empresas/poupa-minas-piumhi/",
+    "https://www.guiasaude.app.br/empresas/farmalucas-piumhi/",
+    "https://www.guiasaude.app.br/empresas/drogamais-piumhi/",
+    "https://www.guiasaude.app.br/empresas/biomagistral-farmaceutica-piumhi/",
+    "https://www.guiasaude.app.br/empresas/rosa-farma-manipulacao-piumhi/",
+    "https://www.guiasaude.app.br/empresas/central-otica-piumhi/",
+    "https://www.guiasaude.app.br/empresas/entrefarma-piumhi/",
+    "https://www.guiasaude.app.br/empresas/drogaria-nossa-senhora-livramento-piumhi/",
+    "https://www.guiasaude.app.br/empresas/barufarma-piumhi/",
+    "https://www.guiasaude.app.br/empresas/solucao-farma-piumhi/",
+    "https://www.guiasaude.app.br/empresas/certus-laboratorio-piumhi/",
+    "https://www.guiasaude.app.br/empresas/laboratorio-bioanalise-piumhi/",
+    "https://www.guiasaude.app.br/empresas/primelab-piumhi/",
+    "https://www.guiasaude.app.br/empresas/santa-casa-piumhi/",
+    "https://www.guiasaude.app.br/empresas/centro-reabilitacao-hidroterapia-piumhi/",
+    "https://www.guiasaude.app.br/empresas/secretaria-municipal-saude-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-bossuet-costa-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-inho-firmino-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ubs-joao-guilherme-to-rural-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-joaquim-terra-dos-santos-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-jose-martins-de-faria-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ubs-arlindo-barbosa-neto-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ubs-mitermyer-alves-terra-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-sarah-vitoria-piumhi/",
+    "https://www.guiasaude.app.br/empresas/psf-sudario-dos-santos-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ubs-totonha-tome-dona-tina-piumhi/",
+    "https://www.guiasaude.app.br/empresas/caps-ii-piumhi/",
+    "https://www.guiasaude.app.br/empresas/caps-ad-desafio-piumhi/",
+    "https://www.guiasaude.app.br/empresas/servico-municipal-diagnostico-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ceo-socrates-alves-da-costa-piumhi/",
+    "https://www.guiasaude.app.br/empresas/central-municipal-vacinacao-piumhi/",
+    "https://www.guiasaude.app.br/empresas/farmacia-municipal-helvidio-menezes-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-olhos-roberto-santos-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinica-sao-judas-tadeu-piumhi/",
+    "https://www.guiasaude.app.br/empresas/borboletando-piumhi/",
+    "https://www.guiasaude.app.br/empresas/ws-medicos-piumhi/",
+    "https://www.guiasaude.app.br/empresas/orthoclinicas-piumhi/",
+    "https://www.guiasaude.app.br/empresas/clinapsi-piumhi/"
+  ],
+  "redirects": {
+    "app": {
+      "dr-wenner-terra-freitas-otorrino-piumhi": "/profissionais/dr-wenner-terra-freitas-otorrinolaringologia-piumhi/",
+      "dra-wanessa-dornela-de-oliveira-otorrino-piumhi": "/profissionais/dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi/",
+      "dr-rui-manuel-dos-prazeres-xavier-ginecologia-piumhi": "/buscar/?cidade=Piumhi&tipo=professionals&especialidade=Ginecologia"
+    },
+    "web": [
+      {
+        "source": "/profissionais/dr-wenner-terra-freitas-otorrino-piumhi{/}?",
+        "destination": "/profissionais/dr-wenner-terra-freitas-otorrinolaringologia-piumhi/",
+        "permanent": true
+      },
+      {
+        "source": "/profissionais/dra-wanessa-dornela-de-oliveira-otorrino-piumhi{/}?",
+        "destination": "/profissionais/dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi/",
+        "permanent": true
+      },
+      {
+        "source": "/profissionais/dr-rui-manuel-dos-prazeres-xavier-ginecologia-piumhi{/}?",
+        "destination": "/buscar/?cidade=Piumhi&tipo=professionals&especialidade=Ginecologia",
+        "permanent": true
+      },
+      {
+        "source": "/profissionais/dra-graziele-paiz-clinica-medica{/}?",
+        "destination": "/profissionais/dra-graziele-paiz-clinica-medica-piumhi/",
+        "permanent": true
+      }
+    ]
+  },
+  "highlights": {
+    "magazine": "13a-edicao",
+    "professionals": [
+      "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+      "dr-diego-mota-fernandes-ortopedia-piumhi",
+      "jaine-reis-psicologia-piumhi",
+      "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+      "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi",
+      "nayara-garcia-pediatria-pneumologia-infantil-piumhi",
+      "daisy-cristina-de-faria-nutricao-piumhi",
+      "reinaldo-lopes-soares-ortodontia-piumhi",
+      "victor-lopes-soares-ortodontia-piumhi",
+      "karla-soares-lopes-teixeira-ortodontia-piumhi",
+      "dra-raiza-luna-peixoto-anestesiologia-piumhi",
+      "dra-mirian-sansoni-oftalmologia-piumhi",
+      "gabriela-araujo-fisioterapia-pelvica-piumhi",
+      "patricia-terra-odontologia-piumhi",
+      "dra-simone-mota-bonisson-endocrinologia-piumhi",
+      "rodrigo-soares-costa-radiologia-piumhi",
+      "livia-pereira-implantodontia-piumhi",
+      "daniela-melo-farmacia-piumhi",
+      "cintia-bonisson-psicanalise-piumhi",
+      "dr-marcio-alves-da-cruz-junior-neurologia-piumhi",
+      "dr-sergio-paulo-mota-soares-oftalmologia-piumhi",
+      "dra-larissa-vaz-ginecologia-piumhi"
+    ],
+    "organizations": [
+      "drogaria-americana-piumhi"
+    ]
+  },
+  "professionals": [
+    {
+      "slug": "dr-wallace-costa-mota-clinica-medica-piumhi",
+      "url": "/profissionais/dr-wallace-costa-mota-clinica-medica-piumhi/",
+      "specialty": "Clínica Médica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "615e42d755ae9f6783914e79109266fa6275af182af7d8fbf9f5c019a20e7212"
+    },
+    {
+      "slug": "dr-gabriel-wobeto-clinica-medica-piumhi",
+      "url": "/profissionais/dr-gabriel-wobeto-clinica-medica-piumhi/",
+      "specialty": "Medicina de Família e Comunidade",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "78bc5480cf00cd43387455730d43834ab13bd39b93802f46549861ffcc80fa28"
+    },
+    {
+      "slug": "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+      "url": "/profissionais/dr-paulo-henrique-faria-silva-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": true,
+      "organizations": [
+        "clinica-ophtalmocenter-piumhi",
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [
+        "cirurgia-refrativa-paulo-henrique-faria"
+      ],
+      "appProfileSha256": "037c242f7b8e174fc193ac83ff5d977e9aff2b32c0faee5bd8081eef1f811760"
+    },
+    {
+      "slug": "dr-diego-mota-fernandes-ortopedia-piumhi",
+      "url": "/profissionais/dr-diego-mota-fernandes-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": true,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [
+        "terapia-regenerativa-diego-mota-fernandes"
+      ],
+      "appProfileSha256": "9cd5dc82f0a918b1b15aeffd2e54266530e60c270383db2e101b14d2c5c62f80"
+    },
+    {
+      "slug": "dr-wenner-terra-freitas-otorrinolaringologia-piumhi",
+      "url": "/profissionais/dr-wenner-terra-freitas-otorrinolaringologia-piumhi/",
+      "specialty": "Otorrinolaringologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "1893db8c8fd1ee8f469ca4250a0537b7fc5902d692205454d6dffe9bb7dd43b5"
+    },
+    {
+      "slug": "dr-elton-henrique-alves-cardiologia-piumhi",
+      "url": "/profissionais/dr-elton-henrique-alves-cardiologia-piumhi/",
+      "specialty": "Cardiologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "50aa9df58b461b49fbbcb8f8eed52637b29ecc80613e77b0c1b879c07018754b"
+    },
+    {
+      "slug": "dr-everton-arantes-melo-cardiologia-piumhi",
+      "url": "/profissionais/dr-everton-arantes-melo-cardiologia-piumhi/",
+      "specialty": "Cardiologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "63dbaaebdd2a87e2f2e0e9f2ce2c9b143b4af05c92be9ef671fa07c796ce0bac"
+    },
+    {
+      "slug": "dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi",
+      "url": "/profissionais/dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi/",
+      "specialty": "Otorrinolaringologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "78fb54e816eeca92be7fb154e79e44af7ce291fd2cfdb8e26df1f034274ea510"
+    },
+    {
+      "slug": "dr-wagner-de-oliveira-dornela-pediatria-piumhi",
+      "url": "/profissionais/dr-wagner-de-oliveira-dornela-pediatria-piumhi/",
+      "specialty": "Pediatria e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "abbfbcbe040259debc7368e461210ecf4b97149546ac9381b53ef8f2e015b41e"
+    },
+    {
+      "slug": "dr-jose-antonio-dias-dermatologia-piumhi",
+      "url": "/profissionais/dr-jose-antonio-dias-dermatologia-piumhi/",
+      "specialty": "Dermatologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "023e0eb1e035960395631452b4f85397de7444109c220551177f34a48386b0e9"
+    },
+    {
+      "slug": "dra-gabriela-rezende-odontologia-piumhi",
+      "url": "/profissionais/dra-gabriela-rezende-odontologia-piumhi/",
+      "specialty": "Odontologia",
+      "featured": false,
+      "organizations": [
+        "instituto-nomma-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "51d8702c539cd87eb6c4bd6457dccd03c12192e32634329fc7461773b9867ab1"
+    },
+    {
+      "slug": "dr-gilson-oliveira-implantodontia-piumhi",
+      "url": "/profissionais/dr-gilson-oliveira-implantodontia-piumhi/",
+      "specialty": "Implantodontia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "1359ce10dd98ebc285c58f01941d9d74220dc786068773b6a9b283af767971fb"
+    },
+    {
+      "slug": "dr-goncalo-da-rocha-rolla-odontologia-piumhi",
+      "url": "/profissionais/dr-goncalo-da-rocha-rolla-odontologia-piumhi/",
+      "specialty": "Odontologia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "62df27d9ab800d736207141f014c5a3171d49da0a1885a77acf0600908ae39e4"
+    },
+    {
+      "slug": "adenilson-leandro-ortodontia-piumhi",
+      "url": "/profissionais/adenilson-leandro-ortodontia-piumhi/",
+      "specialty": "Ortodontia e Ortopedia Facial",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "18dedb0b49984154f21c911e9f5b423c645ac5887b3083e5b1e14bcc99cd348e"
+    },
+    {
+      "slug": "dra-franceliz-moleta-odontologia-piumhi",
+      "url": "/profissionais/dra-franceliz-moleta-odontologia-piumhi/",
+      "specialty": "Odontologia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "10f3b2a036eee6925f5e774d6ad732558a59490dba1176809b96566213853ebe"
+    },
+    {
+      "slug": "giuliano-souza-fisioterapia-piumhi",
+      "url": "/profissionais/giuliano-souza-fisioterapia-piumhi/",
+      "specialty": "Fisioterapia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "94ff2f735e35055b9c44d0b2aa0186e421d5ad1457f70addb7feed965f699fd5"
+    },
+    {
+      "slug": "giovanna-oliveira-beraldo-fisioterapia-piumhi",
+      "url": "/profissionais/giovanna-oliveira-beraldo-fisioterapia-piumhi/",
+      "specialty": "Fisioterapia",
+      "featured": false,
+      "organizations": [
+        "borboletando-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "22c6f6ec00308541cb81610062670d616d1e08d160683e0757c798ef2599e879"
+    },
+    {
+      "slug": "marisa-de-fatima-ferreira-fisioterapia-piumhi",
+      "url": "/profissionais/marisa-de-fatima-ferreira-fisioterapia-piumhi/",
+      "specialty": "Fisioterapia",
+      "featured": false,
+      "organizations": [
+        "borboletando-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "92b86c0313f62f9449e1fa2e29d7edb2cf58f7be3f575f4e6eadc4ae9eea8372"
+    },
+    {
+      "slug": "jaqueline-viana-modesto-psicologia-piumhi",
+      "url": "/profissionais/jaqueline-viana-modesto-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "dd785988d851777120c5e447346875c73616ace93d4d12d99172bda982e7438e"
+    },
+    {
+      "slug": "cristina-sansoni-psicologia-piumhi",
+      "url": "/profissionais/cristina-sansoni-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "b7704aac268ce31ccfc774fdfd108c6b4b31ae3739b80e85ac51b07715f3b84f"
+    },
+    {
+      "slug": "amanda-morais-psicologia-piumhi",
+      "url": "/profissionais/amanda-morais-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "6325a2b51d0016b2038999d2f62a4fe2f297e8f8aaf36f6689ff8a60351a6d2a"
+    },
+    {
+      "slug": "kelly-cristina-do-prado-psicologia-piumhi",
+      "url": "/profissionais/kelly-cristina-do-prado-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "3653bdbf241302ed648144e8665e5650742c15844505a163476e4f5a9a9e78ab"
+    },
+    {
+      "slug": "erika-costa-psicologia-piumhi",
+      "url": "/profissionais/erika-costa-psicologia-piumhi/",
+      "specialty": "Psicologia Infantil",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "5b2c787baf93f89da7e6bbc4faad6e6fbbad5b5a11323471b383f92e3a6ed35d"
+    },
+    {
+      "slug": "sandra-siris-faria-psicologia-piumhi",
+      "url": "/profissionais/sandra-siris-faria-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "96a12c7c29f5a807ef690aacf58da7ae3de6fd5964fa17fe18dcc4d2b954e9c2"
+    },
+    {
+      "slug": "joao-paulo-soares-psicologia-piumhi",
+      "url": "/profissionais/joao-paulo-soares-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "965b5d7e5ef0dca49085df15173e85b5f991c4aa63a9ba32f6d0cee9a143212b"
+    },
+    {
+      "slug": "karina-honorio-psicologia-piumhi",
+      "url": "/profissionais/karina-honorio-psicologia-piumhi/",
+      "specialty": "Psicologia e Psicanálise",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "49dfb9564159c630b6a1c23b22e1f428e83a895544c6ba67dd0e6ecff8c0dc33"
+    },
+    {
+      "slug": "debora-araujo-sulzbacher-psicologia-piumhi",
+      "url": "/profissionais/debora-araujo-sulzbacher-psicologia-piumhi/",
+      "specialty": "Psicologia e Psicanálise",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "d496db426f46116697a1e619ea703830de75709ceff6d015b528ace2164925c3"
+    },
+    {
+      "slug": "maria-isabel-de-melo-psicologia-piumhi",
+      "url": "/profissionais/maria-isabel-de-melo-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "3afa8f5ffae6ac8159b8c859889fb2226d75164745ba6d852de22663cee73244"
+    },
+    {
+      "slug": "jaqueline-dias-silva-psicologia-piumhi",
+      "url": "/profissionais/jaqueline-dias-silva-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "e32ea6c9bfb95b0c1040cac801d81458143f3921027402a7ce53fe61c7306b3f"
+    },
+    {
+      "slug": "elisangela-lima-psicologia-piumhi",
+      "url": "/profissionais/elisangela-lima-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [
+        "clinapsi-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "bfe613be1cd6e87924f663b74d8a6128fe1c96fb28e2114e1f642cc6b2d1ced1"
+    },
+    {
+      "slug": "clarissa-freitas-psicologia-piumhi",
+      "url": "/profissionais/clarissa-freitas-psicologia-piumhi/",
+      "specialty": "Psicologia Infantil",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "8bb8586693ad566213129b40f8ea3b13834017c580407137b6df4e8ffc92a341"
+    },
+    {
+      "slug": "aldo-jose-costa-psicologia-piumhi",
+      "url": "/profissionais/aldo-jose-costa-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica e Psicanálise",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "5e640383860e4ad5ef38878fa7c7574e8aabfb19b566fccdcecb4390ea92485c"
+    },
+    {
+      "slug": "jose-ferreira-leite-psicologia-piumhi",
+      "url": "/profissionais/jose-ferreira-leite-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "544bace70f2122514e2ce38d089e36b794b3c9df8fc92942ac213faafa37318e"
+    },
+    {
+      "slug": "sandra-cristina-goncalves-psicologia-piumhi",
+      "url": "/profissionais/sandra-cristina-goncalves-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "faaa80b2db35b468f77f3a4c2ea9e0a4cea479d22e5f030dea72ade4d711096b"
+    },
+    {
+      "slug": "jaine-reis-psicologia-piumhi",
+      "url": "/profissionais/jaine-reis-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica",
+      "featured": true,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "08f6b93c6481af4026e7a0ed60f6501b08670c1701481283447af43295c74682"
+    },
+    {
+      "slug": "dra-wanessa-terra-nutricao-piumhi",
+      "url": "/profissionais/dra-wanessa-terra-nutricao-piumhi/",
+      "specialty": "Nutrição Clínica",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "4b9a0bff73952582ff5731945198152dad9a0c45505386f8b9a5d67f01c9b7e7"
+    },
+    {
+      "slug": "dra-graziele-paiz-clinica-medica-piumhi",
+      "url": "/profissionais/dra-graziele-paiz-clinica-medica-piumhi/",
+      "specialty": "Clínica Médica",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "c2f92675dfd7437627aeb7c69af4d5a5fdf91da3a8a46ca575abe00acbcb70b8"
+    },
+    {
+      "slug": "julia-augusta-oliveira-lopes-fonoaudiologia-piumhi",
+      "url": "/profissionais/julia-augusta-oliveira-lopes-fonoaudiologia-piumhi/",
+      "specialty": "Fonoaudiologia",
+      "featured": false,
+      "organizations": [
+        "borboletando-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "349775dc14437b1ad7d531ba6dd437b30013f0d363b7b77b8b74b8690efb5f32"
+    },
+    {
+      "slug": "dr-gabriel-tavares-pediatria-piumhi",
+      "url": "/profissionais/dr-gabriel-tavares-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "ae0cb30075cc423bd9d7f0eb683f00dae93d63beae5656e505bb0286fd8750ca"
+    },
+    {
+      "slug": "bruna-lopes-fisioterapia-piumhi",
+      "url": "/profissionais/bruna-lopes-fisioterapia-piumhi/",
+      "specialty": "Fisioterapia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "fb7051388bd476f398f15a907e0583d9c1be2ef89e7cf34503dff48c95217940"
+    },
+    {
+      "slug": "dr-andre-fares-dias-angiologia-piumhi",
+      "url": "/profissionais/dr-andre-fares-dias-angiologia-piumhi/",
+      "specialty": "Angiologia e Cirurgia Vascular",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "760ac3efbf4069aa38d50465679531c21ad25b546b16a859cea66bee0884cf54"
+    },
+    {
+      "slug": "dra-ludimila-souza-endocrinologia-piumhi",
+      "url": "/profissionais/dra-ludimila-souza-endocrinologia-piumhi/",
+      "specialty": "Endocrinologia e Metabologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "87d5241e9fb9fbb385fac6b4dbe7155b79dbac56709456933c2e41a722713215"
+    },
+    {
+      "slug": "dr-jose-luiz-da-costa-neto-clinica-medica-piumhi",
+      "url": "/profissionais/dr-jose-luiz-da-costa-neto-clinica-medica-piumhi/",
+      "specialty": "Clínica Médica",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "3bed5b40c36ec401e627add132bf134d4cf6eed9af673ead0a8592557b934f4c"
+    },
+    {
+      "slug": "dr-bernardo-guimaraes-maia-anestesiologia-piumhi",
+      "url": "/profissionais/dr-bernardo-guimaraes-maia-anestesiologia-piumhi/",
+      "specialty": "Anestesiologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "811cef200c9a0257a629ff57f19c825ceadd34d76d2da84119d02118b3d6c92a"
+    },
+    {
+      "slug": "dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi",
+      "url": "/profissionais/dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi/",
+      "specialty": "Anestesiologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "ed16ecee838e0c63f8839b8d50cf3d1528984fe076e54b1b39bcc4d66d593abb"
+    },
+    {
+      "slug": "dr-silvio-cesar-mastologia-piumhi",
+      "url": "/profissionais/dr-silvio-cesar-mastologia-piumhi/",
+      "specialty": "Mastologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "9cfc4824c840763a007930a5d1070b03fd0e10dcf1446bc96e2be99b40380c98"
+    },
+    {
+      "slug": "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+      "url": "/profissionais/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi/",
+      "specialty": "Dermatologia",
+      "featured": true,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [
+        "dermatologia-sem-filtro-gabriela-oliveira"
+      ],
+      "appProfileSha256": "9136d537de4058ca6a36d7d6d0145283aa57859a56213c0c2405ce737a08171b"
+    },
+    {
+      "slug": "dr-sergio-medeiros-urologia-piumhi",
+      "url": "/profissionais/dr-sergio-medeiros-urologia-piumhi/",
+      "specialty": "Urologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "442e463ecd1d4fff7cd22475c58d9a94665c15de39b8f4d9a344e581d3bdf668"
+    },
+    {
+      "slug": "dr-rogerio-castro-reis-reumatologia-piumhi",
+      "url": "/profissionais/dr-rogerio-castro-reis-reumatologia-piumhi/",
+      "specialty": "Reumatologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "6a76fb6f7fcf83311e2748b9b771604e15521601c014bfec5571aec7b3cc5719"
+    },
+    {
+      "slug": "miriam-terra-garcia-lopes-psicologia-piumhi",
+      "url": "/profissionais/miriam-terra-garcia-lopes-psicologia-piumhi/",
+      "specialty": "Psicologia Clínica e Psicanálise",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "7a40ba39a53c08dafb29a2e4070b12e1073e5b54ac7eedf5d899d74ed8e9950f"
+    },
+    {
+      "slug": "dr-gabriel-gueba-ginecologia-piumhi",
+      "url": "/profissionais/dr-gabriel-gueba-ginecologia-piumhi/",
+      "specialty": "Ginecologia e Obstetrícia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "a9b204d8b1dbe375aaf0b0fd8b52c9749af2a6298ecc60c3a2382b5aaa88de42"
+    },
+    {
+      "slug": "dra-laura-gomes-machado-pneumologia-piumhi",
+      "url": "/profissionais/dra-laura-gomes-machado-pneumologia-piumhi/",
+      "specialty": "Pneumologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "913e8960445ed30084123d816c6761fb474bf0e2f24cccd56b57ff31d3f40d3e"
+    },
+    {
+      "slug": "dr-luis-gustavo-belizario-xavier-radiologia-piumhi",
+      "url": "/profissionais/dr-luis-gustavo-belizario-xavier-radiologia-piumhi/",
+      "specialty": "Radiologia e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [
+        "ws-medicos-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "029c382ffe2b3af95d548aeb0564303c3d5b5c12f90f7c93c1a33b1e9f35f99a"
+    },
+    {
+      "slug": "dra-fernanda-piazza-endocrinologia-piumhi",
+      "url": "/profissionais/dra-fernanda-piazza-endocrinologia-piumhi/",
+      "specialty": "Endocrinologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "9ae78a15c83179cc3f779a162720933450315c07e89baa67cb8ba9188e79eaa2"
+    },
+    {
+      "slug": "dra-lorrane-moura-generalista-piumhi",
+      "url": "/profissionais/dra-lorrane-moura-generalista-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "291c128a12c31391241411b88e072d2d49b7b149a80858989d1b714153997979"
+    },
+    {
+      "slug": "dra-melissa-lopes-batista-medicina-do-trabalho-piumhi",
+      "url": "/profissionais/dra-melissa-lopes-batista-medicina-do-trabalho-piumhi/",
+      "specialty": "Medicina do Trabalho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "e2f630d208db02f39c94d066e5dfc12a24189f9b27ef15d17eec62f504418cf6"
+    },
+    {
+      "slug": "dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi",
+      "url": "/profissionais/dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi/",
+      "specialty": "Ortodontia e Ortopedia Funcional dos Maxilares",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "59066d65ed3e6b25fdbd514aacbce77b0a6781afc750b3cf8ad07d9218cc4a2c"
+    },
+    {
+      "slug": "dr-humberto-leite-ginecologia-piumhi",
+      "url": "/profissionais/dr-humberto-leite-ginecologia-piumhi/",
+      "specialty": "Ginecologia e Obstetrícia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "d78f5fb71ba7d7b0eba78e5c6b50ba65b4ea1dd9b845f3ecaa5a634ca2709d9d"
+    },
+    {
+      "slug": "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi",
+      "url": "/profissionais/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi/",
+      "specialty": "Fisioterapia Respiratória",
+      "featured": true,
+      "organizations": [
+        "pulmocardio-fisioterapia-piumhi"
+      ],
+      "episodes": [
+        "fisioterapia-respiratoria-ivana-rezende"
+      ],
+      "appProfileSha256": "45c47a919a9f8683e66624b835b45fd7cc59603a1ec2a0d03a0ff8f7807f4d88"
+    },
+    {
+      "slug": "nayara-garcia-pediatria-pneumologia-infantil-piumhi",
+      "url": "/profissionais/nayara-garcia-pediatria-pneumologia-infantil-piumhi/",
+      "specialty": "Pediatria e Pneumologia Infantil",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "respiracao-na-infancia-nayara-garcia"
+      ],
+      "appProfileSha256": "4f9e5bdc1ef1e2c91af9efffc7b9824ba7122959ddd1dd2e86384b1cd0f4bdd5"
+    },
+    {
+      "slug": "daisy-cristina-de-faria-nutricao-piumhi",
+      "url": "/profissionais/daisy-cristina-de-faria-nutricao-piumhi/",
+      "specialty": "Nutrição",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "vida-saudavel-na-pratica-daisy-faria"
+      ],
+      "appProfileSha256": "ed032c87c3bae86a32383d65821fa2163899d49de6a93856dfdd8dd0745ee1d2"
+    },
+    {
+      "slug": "reinaldo-lopes-soares-ortodontia-piumhi",
+      "url": "/profissionais/reinaldo-lopes-soares-ortodontia-piumhi/",
+      "specialty": "Ortodontia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "ortodontia-atraves-das-geracoes-lopes-soares"
+      ],
+      "appProfileSha256": "919c51a0731835f34c32e19a1b45479cbf1c408bff9a390012eaca8414d71dcc"
+    },
+    {
+      "slug": "victor-lopes-soares-ortodontia-piumhi",
+      "url": "/profissionais/victor-lopes-soares-ortodontia-piumhi/",
+      "specialty": "Ortodontia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "ortodontia-atraves-das-geracoes-lopes-soares"
+      ],
+      "appProfileSha256": "ae38f947e817208d443a403d65059487f0f2407967d6ed788b6a6256067cb9a2"
+    },
+    {
+      "slug": "karla-soares-lopes-teixeira-ortodontia-piumhi",
+      "url": "/profissionais/karla-soares-lopes-teixeira-ortodontia-piumhi/",
+      "specialty": "Ortodontia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "ortodontia-idade-certa-karla-soares"
+      ],
+      "appProfileSha256": "890ff8c864b7902665242765093502357d7e6663f8b29d0c4d267e4e660e5267"
+    },
+    {
+      "slug": "dr-lucas-camargos-silva-felix-clinica-geral-piumhi",
+      "url": "/profissionais/dr-lucas-camargos-silva-felix-clinica-geral-piumhi/",
+      "specialty": "Clínica Geral e Atenção Primária",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "44919a8031222c3d41f213a9302c251abcda53db51c88dce11d4f4849d20cd49"
+    },
+    {
+      "slug": "dr-hildebrando-rosa-junior-endocrinologia-piumhi",
+      "url": "/profissionais/dr-hildebrando-rosa-junior-endocrinologia-piumhi/",
+      "specialty": "Clínica Médica e Endocrinologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "cbadcfc228623b5b1702552d40fb52bf2fb59b84c99657880a68f523a64bc293"
+    },
+    {
+      "slug": "dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi",
+      "url": "/profissionais/dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi/",
+      "specialty": "Clínica Médica e Cirurgia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "6f99c01ad72a97bf0b3d7dd0e09151457ad2d98e63a7e5c10c6af9144473eb65"
+    },
+    {
+      "slug": "dr-gil-cesar-paiva-otorrinolaringologia-piumhi",
+      "url": "/profissionais/dr-gil-cesar-paiva-otorrinolaringologia-piumhi/",
+      "specialty": "Otorrinolaringologia",
+      "featured": false,
+      "organizations": [
+        "clinica-sao-rafael-unimed-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "d4a0f2506eee8f82dbd6ab6fbf3f22c2fbf9d664a6167b74d65ca13057325b1e"
+    },
+    {
+      "slug": "dr-jose-maria-veiga-azzi-radiologia-piumhi",
+      "url": "/profissionais/dr-jose-maria-veiga-azzi-radiologia-piumhi/",
+      "specialty": "Radiologia e Clínica Médica",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "51ceaab8a35e3f944ac928cb6b2611940fd16c46abcb5d827f72d26015519a42"
+    },
+    {
+      "slug": "dr-renato-antonio-soares-lima-medicina-de-familia-piumhi",
+      "url": "/profissionais/dr-renato-antonio-soares-lima-medicina-de-familia-piumhi/",
+      "specialty": "Medicina de Família e Comunidade",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "a8ca51d9b98ce4b5b86e7080d76b49bfaa1853d041faa78ef157f1afbad7293b"
+    },
+    {
+      "slug": "dra-amanda-s-matos-generalista-piumhi",
+      "url": "/profissionais/dra-amanda-s-matos-generalista-piumhi/",
+      "specialty": "Clínica Geral e Medicina do Trabalho",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "6002209c32277dfaa2dd92431d1dc3f190b6236d8a1be6280a3f8f73c7ea4f26"
+    },
+    {
+      "slug": "dr-arthur-santos-rezende-melo-generalista-piumhi",
+      "url": "/profissionais/dr-arthur-santos-rezende-melo-generalista-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "4697a24c92bfd7d666ab61989c240a459e5a57e46074fb93c93fd287c858e985"
+    },
+    {
+      "slug": "dr-saulo-rosa-ferreira-psiquiatria-piumhi",
+      "url": "/profissionais/dr-saulo-rosa-ferreira-psiquiatria-piumhi/",
+      "specialty": "Psiquiatria",
+      "featured": false,
+      "organizations": [
+        "centro-medico-odontologico-de-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "7f6d78fab9b6855d6bd2ef19dc6a5e390e862c9605c1e514797a81e53959e7db"
+    },
+    {
+      "slug": "dr-rodrigo-lana-martins-clinica-geral-piumhi",
+      "url": "/profissionais/dr-rodrigo-lana-martins-clinica-geral-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "4852ca39b6bcb273907a1de51d174a8f2f8d9c8d74582db913505b5d05867b51"
+    },
+    {
+      "slug": "dra-renata-oliveira-prado-odontologia-piumhi",
+      "url": "/profissionais/dra-renata-oliveira-prado-odontologia-piumhi/",
+      "specialty": "Odontologia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "b39b5cc7eb3fbf3d62fa6fdcc36cb6a606ea6a691de54d041173a4e1a0895ebf"
+    },
+    {
+      "slug": "dra-ana-paula-soares-salviano-odontologia-piumhi",
+      "url": "/profissionais/dra-ana-paula-soares-salviano-odontologia-piumhi/",
+      "specialty": "Odontologia",
+      "featured": false,
+      "organizations": [
+        "orthoclinicas-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "5faafdae4420f21ab6d6814aaff6c7c1a9b3fb23bdbfc56b891db4c3a1b377d3"
+    },
+    {
+      "slug": "dra-luisa-polcaro-odontologia-piumhi",
+      "url": "/profissionais/dra-luisa-polcaro-odontologia-piumhi/",
+      "specialty": "Odontologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "7b378d4daa6939ebf8a6bc2dd6930bff14b3141f3eca290a462c211bd4c71706"
+    },
+    {
+      "slug": "roseli-soares-terra-odontologia-piumhi",
+      "url": "/profissionais/roseli-soares-terra-odontologia-piumhi/",
+      "specialty": "Odontologia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "cc012bdb9c2e33fda229f382cf6d0eac1d23a5ea4ac63ddacfc66a00ddece332"
+    },
+    {
+      "slug": "dra-keila-faria-odontologia-piumhi",
+      "url": "/profissionais/dra-keila-faria-odontologia-piumhi/",
+      "specialty": "Odontologia Especializada",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "cf2e99eca56eb10a4b18456584ed118b462fb3ec8d27118344278e1502860052"
+    },
+    {
+      "slug": "philippe-andrade-nutricao-piumhi",
+      "url": "/profissionais/philippe-andrade-nutricao-piumhi/",
+      "specialty": "Nutrição Clínica e Esportiva",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "fac60d05dcb0625c382c0beff9480a0fbd969b05c1cbb1385cee239810aeafab"
+    },
+    {
+      "slug": "luana-cassini-nutricao-piumhi",
+      "url": "/profissionais/luana-cassini-nutricao-piumhi/",
+      "specialty": "Nutrição Integrativa",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "071e7b65f8a791f2d61bd1342564393f1ceba657f09f8098ebc52c0285b217ec"
+    },
+    {
+      "slug": "dayse-mara-rodrigues-nutricao-piumhi",
+      "url": "/profissionais/dayse-mara-rodrigues-nutricao-piumhi/",
+      "specialty": "Nutrição",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "7b1c06dc5a48747363d59d0a7af3a43f3eac711494c8c6da35b5fdc650f6309a"
+    },
+    {
+      "slug": "deborah-faria-de-moura-psicologia-piumhi",
+      "url": "/profissionais/deborah-faria-de-moura-psicologia-piumhi/",
+      "specialty": "Psicologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "ffb59bb8cb9fe00b57bc3bf5cdac065b39af78fc4fe4aa958a7aaeee754e0833"
+    },
+    {
+      "slug": "luana-pessoa-costa-psicologia-piumhi",
+      "url": "/profissionais/luana-pessoa-costa-psicologia-piumhi/",
+      "specialty": "Psicologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "9e3f871c0f4668887467b09bdeeb3131b99c0441966700a6e44083ed85862d31"
+    },
+    {
+      "slug": "dr-paulo-dos-reis-jardim-ortopedia-piumhi",
+      "url": "/profissionais/dr-paulo-dos-reis-jardim-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "52175a4ebcb5236da2963cafa2df06c816a7c3ddff9a46c14cd18d72efbb0010"
+    },
+    {
+      "slug": "dr-messias-eustaquio-faria-alergologia-piumhi",
+      "url": "/profissionais/dr-messias-eustaquio-faria-alergologia-piumhi/",
+      "specialty": "Alergologia",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "43e19e0967ebcbebe4954d0ab7bba871a948ee2b14d4f0940bc23088f341ff41"
+    },
+    {
+      "slug": "dr-hiago-antunis-silva-neurologia-piumhi",
+      "url": "/profissionais/dr-hiago-antunis-silva-neurologia-piumhi/",
+      "specialty": "Neurologia",
+      "featured": false,
+      "organizations": [
+        "clinica-mais-saude-gms-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "20515691c37d4da8388d2882ce5f119b1f086dd013d56b0f89bad7cde464d05c"
+    },
+    {
+      "slug": "dr-matheus-fonseca-cirurgia-geral-piumhi",
+      "url": "/profissionais/dr-matheus-fonseca-cirurgia-geral-piumhi/",
+      "specialty": "Cirurgia Geral",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "eb857d0372fcc9f982e57c81046f9ee8748f3d99351e700401bf638b927dd310"
+    },
+    {
+      "slug": "dr-gustavo-sansoni-soares-ortopedia-piumhi",
+      "url": "/profissionais/dr-gustavo-sansoni-soares-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia do Joelho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "31bc6b765434dd2a1aea979b349370b498ad23bc27db0d3a04c7311b81b599d0"
+    },
+    {
+      "slug": "dr-marcelo-messias-lopes-pediatria-piumhi",
+      "url": "/profissionais/dr-marcelo-messias-lopes-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "c7edde1c7249ba8acf014eb17bf369376655147e8b24d6f7a8fdffc559fa8b71"
+    },
+    {
+      "slug": "dra-saygra-batista-sousa-pediatria-piumhi",
+      "url": "/profissionais/dra-saygra-batista-sousa-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "cb4632b4537ef87a58d9fef739b3d60755f03f69a06bdd1d142b5e6d2368738d"
+    },
+    {
+      "slug": "dr-cesar-francisco-batista-pediatria-piumhi",
+      "url": "/profissionais/dr-cesar-francisco-batista-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "4929647a164a09ffa0d5ff2b097d7ebc95155d9dd5047626de77ffd9e158a88a"
+    },
+    {
+      "slug": "dr-jose-vaz-lara-pediatria-piumhi",
+      "url": "/profissionais/dr-jose-vaz-lara-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "279e36ed11e8aa0cccd4acccaee03d3baf598c998fe107a27161f63760ef3115"
+    },
+    {
+      "slug": "dr-edson-antonio-julio-pediatria-piumhi",
+      "url": "/profissionais/dr-edson-antonio-julio-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "1ca0f0218a7ecf3b5e085acdb8894906a867dd2b8b318eb6945b9cf92692aab9"
+    },
+    {
+      "slug": "dr-eduardo-belizario-xavier-pediatria-piumhi",
+      "url": "/profissionais/dr-eduardo-belizario-xavier-pediatria-piumhi/",
+      "specialty": "Pediatria",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "cb95817ac79702f40a3446ac0db455c67b55a220562d72f3027e81ba3ffda646"
+    },
+    {
+      "slug": "dr-nelson-soares-de-melo-oftalmologia-piumhi",
+      "url": "/profissionais/dr-nelson-soares-de-melo-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "60437648f2674315f61b1ee15dd45d731294e238b40b65ad14b6a105b2a760c7"
+    },
+    {
+      "slug": "dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi",
+      "url": "/profissionais/dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi/",
+      "specialty": "Medicina do Trabalho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "ccc5d8fe605e60cd626c17ece0b2886d3bf405c62e72a015fcff269b68df86f5"
+    },
+    {
+      "slug": "dr-joao-batista-soares-clinica-geral-piumhi",
+      "url": "/profissionais/dr-joao-batista-soares-clinica-geral-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "e380825eed92b5f96b96c9ca4c484f7cc930f0a947bd5c68f6187c2954a51565"
+    },
+    {
+      "slug": "dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi",
+      "url": "/profissionais/dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi/",
+      "specialty": "Medicina do Trabalho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "205f661f0b65cf51ce74bbef471b3fbc593c5e1bed0015779e8d0518ea32bb22"
+    },
+    {
+      "slug": "dr-ivo-de-andrade-generalista-piumhi",
+      "url": "/profissionais/dr-ivo-de-andrade-generalista-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "584497ac58b536cd083f87961f959588d4f94905a81b56bde38c454fb5cdbc35"
+    },
+    {
+      "slug": "dr-itamar-lopes-da-cunha-anestesiologia-piumhi",
+      "url": "/profissionais/dr-itamar-lopes-da-cunha-anestesiologia-piumhi/",
+      "specialty": "Anestesiologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "a7d1b386e1b2794e0e834f0c21163ea9219521a30a1b5eb8c36dc8ff6c474017"
+    },
+    {
+      "slug": "dra-raiza-luna-peixoto-anestesiologia-piumhi",
+      "url": "/profissionais/dra-raiza-luna-peixoto-anestesiologia-piumhi/",
+      "specialty": "Anestesiologia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "e34097f4d5abdc048b6f77b99559bcad54c66364927a342cca68729cfbdce664"
+    },
+    {
+      "slug": "dr-kenio-da-costa-lopes-medicina-de-familia-piumhi",
+      "url": "/profissionais/dr-kenio-da-costa-lopes-medicina-de-familia-piumhi/",
+      "specialty": "Medicina de Família",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "2a1cfd422cf3f45105fc702dfc50e03f263487f5a0a757317c3fb8bd5b7609a4"
+    },
+    {
+      "slug": "dr-heraldo-francisco-costa-ginecologia-piumhi",
+      "url": "/profissionais/dr-heraldo-francisco-costa-ginecologia-piumhi/",
+      "specialty": "Ginecologia e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "8a60d90f894799cd431f1fabf9f822caf19aea3403a71b4b785e91ce1a49e16e"
+    },
+    {
+      "slug": "dra-mirian-sansoni-oftalmologia-piumhi",
+      "url": "/profissionais/dra-mirian-sansoni-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": true,
+      "organizations": [
+        "clinica-sao-judas-tadeu-piumhi"
+      ],
+      "episodes": [
+        "blefaroplastia-mirian-sansoni"
+      ],
+      "appProfileSha256": "f626f0eebaf159df92287d7b1b4d32a4461f2b6a3ae81fc239e78b73b87fb8cc"
+    },
+    {
+      "slug": "dr-rodrigo-terra-lasmar-ortopedia-piumhi",
+      "url": "/profissionais/dr-rodrigo-terra-lasmar-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "7d1d93223e449e68ba0b60dcd68fba9262e8f5728e0468ddebee127f7d74dd87"
+    },
+    {
+      "slug": "cristiane-rezende-oliveira-endodontia-piumhi",
+      "url": "/profissionais/cristiane-rezende-oliveira-endodontia-piumhi/",
+      "specialty": "Endodontia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "79fe3fc44b69e2343e1c7b300dede7b7fd0476df795e61c99eb3f159f1b0adb9"
+    },
+    {
+      "slug": "cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi",
+      "url": "/profissionais/cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi/",
+      "specialty": "Psicologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "b8b8c0cb4af900f8b072ac66336d83a5fa63a32b675bca00ba34ab39629a7fa0"
+    },
+    {
+      "slug": "dr-roberto-de-oliveira-santos-oftalmologia-piumhi",
+      "url": "/profissionais/dr-roberto-de-oliveira-santos-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": false,
+      "organizations": [
+        "clinica-olhos-roberto-santos-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "201b02eb792c0411aea5dd3193bc3da3651b2c6b0536a2baf4f8186c891fd50d"
+    },
+    {
+      "slug": "dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi",
+      "url": "/profissionais/dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": false,
+      "organizations": [
+        "clinica-sao-judas-tadeu-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "04fcc3280dbf49e816edc1ce8bdc798b655ef792b9beb964a0a1f1d068cce42b"
+    },
+    {
+      "slug": "dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi",
+      "url": "/profissionais/dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi/",
+      "specialty": "Neurologia e Neurocirurgia",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "0c4fa6ba014cda80cf81598c60000afc9b7562830c327eef403c09aea3b0883b"
+    },
+    {
+      "slug": "maria-carolina-tome-moura-terapia-ocupacional-piumhi",
+      "url": "/profissionais/maria-carolina-tome-moura-terapia-ocupacional-piumhi/",
+      "specialty": "Terapia Ocupacional",
+      "featured": false,
+      "organizations": [
+        "borboletando-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "bdb55ad2b8a3a18eaa31c9aa6da81881e8b7bb745ba85e28b8653e7aef60f946"
+    },
+    {
+      "slug": "katia-aparecida-soares-enfermagem-piumhi",
+      "url": "/profissionais/katia-aparecida-soares-enfermagem-piumhi/",
+      "specialty": "Enfermagem",
+      "featured": false,
+      "organizations": [
+        "borboletando-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "b4028051f923dd2c8166cc78447347ee4cf4efad1ff39fcef8d3d258a52d8293"
+    },
+    {
+      "slug": "dr-christopher-goncalves-clinica-medica-piumhi",
+      "url": "/profissionais/dr-christopher-goncalves-clinica-medica-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "9b8377a52f938f07758f81ab062b7661f7b0d299edb4e840d4068bbf04441916"
+    },
+    {
+      "slug": "dr-jose-teodoro-alves-neto-cardiologia-piumhi",
+      "url": "/profissionais/dr-jose-teodoro-alves-neto-cardiologia-piumhi/",
+      "specialty": "Cardiologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "f07ad1b7a6cd94509d5d7dcce3e2dd9e92b52c383ed7072792379131bd39ec91"
+    },
+    {
+      "slug": "dr-luis-augusto-rodrigues-cardiologia-piumhi",
+      "url": "/profissionais/dr-luis-augusto-rodrigues-cardiologia-piumhi/",
+      "specialty": "Cardiologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "48ad7692165052057cd89e0792a35d38526f3d546345e350ac5daa73484917a8"
+    },
+    {
+      "slug": "dr-arthur-costa-mota-oftalmologia-piumhi",
+      "url": "/profissionais/dr-arthur-costa-mota-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "7cfd295e8974072b3883e04e0f224aa14d47ea860cb3efa68f6db10b73f0968b"
+    },
+    {
+      "slug": "dra-lucia-alves-da-silva-lara-ginecologia-piumhi",
+      "url": "/profissionais/dra-lucia-alves-da-silva-lara-ginecologia-piumhi/",
+      "specialty": "Ginecologia e Obstetrícia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "a4f5884a99b6c18a3c6452eeea6da2c7a2b79297155bcf7f5727671a2e954676"
+    },
+    {
+      "slug": "dr-decio-amaral-faria-ginecologia-piumhi",
+      "url": "/profissionais/dr-decio-amaral-faria-ginecologia-piumhi/",
+      "specialty": "Ginecologia e Obstetrícia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "41587a46f02a9c8295f5eea0ab226d2e67a37ce518b30df4f24b88facd898f5c"
+    },
+    {
+      "slug": "dr-gustavo-craide-ortopedia-piumhi",
+      "url": "/profissionais/dr-gustavo-craide-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": false,
+      "organizations": [
+        "ws-medicos-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "d8ba9f603057bb2fef67f96c62206cf1aed354c94b292a08dc788c9c311c3365"
+    },
+    {
+      "slug": "dr-joao-de-oliveira-terra-junior-ortopedia-piumhi",
+      "url": "/profissionais/dr-joao-de-oliveira-terra-junior-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "10cbcc84d4a972d9bd037a928bcbc91c0b9a88472258e65f173994ca6ee03394"
+    },
+    {
+      "slug": "dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi",
+      "url": "/profissionais/dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi/",
+      "specialty": "Cirurgia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "75f4bbba4c9602a83568cd261efbc09b85e9fd0ab0d19e44cb490a75d485e95c"
+    },
+    {
+      "slug": "dr-antonio-carlos-de-faria-cirurgia-geral-piumhi",
+      "url": "/profissionais/dr-antonio-carlos-de-faria-cirurgia-geral-piumhi/",
+      "specialty": "Cirurgia Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "78f7aadc4858d3a47ec31e15960c866c3aa963b104b2bed53a94a56927a3bf1c"
+    },
+    {
+      "slug": "dr-adir-batista-medicina-do-trabalho-piumhi",
+      "url": "/profissionais/dr-adir-batista-medicina-do-trabalho-piumhi/",
+      "specialty": "Medicina do Trabalho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "71592b0f720d1e929486cabab1d1db4e2f3404e98ff7ddc8f3db5914b9a9daeb"
+    },
+    {
+      "slug": "dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi",
+      "url": "/profissionais/dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi/",
+      "specialty": "Medicina do Trabalho",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "adf7af7ad2949e8e6d3768b68bfbce2a90bc12ff058aef3d841478fd2550b046"
+    },
+    {
+      "slug": "dra-fernanda-helena-craide-dermatologia-piumhi",
+      "url": "/profissionais/dra-fernanda-helena-craide-dermatologia-piumhi/",
+      "specialty": "Dermatologia",
+      "featured": false,
+      "organizations": [
+        "ws-medicos-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "492f9eb134b314a1eabd7a295e7dd17d744bf6fc3be45a4452520303314f66b8"
+    },
+    {
+      "slug": "dra-julia-amelia-ricci-dermatologia-piumhi",
+      "url": "/profissionais/dra-julia-amelia-ricci-dermatologia-piumhi/",
+      "specialty": "Dermatologia",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "8dfcbab48b6b4aa7f968e95825a05564df752c39f2fa3f381fca5c62e0397668"
+    },
+    {
+      "slug": "dra-adriana-correa-diniz-dermatologia-piumhi",
+      "url": "/profissionais/dra-adriana-correa-diniz-dermatologia-piumhi/",
+      "specialty": "Atuação em Dermatologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "51afd33a2ceaf072fb9714f6511a1b9e42a86efcb3593f549647e15dae9242a7"
+    },
+    {
+      "slug": "dr-vinicius-costa-mota-dermatologia-piumhi",
+      "url": "/profissionais/dr-vinicius-costa-mota-dermatologia-piumhi/",
+      "specialty": "Atuação em Dermatologia",
+      "featured": false,
+      "organizations": [
+        "clinica-sao-rafael-unimed-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "20fef6eb66a6faae59fcb0e1582faffb660d2e31db0cd357e38a2d3adbfa4bad"
+    },
+    {
+      "slug": "talitha-cristina-da-silva-psicologia-piumhi",
+      "url": "/profissionais/talitha-cristina-da-silva-psicologia-piumhi/",
+      "specialty": "Psicologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "740b309f31a999b7e08e868bb983a9e06e434c93197bb969c888a81fa7a023a4"
+    },
+    {
+      "slug": "gabriela-araujo-fisioterapia-pelvica-piumhi",
+      "url": "/profissionais/gabriela-araujo-fisioterapia-pelvica-piumhi/",
+      "specialty": "Fisioterapia Pélvica",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "fisioterapia-pelvica-gabriela-araujo"
+      ],
+      "appProfileSha256": "854fd55a5c8cb05d8769e158926cd2117c17c21cdba5614a97cd3771ccc0323f"
+    },
+    {
+      "slug": "patricia-terra-odontologia-piumhi",
+      "url": "/profissionais/patricia-terra-odontologia-piumhi/",
+      "specialty": "Dentística e Harmonização Orofacial",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "estetica-regenerativa-patricia-terra"
+      ],
+      "appProfileSha256": "e69d00fb350853fa9b0bf3d067225ca02096a33f4d9995fddba7f4593b27aeb1"
+    },
+    {
+      "slug": "dra-simone-mota-bonisson-endocrinologia-piumhi",
+      "url": "/profissionais/dra-simone-mota-bonisson-endocrinologia-piumhi/",
+      "specialty": "Endocrinologia e Metabologia",
+      "featured": true,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [
+        "endocrinologia-simone-mota-bonisson"
+      ],
+      "appProfileSha256": "93706c14c77956f0e17bba8a12eae885e103a24caf710b8c487fa3fd28ea715d"
+    },
+    {
+      "slug": "rodrigo-soares-costa-radiologia-piumhi",
+      "url": "/profissionais/rodrigo-soares-costa-radiologia-piumhi/",
+      "specialty": "Radiologia Odontológica",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "radiologia-odontologica"
+      ],
+      "appProfileSha256": "2680803d3ebaa138397136e2a95bc43bbf6f391c0eb85e35676b6e23c70d1f97"
+    },
+    {
+      "slug": "livia-pereira-implantodontia-piumhi",
+      "url": "/profissionais/livia-pereira-implantodontia-piumhi/",
+      "specialty": "Implantodontia e Reabilitação Oral",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "implantodontia-livia-pereira"
+      ],
+      "appProfileSha256": "623a53dc2cfc98ddf6e79b561617f2a166069aaa594a243f299c63da40b7625d"
+    },
+    {
+      "slug": "daniela-melo-farmacia-piumhi",
+      "url": "/profissionais/daniela-melo-farmacia-piumhi/",
+      "specialty": "Farmácia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "medicalizacao-da-vida-daniela-melo"
+      ],
+      "appProfileSha256": "51bcfc8039d403aab0933932c3d88e736eb5a68c689f08aae7e81c2c781d8dcc"
+    },
+    {
+      "slug": "cintia-bonisson-psicanalise-piumhi",
+      "url": "/profissionais/cintia-bonisson-psicanalise-piumhi/",
+      "specialty": "Psicanálise",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "vinculos-afetivos-cintia-bonisson"
+      ],
+      "appProfileSha256": "2b96ffba27dbdcfa71e1a552039901777e995c567f51c8f8e10ccfb89d1c0ba1"
+    },
+    {
+      "slug": "dr-marcio-alves-da-cruz-junior-neurologia-piumhi",
+      "url": "/profissionais/dr-marcio-alves-da-cruz-junior-neurologia-piumhi/",
+      "specialty": "Neurologia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "neurologia-marcio-jr"
+      ],
+      "appProfileSha256": "fb16c263e0057209b28fd4ce8e2edef6c7307e6f6c069e1d0c15f827a44b4ebe"
+    },
+    {
+      "slug": "dr-sergio-paulo-mota-soares-oftalmologia-piumhi",
+      "url": "/profissionais/dr-sergio-paulo-mota-soares-oftalmologia-piumhi/",
+      "specialty": "Oftalmologia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "oftalmologia-sergio-paulo"
+      ],
+      "appProfileSha256": "29551aa80cd88b885051b0b0fbd96f0488132801b3bf5341b794a760ea31b635"
+    },
+    {
+      "slug": "dra-larissa-vaz-ginecologia-piumhi",
+      "url": "/profissionais/dra-larissa-vaz-ginecologia-piumhi/",
+      "specialty": "Atuação em Ginecologia",
+      "featured": true,
+      "organizations": [],
+      "episodes": [
+        "ginecologia-sem-tabu-larissa-vaz"
+      ],
+      "appProfileSha256": "75c70ba8c9197652ac5c0a7cb5d8f215c22deceebc8c3823a132dbc0b49a90ab"
+    },
+    {
+      "slug": "dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi",
+      "url": "/profissionais/dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi/",
+      "specialty": "Radiologia e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "a995a1d6df6deba8b2a68a685cc7918d6aa7913f5c8e595674f42b9269fc0286"
+    },
+    {
+      "slug": "dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi",
+      "url": "/profissionais/dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi/",
+      "specialty": "Radiologia e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "90cb1218ecf919493cf8c57420c44b9a41d1281e64f1cb1738380f8bddb1ce23"
+    },
+    {
+      "slug": "dr-humberto-franca-ferreira-radiologia-piumhi",
+      "url": "/profissionais/dr-humberto-franca-ferreira-radiologia-piumhi/",
+      "specialty": "Radiologia e Diagnóstico Por Imagem",
+      "featured": false,
+      "organizations": [
+        "phd-piumhi-hospital-dia"
+      ],
+      "episodes": [],
+      "appProfileSha256": "7b8a15a8fd2edad0d1484ceafae78012bdabfd8af9a961cb3ee469dded84b421"
+    },
+    {
+      "slug": "dr-matheus-lopes-sansoni-cirurgia-piumhi",
+      "url": "/profissionais/dr-matheus-lopes-sansoni-cirurgia-piumhi/",
+      "specialty": "Cirurgia Geral e Cirurgia Oncológica",
+      "featured": false,
+      "organizations": [
+        "clinica-sao-judas-tadeu-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "d1b1ca9d4c4ada01597e849eab49f0eb0706e3885203156202c4b06a69a79115"
+    },
+    {
+      "slug": "adriana-oliveira-psicologia-piumhi",
+      "url": "/profissionais/adriana-oliveira-psicologia-piumhi/",
+      "specialty": "Psicologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "fbae4ed63e93994c3969bb948401f920809a38f1188e73480ddcb5b268f32722"
+    },
+    {
+      "slug": "dra-fernanda-mesquita-odontologia-piumhi",
+      "url": "/profissionais/dra-fernanda-mesquita-odontologia-piumhi/",
+      "specialty": "Odontologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "c25b7eda19555e93ae101f6b3edf529697fd026594022e4f82d79ae71ddce8a1"
+    },
+    {
+      "slug": "dr-andre-luiz-da-silva-clinica-geral-piumhi",
+      "url": "/profissionais/dr-andre-luiz-da-silva-clinica-geral-piumhi/",
+      "specialty": "Clínica Geral",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "212730847205b8fdb55f8beeb5f530a8e05eccf24eb72f50d2c81df040985d50"
+    },
+    {
+      "slug": "dr-lancaster-de-souza-ortopedia-piumhi",
+      "url": "/profissionais/dr-lancaster-de-souza-ortopedia-piumhi/",
+      "specialty": "Ortopedia e Traumatologia",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "8cbcf500abc2a48afc63604ef6803cd164ba91488d37aa984147bbbf001209a8"
+    },
+    {
+      "slug": "dr-jose-orlando-da-silva-pereira-urologia-piumhi",
+      "url": "/profissionais/dr-jose-orlando-da-silva-pereira-urologia-piumhi/",
+      "specialty": "Urologia",
+      "featured": false,
+      "organizations": [
+        "santa-casa-piumhi"
+      ],
+      "episodes": [],
+      "appProfileSha256": "4498451a896507eaee6f2595cd182ff648a8e32c5816983799c5caf223fc025a"
+    },
+    {
+      "slug": "dra-thayna-camargo-odontologia-piumhi",
+      "url": "/profissionais/dra-thayna-camargo-odontologia-piumhi/",
+      "specialty": "Odontologia",
+      "featured": false,
+      "organizations": [],
+      "episodes": [],
+      "appProfileSha256": "b2423940cbb0b3127311b7d38edd19f5d40f36611d14e1bf8b37c54bbfb6f406"
+    }
+  ],
+  "organizations": [
+    {
+      "slug": "oraldents-piumhi",
+      "url": "/empresas/oraldents-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "instituto-nomma-piumhi",
+      "url": "/empresas/instituto-nomma-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dra-gabriela-rezende-odontologia-piumhi"
+      ]
+    },
+    {
+      "slug": "centro-medico-odontologico-de-piumhi",
+      "url": "/empresas/centro-medico-odontologico-de-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-saulo-rosa-ferreira-psiquiatria-piumhi"
+      ]
+    },
+    {
+      "slug": "rizo-centro-odontologico-piumhi",
+      "url": "/empresas/rizo-centro-odontologico-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "clinica-sao-rafael-unimed-piumhi",
+      "url": "/empresas/clinica-sao-rafael-unimed-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-gil-cesar-paiva-otorrinolaringologia-piumhi",
+        "dr-vinicius-costa-mota-dermatologia-piumhi"
+      ]
+    },
+    {
+      "slug": "odant-medicina-diagnostica-piumhi",
+      "url": "/empresas/odant-medicina-diagnostica-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "nucleo-atencao-saude-unimed-piumhi",
+      "url": "/empresas/nucleo-atencao-saude-unimed-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "fisiocenter-piumhi",
+      "url": "/empresas/fisiocenter-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "clinica-mais-saude-gms-piumhi",
+      "url": "/empresas/clinica-mais-saude-gms-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "kelly-cristina-do-prado-psicologia-piumhi",
+        "erika-costa-psicologia-piumhi",
+        "sandra-siris-faria-psicologia-piumhi",
+        "dra-wanessa-terra-nutricao-piumhi",
+        "dra-graziele-paiz-clinica-medica-piumhi",
+        "dr-lucas-camargos-silva-felix-clinica-geral-piumhi",
+        "dra-amanda-s-matos-generalista-piumhi",
+        "dr-arthur-santos-rezende-melo-generalista-piumhi",
+        "dr-paulo-dos-reis-jardim-ortopedia-piumhi",
+        "dr-messias-eustaquio-faria-alergologia-piumhi",
+        "dr-hiago-antunis-silva-neurologia-piumhi"
+      ]
+    },
+    {
+      "slug": "recuperarte-fisioterapia-estetica-piumhi",
+      "url": "/empresas/recuperarte-fisioterapia-estetica-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-09",
+      "professionals": []
+    },
+    {
+      "slug": "life-mais-fisioterapia-pilates-piumhi",
+      "url": "/empresas/life-mais-fisioterapia-pilates-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-09",
+      "professionals": []
+    },
+    {
+      "slug": "phd-piumhi-hospital-dia",
+      "url": "/empresas/phd-piumhi-hospital-dia/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+        "dr-diego-mota-fernandes-ortopedia-piumhi",
+        "dr-everton-arantes-melo-cardiologia-piumhi",
+        "dr-andre-fares-dias-angiologia-piumhi",
+        "dra-ludimila-souza-endocrinologia-piumhi",
+        "dr-jose-luiz-da-costa-neto-clinica-medica-piumhi",
+        "dr-bernardo-guimaraes-maia-anestesiologia-piumhi",
+        "dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi",
+        "dr-silvio-cesar-mastologia-piumhi",
+        "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+        "dr-sergio-medeiros-urologia-piumhi",
+        "dr-rogerio-castro-reis-reumatologia-piumhi",
+        "miriam-terra-garcia-lopes-psicologia-piumhi",
+        "dr-gabriel-gueba-ginecologia-piumhi",
+        "dra-laura-gomes-machado-pneumologia-piumhi",
+        "dra-saygra-batista-sousa-pediatria-piumhi",
+        "dra-julia-amelia-ricci-dermatologia-piumhi",
+        "dra-simone-mota-bonisson-endocrinologia-piumhi",
+        "dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi",
+        "dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi",
+        "dr-humberto-franca-ferreira-radiologia-piumhi"
+      ]
+    },
+    {
+      "slug": "clinica-priorizze-piumhi",
+      "url": "/empresas/clinica-priorizze-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-09",
+      "professionals": []
+    },
+    {
+      "slug": "michelle-freire-pilates-fisioterapia-piumhi",
+      "url": "/empresas/michelle-freire-pilates-fisioterapia-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-09",
+      "professionals": []
+    },
+    {
+      "slug": "pulmocardio-fisioterapia-piumhi",
+      "url": "/empresas/pulmocardio-fisioterapia-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-09",
+      "professionals": [
+        "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi"
+      ]
+    },
+    {
+      "slug": "clinica-ophtalmocenter-piumhi",
+      "url": "/empresas/clinica-ophtalmocenter-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-paulo-henrique-faria-silva-oftalmologia-piumhi"
+      ]
+    },
+    {
+      "slug": "clinica-do-coracao-piumhi",
+      "url": "/empresas/clinica-do-coracao-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "nucleo-dermatologico-cirurgico-piumhi",
+      "url": "/empresas/nucleo-dermatologico-cirurgico-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "clinica-moviment-piumhi",
+      "url": "/empresas/clinica-moviment-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "sport-mais-academia-piumhi",
+      "url": "/empresas/sport-mais-academia-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "rfitness-piumhi",
+      "url": "/empresas/rfitness-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "oficina-do-corpo-piumhi",
+      "url": "/empresas/oficina-do-corpo-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "mergulho-natacao-piumhi",
+      "url": "/empresas/mergulho-natacao-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "piumhi-tenis-clube-academia",
+      "url": "/empresas/piumhi-tenis-clube-academia/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "academia-equilibrio-piumhi",
+      "url": "/empresas/academia-equilibrio-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "drogaria-americana-piumhi",
+      "url": "/empresas/drogaria-americana-piumhi/",
+      "featured": true,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "natus-farma-piumhi",
+      "url": "/empresas/natus-farma-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "farmelhor-centro-piumhi",
+      "url": "/empresas/farmelhor-centro-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "drogamelo-piumhi",
+      "url": "/empresas/drogamelo-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "drogarias-ultrapopular-piumhi",
+      "url": "/empresas/drogarias-ultrapopular-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "poupa-minas-piumhi",
+      "url": "/empresas/poupa-minas-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "farmalucas-piumhi",
+      "url": "/empresas/farmalucas-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "drogamais-piumhi",
+      "url": "/empresas/drogamais-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "biomagistral-farmaceutica-piumhi",
+      "url": "/empresas/biomagistral-farmaceutica-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "rosa-farma-manipulacao-piumhi",
+      "url": "/empresas/rosa-farma-manipulacao-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "central-otica-piumhi",
+      "url": "/empresas/central-otica-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "entrefarma-piumhi",
+      "url": "/empresas/entrefarma-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "drogaria-nossa-senhora-livramento-piumhi",
+      "url": "/empresas/drogaria-nossa-senhora-livramento-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "barufarma-piumhi",
+      "url": "/empresas/barufarma-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "solucao-farma-piumhi",
+      "url": "/empresas/solucao-farma-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "certus-laboratorio-piumhi",
+      "url": "/empresas/certus-laboratorio-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "laboratorio-bioanalise-piumhi",
+      "url": "/empresas/laboratorio-bioanalise-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "primelab-piumhi",
+      "url": "/empresas/primelab-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "santa-casa-piumhi",
+      "url": "/empresas/santa-casa-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-matheus-fonseca-cirurgia-geral-piumhi",
+        "dr-heraldo-francisco-costa-ginecologia-piumhi",
+        "dr-rodrigo-terra-lasmar-ortopedia-piumhi",
+        "dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi",
+        "dr-lancaster-de-souza-ortopedia-piumhi",
+        "dr-jose-orlando-da-silva-pereira-urologia-piumhi"
+      ]
+    },
+    {
+      "slug": "centro-reabilitacao-hidroterapia-piumhi",
+      "url": "/empresas/centro-reabilitacao-hidroterapia-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "secretaria-municipal-saude-piumhi",
+      "url": "/empresas/secretaria-municipal-saude-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-bossuet-costa-piumhi",
+      "url": "/empresas/psf-bossuet-costa-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-inho-firmino-piumhi",
+      "url": "/empresas/psf-inho-firmino-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "ubs-joao-guilherme-to-rural-piumhi",
+      "url": "/empresas/ubs-joao-guilherme-to-rural-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-joaquim-terra-dos-santos-piumhi",
+      "url": "/empresas/psf-joaquim-terra-dos-santos-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-jose-martins-de-faria-piumhi",
+      "url": "/empresas/psf-jose-martins-de-faria-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "ubs-arlindo-barbosa-neto-piumhi",
+      "url": "/empresas/ubs-arlindo-barbosa-neto-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "ubs-mitermyer-alves-terra-piumhi",
+      "url": "/empresas/ubs-mitermyer-alves-terra-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-sarah-vitoria-piumhi",
+      "url": "/empresas/psf-sarah-vitoria-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "psf-sudario-dos-santos-piumhi",
+      "url": "/empresas/psf-sudario-dos-santos-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "ubs-totonha-tome-dona-tina-piumhi",
+      "url": "/empresas/ubs-totonha-tome-dona-tina-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "caps-ii-piumhi",
+      "url": "/empresas/caps-ii-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "caps-ad-desafio-piumhi",
+      "url": "/empresas/caps-ad-desafio-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "servico-municipal-diagnostico-piumhi",
+      "url": "/empresas/servico-municipal-diagnostico-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "ceo-socrates-alves-da-costa-piumhi",
+      "url": "/empresas/ceo-socrates-alves-da-costa-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "central-municipal-vacinacao-piumhi",
+      "url": "/empresas/central-municipal-vacinacao-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "farmacia-municipal-helvidio-menezes-piumhi",
+      "url": "/empresas/farmacia-municipal-helvidio-menezes-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": []
+    },
+    {
+      "slug": "clinica-olhos-roberto-santos-piumhi",
+      "url": "/empresas/clinica-olhos-roberto-santos-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dr-roberto-de-oliveira-santos-oftalmologia-piumhi"
+      ]
+    },
+    {
+      "slug": "clinica-sao-judas-tadeu-piumhi",
+      "url": "/empresas/clinica-sao-judas-tadeu-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": null,
+      "professionals": [
+        "dra-mirian-sansoni-oftalmologia-piumhi",
+        "dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi",
+        "dr-matheus-lopes-sansoni-cirurgia-piumhi"
+      ]
+    },
+    {
+      "slug": "borboletando-piumhi",
+      "url": "/empresas/borboletando-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-10",
+      "professionals": [
+        "giovanna-oliveira-beraldo-fisioterapia-piumhi",
+        "marisa-de-fatima-ferreira-fisioterapia-piumhi",
+        "julia-augusta-oliveira-lopes-fonoaudiologia-piumhi",
+        "maria-carolina-tome-moura-terapia-ocupacional-piumhi",
+        "katia-aparecida-soares-enfermagem-piumhi"
+      ]
+    },
+    {
+      "slug": "ws-medicos-piumhi",
+      "url": "/empresas/ws-medicos-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-10",
+      "professionals": [
+        "dr-luis-gustavo-belizario-xavier-radiologia-piumhi",
+        "dr-gustavo-craide-ortopedia-piumhi",
+        "dra-fernanda-helena-craide-dermatologia-piumhi"
+      ]
+    },
+    {
+      "slug": "orthoclinicas-piumhi",
+      "url": "/empresas/orthoclinicas-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-10",
+      "professionals": [
+        "dra-ana-paula-soares-salviano-odontologia-piumhi"
+      ]
+    },
+    {
+      "slug": "clinapsi-piumhi",
+      "url": "/empresas/clinapsi-piumhi/",
+      "featured": false,
+      "publicUpdatedOn": "2026-09-10",
+      "professionals": [
+        "elisangela-lima-psicologia-piumhi"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "radiologia-odontologica-diagnostico",
+      "url": "/materias/radiologia-odontologica-diagnostico/",
+      "position": 1,
+      "episode": "radiologia-odontologica",
+      "professional": null,
+      "contentSha256": "0af97e957c3d682474546610cf72b49b15d25272ff4291348a6c0ea2ef808445"
+    },
+    {
+      "slug": "fisioterapia-respiratoria-quando-buscar",
+      "url": "/materias/fisioterapia-respiratoria-quando-buscar/",
+      "position": 2,
+      "episode": "fisioterapia-respiratoria-ivana-rezende",
+      "professional": null,
+      "contentSha256": "4a338124b5ff6a7e1786909f9ab8e7b16314a8465c997f1fddc067c7de05c11e"
+    },
+    {
+      "slug": "cuidados-com-a-pele-dermatologia",
+      "url": "/materias/cuidados-com-a-pele-dermatologia/",
+      "position": 3,
+      "episode": "dermatologia-sem-filtro-gabriela-oliveira",
+      "professional": null,
+      "contentSha256": "53ef2681eda4accc3ed61e3ebe4831e0137fb4a0bf6be7cf960dee0730ca11ff"
+    },
+    {
+      "slug": "vida-saudavel-pequenas-mudancas",
+      "url": "/materias/vida-saudavel-pequenas-mudancas/",
+      "position": 4,
+      "episode": "vida-saudavel-na-pratica-daisy-faria",
+      "professional": null,
+      "contentSha256": "f31e205c2f4f59b027af3f566c7511f45e15575268323e156b03041795fdb317"
+    },
+    {
+      "slug": "respiracao-na-infancia-sinais",
+      "url": "/materias/respiracao-na-infancia-sinais/",
+      "position": 5,
+      "episode": "respiracao-na-infancia-nayara-garcia",
+      "professional": null,
+      "contentSha256": "10f1549162cde07f12bb206e7533d9e4b444de7546c45740340479e15a879dbb"
+    },
+    {
+      "slug": "implantodontia-reabilitacao-oral",
+      "url": "/materias/implantodontia-reabilitacao-oral/",
+      "position": 6,
+      "episode": "implantodontia-livia-pereira",
+      "professional": null,
+      "contentSha256": "f444771d3cd2b9cae451fb2f44f2391138e09b0c3c7adf2b049b92b8d4dde707"
+    },
+    {
+      "slug": "uso-consciente-de-medicamentos",
+      "url": "/materias/uso-consciente-de-medicamentos/",
+      "position": 7,
+      "episode": "medicalizacao-da-vida-daniela-melo",
+      "professional": null,
+      "contentSha256": "ba0d61915a576963429ab56342fb9fed7c69dbdef6263eca9843d9a6d37ff631"
+    },
+    {
+      "slug": "vinculos-afetivos-saude-mental",
+      "url": "/materias/vinculos-afetivos-saude-mental/",
+      "position": 8,
+      "episode": "vinculos-afetivos-cintia-bonisson",
+      "professional": null,
+      "contentSha256": "4200f790dbafe1220d724fa4710190c6a7f5ae3636bc741903d9e7435a313171"
+    },
+    {
+      "slug": "terapia-regenerativa-lesoes",
+      "url": "/materias/terapia-regenerativa-lesoes/",
+      "position": 9,
+      "episode": "terapia-regenerativa-diego-mota-fernandes",
+      "professional": "dr-diego-mota-fernandes-ortopedia-piumhi",
+      "contentSha256": "a4cfb81033b77851301ac097795be0634f372baf5f115ddd04f83eebce7f87a7"
+    },
+    {
+      "slug": "cirurgia-refrativa-enxergar-sem-oculos",
+      "url": "/materias/cirurgia-refrativa-enxergar-sem-oculos/",
+      "position": 10,
+      "episode": "cirurgia-refrativa-paulo-henrique-faria",
+      "professional": "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+      "contentSha256": "21822b1b56fdf279d86782f0813a2ed1b1c442c2a998473a9ec083ed5ddb5960"
+    },
+    {
+      "slug": "prevencao-na-rotina",
+      "url": "/materias/prevencao-na-rotina/",
+      "position": 11,
+      "episode": null,
+      "professional": null,
+      "contentSha256": "ee1c53d5b5ed7d34c03fcc08ddf56efa3e9092b2625afa911bca88dc99a52d8b"
+    }
+  ],
+  "magazines": [
+    {
+      "slug": "14a-edicao",
+      "url": "/revista/14a-edicao/",
+      "sortOrder": 14,
+      "featured": true,
+      "eligibleForHighlight": false,
+      "articles": [],
+      "contentSha256": "18b144deeb5b53025d6cfc1853856f80b6518c2eb4c42aa5db5e43f8f738888d"
+    },
+    {
+      "slug": "13a-edicao",
+      "url": "/revista/13a-edicao/",
+      "sortOrder": 13,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [
+        "terapia-regenerativa-lesoes",
+        "cirurgia-refrativa-enxergar-sem-oculos",
+        "uso-consciente-de-medicamentos"
+      ],
+      "contentSha256": "ebc3e00705f0a93a4cfb75f0bc2a99492c0b1e395988f4d3a18cd324928549e6"
+    },
+    {
+      "slug": "12a-edicao",
+      "url": "/revista/12a-edicao/",
+      "sortOrder": 12,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [
+        "vinculos-afetivos-saude-mental",
+        "respiracao-na-infancia-sinais",
+        "implantodontia-reabilitacao-oral"
+      ],
+      "contentSha256": "1721235b6ace9055273fd4d71eb2969aa4603afdbaeb174a188002e211db49c6"
+    },
+    {
+      "slug": "11a-edicao",
+      "url": "/revista/11a-edicao/",
+      "sortOrder": 11,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "24e50316b2fe71f76e50229b08e77258550c00edccd149da5dbb42c74a26f5c9"
+    },
+    {
+      "slug": "10a-edicao",
+      "url": "/revista/10a-edicao/",
+      "sortOrder": 10,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "19867f23b584e2b5913c5dc3a64a6aa490287f39ad4eb789eac0db6a7405515a"
+    },
+    {
+      "slug": "9a-edicao",
+      "url": "/revista/9a-edicao/",
+      "sortOrder": 9,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "4017cbe9af776d517d4f1939a5fbf8edf636e89870ee9c0e5a79514c0872f9c8"
+    },
+    {
+      "slug": "8a-edicao",
+      "url": "/revista/8a-edicao/",
+      "sortOrder": 8,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "c2b3563be195d30c2ea8138b9b53ef396df08b44c98a2cd7bfa7297a867997da"
+    },
+    {
+      "slug": "6a-edicao",
+      "url": "/revista/6a-edicao/",
+      "sortOrder": 6,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "b6e045cd1a5cf68076b868ac21c7127c60bef1c30b273c79a2ef157e363c1eba"
+    },
+    {
+      "slug": "4a-edicao",
+      "url": "/revista/4a-edicao/",
+      "sortOrder": 4,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "d24d2bfb9240f426e1896897c524f5fe510f4a23ddb9db051bceac13ef4f198a"
+    },
+    {
+      "slug": "2a-edicao",
+      "url": "/revista/2a-edicao/",
+      "sortOrder": 2,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "f00853e9456939191b450db3f8d071a29c86cf87113891d7b3b75c2e2d4c67c9"
+    },
+    {
+      "slug": "1a-edicao",
+      "url": "/revista/1a-edicao/",
+      "sortOrder": 1,
+      "featured": false,
+      "eligibleForHighlight": true,
+      "articles": [],
+      "contentSha256": "3cad78be3569ec8a8da8bae1e4995e668a032952582153e40c4beadb281dc060"
+    }
+  ],
+  "podcasts": [
+    {
+      "slug": "conexao-saude-marina-ferreira-2026-11",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=B6N0YKCZO80",
+      "professionals": [],
+      "contentSha256": "51ade8f68b6f5344f06b21707b536509009f942552380825bdc2adcdab699db0"
+    },
+    {
+      "slug": "conexao-saude-dr-roberto-santos-2026-11",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=B3Rykfzi5cc",
+      "professionals": [],
+      "contentSha256": "1b73a77f425a34bf80da63d83f0e9698179e0f6a499a435047e9bedc0c8db39b"
+    },
+    {
+      "slug": "conexao-saude-valeria-arantes-2026-10",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=ZINIa-3oG7E",
+      "professionals": [],
+      "contentSha256": "8478605f1037c7b70c40ed5e7714e5bce6ad74509cc99610688b123ad8050826"
+    },
+    {
+      "slug": "conexao-saude-luis-augusto-junio-de-melo-2026-09",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=hNLT3n3AeS8",
+      "professionals": [],
+      "contentSha256": "d5caaa99fbe24eff8b3954701e583efc375b15c49c5ec4fce88137b5391526c1"
+    },
+    {
+      "slug": "biomagistral-farmacia-manipulacao",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=uNyNAvumGdk",
+      "professionals": [],
+      "contentSha256": "7b69e163cc296f28fcca1cf96c3f59119ad759470a0b95d4982f8b4001d9502c"
+    },
+    {
+      "slug": "fisioterapia-pelvica-gabriela-araujo",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=z-ZKXSwY3-A",
+      "professionals": [
+        "gabriela-araujo-fisioterapia-pelvica-piumhi"
+      ],
+      "contentSha256": "dd9ae9c175187d535505e8868e4f310008f89a5b05030a44f2f7749cfbd823a0"
+    },
+    {
+      "slug": "estetica-regenerativa-patricia-terra",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=uz1cICn0iks",
+      "professionals": [
+        "patricia-terra-odontologia-piumhi"
+      ],
+      "contentSha256": "4fb5d40324efd87bf7941df611cf170a173eb92c5fa0e411686df301ff6bd99d"
+    },
+    {
+      "slug": "endocrinologia-simone-mota-bonisson",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=-LaH9x_sgl8",
+      "professionals": [
+        "dra-simone-mota-bonisson-endocrinologia-piumhi"
+      ],
+      "contentSha256": "1760efa5448d9a7511df93e0a8d5fd7f8a9f8142438a91b6b4f0e17837b45ddd"
+    },
+    {
+      "slug": "radiologia-odontologica",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=w1tyFA2uzMA",
+      "professionals": [
+        "rodrigo-soares-costa-radiologia-piumhi"
+      ],
+      "contentSha256": "a167789ba2645033ef5ac5995386540b2d0d82efebfdf7466ad166aacef2dd83"
+    },
+    {
+      "slug": "implantodontia-livia-pereira",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=VGX9Udr2xFE",
+      "professionals": [
+        "livia-pereira-implantodontia-piumhi"
+      ],
+      "contentSha256": "a74341acc799024fe20ee9eec2195723ce757c9baa8cf72aa0e640cd87394611"
+    },
+    {
+      "slug": "blefaroplastia-mirian-sansoni",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=CRBDdkVOm8k",
+      "professionals": [
+        "dra-mirian-sansoni-oftalmologia-piumhi"
+      ],
+      "contentSha256": "6819780da8cde5593064580d3e799cb33c873854a6ba80bb172dd7f88db605f4"
+    },
+    {
+      "slug": "medicalizacao-da-vida-daniela-melo",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=zZxHOHky9us",
+      "professionals": [
+        "daniela-melo-farmacia-piumhi"
+      ],
+      "contentSha256": "8cdedd9d747a255f181f39d4b9dcf796396c981f32e7978761801e920edd1249"
+    },
+    {
+      "slug": "vinculos-afetivos-cintia-bonisson",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=ybViS7X_Okw",
+      "professionals": [
+        "cintia-bonisson-psicanalise-piumhi"
+      ],
+      "contentSha256": "85a8cf39ff22c6ddde0f77b7a5d80b55f5069cc1625da078277f6680babc9d4d"
+    },
+    {
+      "slug": "dermatologia-sem-filtro-gabriela-oliveira",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=qvo-1igFbvI",
+      "professionals": [
+        "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi"
+      ],
+      "contentSha256": "d1236e783a1604c5fe8a180ea66d8b0acc1be9f27ea44cefdc45a6593590b0b4"
+    },
+    {
+      "slug": "fisioterapia-respiratoria-ivana-rezende",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=ouNSkD6F_c8",
+      "professionals": [
+        "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi"
+      ],
+      "contentSha256": "4440179b55b821d48137000fc34be90cb9237e1f562c92681ff27fbcea7ce470"
+    },
+    {
+      "slug": "respiracao-na-infancia-nayara-garcia",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=yDN7ox1vVTU",
+      "professionals": [
+        "nayara-garcia-pediatria-pneumologia-infantil-piumhi"
+      ],
+      "contentSha256": "6551c15a67f12c584f0ef09b32e9664ff0d6a31d9d1b6557a9d4a7e27f421c2b"
+    },
+    {
+      "slug": "vida-saudavel-na-pratica-daisy-faria",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=xxV4UudRoAU",
+      "professionals": [
+        "daisy-cristina-de-faria-nutricao-piumhi"
+      ],
+      "contentSha256": "a97d7019ba97d40713a0b49fd02cf278896c9ccf2ed007a8baf5d9d80d40f78e"
+    },
+    {
+      "slug": "ortodontia-atraves-das-geracoes-lopes-soares",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=ugzEwowoSwI",
+      "professionals": [
+        "reinaldo-lopes-soares-ortodontia-piumhi",
+        "victor-lopes-soares-ortodontia-piumhi"
+      ],
+      "contentSha256": "de992be6655f3d8786e14655a9c7b1ba56ae40e4e9431568181e9a33f166f032"
+    },
+    {
+      "slug": "conexao-saude-elisa-ribeiro",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=v7ymTasSRqQ",
+      "professionals": [],
+      "contentSha256": "aeee21c852f5efe5f509d97338fe6254b8384a4d0052755815c3e28f7839702f"
+    },
+    {
+      "slug": "neurologia-marcio-jr",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=l22gPtreStc",
+      "professionals": [
+        "dr-marcio-alves-da-cruz-junior-neurologia-piumhi"
+      ],
+      "contentSha256": "45ce0031d711f47a5a406c416bd54d154150344fc6751d09cb05a39bde04ab18"
+    },
+    {
+      "slug": "oftalmologia-sergio-paulo",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=C3c7ZF6GFPo",
+      "professionals": [
+        "dr-sergio-paulo-mota-soares-oftalmologia-piumhi"
+      ],
+      "contentSha256": "f3b481442dca7eeafa3ed3838aeaee3414a080502d2c88adc3556609c4878a0d"
+    },
+    {
+      "slug": "ginecologia-sem-tabu-larissa-vaz",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=XjiBi9U267g",
+      "professionals": [
+        "dra-larissa-vaz-ginecologia-piumhi"
+      ],
+      "contentSha256": "3151bde8ee308b285df6df3846f862f1a20b86c6878b92e68d8b8fb8564bc033"
+    },
+    {
+      "slug": "emagrecer-manter-peso-natalia-faria",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=xW22O4Feims",
+      "professionals": [],
+      "contentSha256": "5dbeac272d07751c144df41e1d20c28afecc4dce22c64900f0ad3f8b6d52e271"
+    },
+    {
+      "slug": "natacao-saude-inclusao-raquel-moraes",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=s7CFriHPhbA",
+      "professionals": [],
+      "contentSha256": "cb1fb1804be0e74d24d372adfcbbb7cdced9bca6206d544daeb4bc1802794788"
+    },
+    {
+      "slug": "ortodontia-idade-certa-karla-soares",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=yPiZVLHvJLA",
+      "professionals": [
+        "karla-soares-lopes-teixeira-ortodontia-piumhi"
+      ],
+      "contentSha256": "42012d574b861a9aa8af20823f40b3831ee3cd72fabdbcb4a6c541f1f26dbd48"
+    },
+    {
+      "slug": "terapia-regenerativa-diego-mota-fernandes",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=noazEavj3vY",
+      "professionals": [
+        "dr-diego-mota-fernandes-ortopedia-piumhi"
+      ],
+      "contentSha256": "30ba72787acea062eff40f6de1c36f20df144a545fc3a619e7f8fb43a8e400fc"
+    },
+    {
+      "slug": "cirurgia-refrativa-paulo-henrique-faria",
+      "catalogUrl": "/podcast/",
+      "externalUrl": "https://www.youtube.com/watch?v=B7e35CaX-V0",
+      "professionals": [
+        "dr-paulo-henrique-faria-silva-oftalmologia-piumhi"
+      ],
+      "contentSha256": "5dd20dc43237a3319e93a91a662c54c179ca47564a4f06c6aafabe1c8cf1b0a1"
+    }
+  ],
+  "exportSha256": {
+    "sitemap": "812c3d076ab0cb664e90297cdf39cd34dc4fed024e6268a2f0b4b59135163f30",
+    "profiles": "4246faedc63a7e8150ffb2861a731eeb0397bc63c522cc60e3f6b65b6159d2c5",
+    "podcasts": "d7c35e020e66293e5da3a7debaec23b223c7f068e66596f969eda59ff971b93a",
+    "podcastYoutube": "da942b9eabe1b1f5b5e1ff702a94d9d68f6b5df1b64793b428dedb72d3a519a4"
+  }
+}

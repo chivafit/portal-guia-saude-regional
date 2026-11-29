@@ -18,12 +18,13 @@ try {
     await db.query("insert into magazines values ($1, $2)", [`${order}a-edicao`, order]);
   }
 
-  const parentRows = async () => (await db.query(`
+  const parentRows = async (database = db) => (await database.query(`
     select 'article' as entity, slug, to_jsonb(a) as data from articles a
     union all select 'organization', slug, to_jsonb(o) from organizations o
     order by 1, 2
   `)).rows;
   const original = await parentRows();
+  const backup = await db.dumpDataDir();
 
   await db.exec(await sql(`supabase/migrations/${migration}`));
   assert.deepEqual(await parentRows(), original, "migration must leave original rows intact");
@@ -81,8 +82,22 @@ try {
   assert.equal((await db.query("select * from public_organizations")).rows.length, organizations.length - 1);
   await assert.rejects(db.query("select * from public_article_positions"), { code: "42P01" });
 
+  // Reopen the pre-migration backup in a separate synthetic instance.
+  const restored = new PGlite({ loadDataDir: backup });
+  try {
+    assert.deepEqual(await parentRows(restored), original);
+    assert.deepEqual((await restored.query(
+      "select to_regclass('public.public_article_positions') as projection",
+    )).rows, [{ projection: null }]);
+    await restored.exec("set role anon");
+    assert.equal((await restored.query("select * from public_articles")).rows.length, articles.length);
+    await assert.rejects(restored.query("select last_verified_at from organizations"), { code: "42501" });
+  } finally {
+    await restored.close();
+  }
+
   if (process.argv[2]) await writeFile(process.argv[2], `${JSON.stringify(source, null, 2)}\n`);
-  console.log("Projeção anônima, ordenação, datas, RLS e rollback validados no Postgres isolado.");
+  console.log("Projeção anônima, ordenação, datas, RLS, rollback e restauração sintética validados no Postgres isolado.");
 } finally {
   await db.close();
 }
