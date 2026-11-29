@@ -9191,3 +9191,6 @@ html body .official-featured .official-professional-copy > em:not(#gs):not(#p):n
   color: #43536b !important;
   opacity: 1 !important;
 }
+html body .official-business > div > p:not(#gs):not(#p):not(#z) {
+  color: #43536b !important;
+}
