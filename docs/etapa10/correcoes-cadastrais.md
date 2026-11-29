@@ -9,39 +9,43 @@ Levantamento de 2026-11-29, feito só com leitura: a fonte estática (o que o po
 
 Não houve divergência em nomes, registros profissionais, WhatsApp, especialidades, fotos dos profissionais nem nos 22 destaques editoriais.
 
-## 1. Imagem de 18 episódios de podcast
+## 1. Capa horizontal de 18 episódios de podcast
 
-**Situação atual:**
-- No site, o episódio tem duas imagens. A **capa horizontal** (`imageUrl`) aparece em `/anuncie/`, na página da cidade e nas matérias. A **foto do convidado** (`guestPhoto`) aparece no catálogo de `/podcast/`.
-- No banco, em `public_episode`, só foi gravada a foto do convidado, no campo `imageUrl`. A capa horizontal se perdeu na migração antiga.
+Revisado em 2026-11-29 com comparação campo a campo. A revisão anterior propunha trocar `imageUrl`; esta a substitui.
 
-**Proposta:**
-- gravar `imageUrl` igual à capa do site (coluna "Proposto");
-- gravar `guestPhoto` igual à foto do convidado;
-- espelhar a capa também na coluna `cover_url`.
+**Situação atual**
+- No site, o episódio tem duas imagens:
+  - a **imagem do catálogo**, que aparece em `/podcast/` e no app;
+  - a **capa horizontal**, que aparece em `/anuncie/`, na página da cidade e nas matérias.
+- No banco, `public_data.imageUrl` é **idêntico** à imagem do catálogo e ao `/app-data/podcasts.json` nos 27 episódios. Não há divergência nesse campo.
+- A coluna pública `cover_url` repete a mesma imagem. A capa horizontal de 18 episódios **não está no banco**.
 
-As 9 demais imagens de episódio já coincidem.
+**Proposta**
+- Gravar só a coluna `cover_url` com a capa horizontal do site.
+- Manter `imageUrl` como está, para não alterar o catálogo nem o app.
 
-| # | Episódio | `imageUrl` atual no banco | `imageUrl` proposto (capa do site) | `guestPhoto` proposto |
-|---|---|---|---|---|
-| 1 | `fisioterapia-pelvica-gabriela-araujo` | `/professionals/gabriela-araujo-fisioterapia-pelvica-piumhi.jpg` | `/podcast/gabriela-araujo-fisioterapia-pelvica-horizontal.png` | `/professionals/gabriela-araujo-fisioterapia-pelvica-piumhi.jpg` |
-| 2 | `estetica-regenerativa-patricia-terra` | `/professionals/patricia-terra-odontologia-piumhi.jpg` | `/podcast/patricia-terra-estetica-regenerativa-horizontal.png` | `/professionals/patricia-terra-odontologia-piumhi.jpg` |
-| 3 | `endocrinologia-simone-mota-bonisson` | `/professionals/dra-simone-mota-bonisson-endocrinologia-piumhi.jpg` | `/podcast/simone-bonisson-endocrinologia-horizontal.png` | `/professionals/dra-simone-mota-bonisson-endocrinologia-piumhi.jpg` |
-| 4 | `radiologia-odontologica` | `/professionals/rodrigo-soares-costa-radiologia-piumhi.png` | `/podcast/radiologia-odontologica.jpg` | `/professionals/rodrigo-soares-costa-radiologia-piumhi.png` |
-| 5 | `implantodontia-livia-pereira` | `/professionals/livia-pereira-implantodontia-piumhi.jpg` | `/podcast/implantodontia-livia-pereira.jpg` | `/professionals/livia-pereira-implantodontia-piumhi.jpg` |
-| 6 | `blefaroplastia-mirian-sansoni` | `/professionals/dra-mirian-sansoni-oftalmologia-piumhi.jpg` | `/podcast/blefaroplastia-mirian-sansoni.jpg` | `/professionals/dra-mirian-sansoni-oftalmologia-piumhi.jpg` |
-| 7 | `medicalizacao-da-vida-daniela-melo` | `/professionals/daniela-melo-farmacia-piumhi.jpg` | `/podcast/medicalizacao-da-vida-daniela-melo.jpg` | `/professionals/daniela-melo-farmacia-piumhi.jpg` |
-| 8 | `vinculos-afetivos-cintia-bonisson` | `/professionals/cintia-bonisson-psicanalise-piumhi.jpg` | `/podcast/vinculos-afetivos-cintia-bonisson.jpg` | `/professionals/cintia-bonisson-psicanalise-piumhi.jpg` |
-| 9 | `dermatologia-sem-filtro-gabriela-oliveira` | `/professionals/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi.png` | `/podcast/dermatologia-sem-filtro-gabriela-oliveira.jpg` | `/professionals/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi.png` |
-| 10 | `fisioterapia-respiratoria-ivana-rezende` | `/professionals/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi.jpg` | `/podcast/fisioterapia-respiratoria-ivana-rezende.jpg` | `/professionals/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi.jpg` |
-| 11 | `respiracao-na-infancia-nayara-garcia` | `/professionals/nayara-garcia-pediatria-pneumologia-infantil-piumhi.jpg` | `/podcast/respiracao-na-infancia-nayara-garcia.jpg` | `/professionals/nayara-garcia-pediatria-pneumologia-infantil-piumhi.jpg` |
-| 12 | `vida-saudavel-na-pratica-daisy-faria` | `/professionals/daisy-cristina-de-faria-nutricao-piumhi.png` | `/podcast/vida-saudavel-na-pratica-daisy-faria.jpg` | `/professionals/daisy-cristina-de-faria-nutricao-piumhi.png` |
-| 13 | `ortodontia-atraves-das-geracoes-lopes-soares` | `/professionals/reinaldo-lopes-soares-ortodontia-piumhi.png` | `/podcast/ortodontia-atraves-das-geracoes-lopes-soares.jpg` | `/professionals/reinaldo-lopes-soares-ortodontia-piumhi.png` |
-| 14 | `oftalmologia-sergio-paulo` | `/professionals/dr-sergio-paulo-mota-soares-oftalmologia-piumhi.png` | `/podcast/sergio-paulo-oftalmologia.jpg` | `/professionals/dr-sergio-paulo-mota-soares-oftalmologia-piumhi.png` |
-| 15 | `ginecologia-sem-tabu-larissa-vaz` | `/professionals/dra-larissa-vaz-ginecologia-piumhi.png` | `/podcast/larissa-vaz-ginecologia.jpg` | `/professionals/dra-larissa-vaz-ginecologia-piumhi.png` |
-| 16 | `ortodontia-idade-certa-karla-soares` | `/professionals/karla-soares-lopes-teixeira-ortodontia-piumhi.png` | `/podcast/karla-soares-ortodontia.jpg` | `/professionals/karla-soares-lopes-teixeira-ortodontia-piumhi.png` |
-| 17 | `terapia-regenerativa-diego-mota-fernandes` | `/professionals/dr-diego-mota-fernandes-ortopedia-piumhi.jpg` | `/podcast/diego-mota-fernandes-terapia-regenerativa.jpg` | `/professionals/dr-diego-mota-fernandes-ortopedia-piumhi.jpg` |
-| 18 | `cirurgia-refrativa-paulo-henrique-faria` | `/professionals/dr-paulo-henrique-faria-silva-oftalmologia-piumhi.jpg` | `/podcast/paulo-henrique-faria-cirurgia-refrativa.jpg` | `/professionals/dr-paulo-henrique-faria-silva-oftalmologia-piumhi.jpg` |
+Os outros 9 episódios não mudam: 5 miniaturas do YouTube e 3 capas próprias já coincidem, e `neurologia-marcio-jr` não tem imagem nem no site.
+
+| # | Episódio | `cover_url` atual (banco) | `cover_url` proposto (capa do site) |
+|---|---|---|---|
+| 1 | `fisioterapia-pelvica-gabriela-araujo` | `/professionals/gabriela-araujo-fisioterapia-pelvica-piumhi.jpg` | `/podcast/gabriela-araujo-fisioterapia-pelvica-horizontal.png` |
+| 2 | `estetica-regenerativa-patricia-terra` | `/professionals/patricia-terra-odontologia-piumhi.jpg` | `/podcast/patricia-terra-estetica-regenerativa-horizontal.png` |
+| 3 | `endocrinologia-simone-mota-bonisson` | `/professionals/dra-simone-mota-bonisson-endocrinologia-piumhi.jpg` | `/podcast/simone-bonisson-endocrinologia-horizontal.png` |
+| 4 | `radiologia-odontologica` | `/professionals/rodrigo-soares-costa-radiologia-piumhi.png` | `/podcast/radiologia-odontologica.jpg` |
+| 5 | `implantodontia-livia-pereira` | `/professionals/livia-pereira-implantodontia-piumhi.jpg` | `/podcast/implantodontia-livia-pereira.jpg` |
+| 6 | `blefaroplastia-mirian-sansoni` | `/professionals/dra-mirian-sansoni-oftalmologia-piumhi.jpg` | `/podcast/blefaroplastia-mirian-sansoni.jpg` |
+| 7 | `medicalizacao-da-vida-daniela-melo` | `/professionals/daniela-melo-farmacia-piumhi.jpg` | `/podcast/medicalizacao-da-vida-daniela-melo.jpg` |
+| 8 | `vinculos-afetivos-cintia-bonisson` | `/professionals/cintia-bonisson-psicanalise-piumhi.jpg` | `/podcast/vinculos-afetivos-cintia-bonisson.jpg` |
+| 9 | `dermatologia-sem-filtro-gabriela-oliveira` | `/professionals/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi.png` | `/podcast/dermatologia-sem-filtro-gabriela-oliveira.jpg` |
+| 10 | `fisioterapia-respiratoria-ivana-rezende` | `/professionals/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi.jpg` | `/podcast/fisioterapia-respiratoria-ivana-rezende.jpg` |
+| 11 | `respiracao-na-infancia-nayara-garcia` | `/professionals/nayara-garcia-pediatria-pneumologia-infantil-piumhi.jpg` | `/podcast/respiracao-na-infancia-nayara-garcia.jpg` |
+| 12 | `vida-saudavel-na-pratica-daisy-faria` | `/professionals/daisy-cristina-de-faria-nutricao-piumhi.png` | `/podcast/vida-saudavel-na-pratica-daisy-faria.jpg` |
+| 13 | `ortodontia-atraves-das-geracoes-lopes-soares` | `/professionals/reinaldo-lopes-soares-ortodontia-piumhi.png` | `/podcast/ortodontia-atraves-das-geracoes-lopes-soares.jpg` |
+| 14 | `oftalmologia-sergio-paulo` | `/professionals/dr-sergio-paulo-mota-soares-oftalmologia-piumhi.png` | `/podcast/sergio-paulo-oftalmologia.jpg` |
+| 15 | `ginecologia-sem-tabu-larissa-vaz` | `/professionals/dra-larissa-vaz-ginecologia-piumhi.png` | `/podcast/larissa-vaz-ginecologia.jpg` |
+| 16 | `ortodontia-idade-certa-karla-soares` | `/professionals/karla-soares-lopes-teixeira-ortodontia-piumhi.png` | `/podcast/karla-soares-ortodontia.jpg` |
+| 17 | `terapia-regenerativa-diego-mota-fernandes` | `/professionals/dr-diego-mota-fernandes-ortopedia-piumhi.jpg` | `/podcast/diego-mota-fernandes-terapia-regenerativa.jpg` |
+| 18 | `cirurgia-refrativa-paulo-henrique-faria` | `/professionals/dr-paulo-henrique-faria-silva-oftalmologia-piumhi.jpg` | `/podcast/paulo-henrique-faria-cirurgia-refrativa.jpg` |
 
 ## 2. Apelido para busca (1 profissional)
 
