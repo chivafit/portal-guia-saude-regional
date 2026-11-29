@@ -167,6 +167,11 @@ try {
   assert.equal((await db.query("select * from public.public_professionals")).rows.length, 0);
   await db.exec("reset role");
 
+  // O gatilho limitado (Codex) ainda sincroniza a data do episódio quando só published_on muda.
+  await db.exec("update public.podcasts set published_on = date '2026-11-02' where slug = 'neurologia-marcio-jr'");
+  const dated = (await db.query<Row>("select slug, public_data from public.podcasts where slug = 'neurologia-marcio-jr'")).rows[0];
+  assert.equal(dated.public_data.publishedAt, "2026-11-02");
+
   console.log("Correções cadastrais validadas sobre o gatilho limitado do Codex: 18 capas, apelido, site, ordem 1–150, projeção inalterada fora delas, publicação sem reescrita (inclusive neurologia) e reversão.");
 } finally {
   await db.close();
