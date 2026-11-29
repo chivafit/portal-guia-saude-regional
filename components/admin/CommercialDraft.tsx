@@ -10,7 +10,7 @@ export function CommercialDraft({ proposalId, amountCents, plan, contractId, onC
   amountCents: number;
   plan: string;
   contractId?: string | null;
-  onCreated: () => void;
+  onCreated: (contractId: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [startsOn, setStartsOn] = useState("");
@@ -44,7 +44,7 @@ export function CommercialDraft({ proposalId, amountCents, plan, contractId, onC
         return;
       }
       setOpen(false);
-      onCreated();
+      onCreated(result.data);
     } catch {
       setError("Não foi possível criar o rascunho. Tente novamente.");
     } finally {

@@ -178,3 +178,7 @@ Mais detalhes em `docs/auth/guia-simples-acesso.md`.
 - **Trocou uma imagem:** a anterior está na biblioteca, com o status “arquivado”; restaure-a e selecione de novo no cadastro.
 - **Mudou um texto:** a aba **Histórico** mostra o que mudou e quando. Copie o valor anterior se ele aparecer, ou peça à equipe técnica para consultar a auditoria.
 - **Excluir definitivamente:** o painel não faz. Isso é proposital: tudo fica arquivado e recuperável.
+
+### Do aceite ao financeiro
+
+Na oportunidade, vincule o anunciante e arquive a revisão com as condições acordadas. Registre o aceite efetivamente recebido na revisão correspondente. Use **Gerar contrato em rascunho**, escolha a data inicial e, para Fundadores, a promoção vigente. O contrato mantém vínculo com a revisão e abre como rascunho. Use **Lançar pagamento manual** para conferir contrato, valor e vencimento no financeiro antes de salvar. O sistema não envia cobrança nem ativa contrato ao registrar aceite.
