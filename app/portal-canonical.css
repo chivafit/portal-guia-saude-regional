@@ -9072,3 +9072,9 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
  .ga-app .ga-stats-two,.ga-app .ga-stats-three,.ga-app .ga-stats-five { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
  .ga-app .ga-table-date { white-space:normal; }
 }
+
+.ga-app .ga-brand-mark { background:transparent; }
+.ga-app .ga-brand-mark .guia-logo { display:flex; width:36px; height:36px; align-items:center; justify-content:center; }
+.ga-app .ga-brand-mark .guia-logo-symbol { width:36px; height:36px; flex:none; }
+.ga-app .ga-brand-mark .guia-logo-wordmark { display:none; }
+@media(min-width:1280px) { .ga-app .ga-stats-five { grid-template-columns:repeat(5,minmax(0,1fr)); } }
