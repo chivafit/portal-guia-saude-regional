@@ -30,7 +30,9 @@ Legenda:
 | Manifesto do catálogo público inicial | **Implementado** (artefato de conferência) | Codex | `catalogo-publico-inicial.json`: só rotas, slugs e hashes |
 | Correção da falha de produção da Vercel | **Publicado** (`f423b72`) | Codex | Deploy READY |
 | Design e polimento (etapa 11) | **Publicado** | ChatGPT | PRs #157–#169 |
-| Backup real do banco e restauração isolada | **Pendente** | Codex | Senha do PostgreSQL redefinida e certificado SSL baixado pelo responsável |
+| Backup real do banco e restauração isolada | **Homologado** | Codex | Restauração lógica em Docker isolado: 647 verificações coincidentes; 96 arquivos do Storage validados (relato de 2026-11-29) |
+| Homologação funcional sobre a cópia real (Auth, serviços, migrations) | **Em andamento** | Codex | — |
+| Procedimento de publicação dos registros | **Implementado** (rascunho para aprovação) | Claude | `procedimento-publicacao.md` |
 | Publicação dos registros reais (150/68/11/27/11) | **Pendente**: exige autorização | — | 0 publicados |
 | Fila automática (Deploy Hook, Vault, `pg_cron`, `pg_net`) | **Adiado** por decisão | — | Extensões não instaladas; nenhum hook |
 | Turnstile, MFA obrigatório, SMTP e Resend | **Adiado** por decisão | — | — |
@@ -107,11 +109,11 @@ Não foram encontrados conflitos de código entre os trabalhos depois da integra
 ## 4. Pendências em ordem de prioridade
 
 **Bloqueiam a publicação dos registros do banco**
-1. **Backup real do banco e restauração isolada** (Codex), mais a cópia já validada dos 96 objetos do Storage. O plano Free não tem backup automático.
+1. ~~Backup real e restauração isolada~~: **concluído pelo Codex**, com 647 verificações e 96 arquivos. Na janela de publicação, ainda é preciso um backup de véspera, porque o plano Free não tem backup automático.
 2. **Recuperar e versionar o histórico de migrations** (Codex): a migration inicial e as três de snapshot que vieram logo depois, e o alinhamento das versões do Git com as do banco. Precede qualquer uso da CLI contra produção.
 3. **Homologação final** no Supabase isolado das migrations `20261130101000` (Codex) e `20261130102000` (edição pela equipe), com PostgREST e RBAC reais. Depois, aprovação da aplicação em produção.
 4. **Aprovação das correções cadastrais** em `correcoes-cadastrais.md`: imagem de 18 podcasts, 1 apelido, 1 site e a ordem de exibição dos profissionais.
-5. **Publicação de conciliação** (150 profissionais, 68 estabelecimentos, 11 matérias, 27 podcasts, 11 revistas), conferida contra o manifesto do Codex em build e prévia. Exige autorização explícita.
+5. **Publicação dos registros** (150/68/11/27/11) em lotes, conforme `procedimento-publicacao.md`, conferida contra o manifesto do Codex. Exige autorização explícita.
 
 **Operação e contrato**
 6. **Hospedagem comercial:** os preços já estão públicos com a Vercel no Hobby. Regularizar o plano (Pro) ou decidir como tratar isso.
