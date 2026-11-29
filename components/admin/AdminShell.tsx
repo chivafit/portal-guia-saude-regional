@@ -42,7 +42,7 @@ function Sidebar({ access, collapsed, onCollapse, open, onClose }: { access: Acc
   const pathname = usePathname();
   const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => hasAny(access.permissions, item.permission)) })).filter((group) => group.items.length);
   return (
-    <aside className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
+    <aside id="ga-admin-sidebar" className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
       <div className="ga-sidebar-head">
         <Link href="/admin/" className="ga-brand" onClick={onClose}>
           <span className="ga-brand-mark" aria-hidden="true">GS</span>
@@ -209,6 +209,23 @@ function AccountMenu({ state }: { state: AuthState }) {
 function Shell({ state, children }: { state: AuthState; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const closeMobile = () => {
+    setMobileOpen(false);
+    mobileTriggerRef.current?.focus();
+  };
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMobile();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.querySelector<HTMLButtonElement>(".ga-sidebar.is-open .ga-only-mobile")?.focus();
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
   const toggle = () => {
     setCollapsed((value) => {
       try {
@@ -222,11 +239,11 @@ function Shell({ state, children }: { state: AuthState; children: ReactNode }) {
   return (
     <div className={`ga-app${collapsed ? " is-collapsed" : ""}`}>
       <a href="#ga-main" className="ga-skip">Pular para o conteúdo</a>
-      <Sidebar access={state.access} collapsed={collapsed} onCollapse={toggle} open={mobileOpen} onClose={() => setMobileOpen(false)} />
-      {mobileOpen ? <button type="button" className="ga-scrim" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} /> : null}
+      <Sidebar access={state.access} collapsed={collapsed} onCollapse={toggle} open={mobileOpen} onClose={closeMobile} />
+      {mobileOpen ? <button type="button" className="ga-scrim" aria-label="Fechar menu" onClick={closeMobile} /> : null}
       <div className="ga-main-wrap">
         <header className="ga-topbar">
-          <button type="button" className="ga-icon-button ga-only-mobile" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} aria-hidden="true" /></button>
+          <button ref={mobileTriggerRef} type="button" className="ga-icon-button ga-only-mobile" onClick={() => setMobileOpen(true)} aria-label="Abrir menu" aria-controls="ga-admin-sidebar" aria-expanded={mobileOpen}><Menu size={20} aria-hidden="true" /></button>
           <GlobalSearch access={state.access} />
           <AccountMenu state={state} />
         </header>
