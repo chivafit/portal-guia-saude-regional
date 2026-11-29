@@ -34,7 +34,7 @@ function cell(row: Row, column: Resource["columns"][number]): ReactNode {
     case "money": return value === null || value === undefined ? <span className="ga-muted">—</span> : formatMoney(Number(value));
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
-      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" role="img" aria-label="Sem imagem">—</span>;
+      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" role="img" aria-label="Sem imagem">{String(row.name ?? row.title ?? "").trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("") || "—"}</span>;
     default:
       if (Array.isArray(value)) return value.length ? value.join(", ") : <span className="ga-muted">—</span>;
       return value === null || value === undefined || value === "" ? <span className="ga-muted">—</span> : String(value);
@@ -191,7 +191,7 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
               </tr>
             )) : (
               <tr><td colSpan={resource.columns.length}>
-                <EmptyState title={term || Object.values(filters).some(Boolean) ? "Nenhum registro encontrado com estes filtros." : `Nenhum ${resource.singular} cadastrado ainda.`}>
+                <EmptyState title={term || Object.values(filters).some(Boolean) ? "Nenhum registro encontrado com estes filtros." : "Nenhum registro cadastrado ainda."}>
                   {hasFilters ? <Button onClick={clearFilters}>Limpar filtros</Button> : can(resource.permission) ? <Link href={`${resource.path}?novo=1`}>Cadastrar {resource.singular}</Link> : null}
                 </EmptyState>
               </td></tr>
@@ -453,7 +453,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
           if (linkError) throw linkError;
         }
       }
-      toast("success", row ? "Alterações salvas no banco de dados." : resource.workflow ? `${resource.singular[0].toUpperCase()}${resource.singular.slice(1)} cadastrado como rascunho.` : "Registro salvo no banco de dados.");
+      toast("success", row ? "Alterações salvas no banco de dados." : resource.workflow ? "Registro cadastrado como rascunho." : "Registro salvo no banco de dados.");
       setSlugUnlocked(false);
       if (!row) router.replace(`${resource.path}?id=${savedId}`);
       else reload();
