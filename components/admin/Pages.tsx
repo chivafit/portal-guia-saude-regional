@@ -1,0 +1,52 @@
+"use client";
+
+import { RESOURCES } from "@/lib/admin/resources";
+import { AdminPage } from "./AdminShell";
+import { ResourcePage } from "./ResourceViews";
+import { DashboardScreen, QualityScreen, ReportsScreen } from "./Overview";
+import { CalendarPanel, CityAssociations, EmergencyScreen, HighlightsScreen, ProfessionalRelated, RequestsScreen } from "./Operations";
+import { AuditScreen, MediaScreen, PermissionsScreen, SettingsScreen, UsersScreen } from "./Settings";
+
+export type AdminRoute =
+  | "dashboard" | "quality" | "reports" | "professionals" | "organizations" | "specialties" | "insurance_plans" | "cities"
+  | "articles" | "magazines" | "podcasts" | "media" | "pharmacy_shifts" | "health_events" | "emergency" | "advertisers"
+  | "commercial_plans" | "highlights" | "requests" | "users" | "permissions" | "audit" | "settings";
+
+/** Ponto de entrada de cada rota do painel (as páginas em app/admin só escolhem o módulo). */
+export function AdminRouteView({ route }: { route: AdminRoute }) {
+  switch (route) {
+    case "dashboard": return <AdminPage><DashboardScreen /></AdminPage>;
+    case "quality": return <AdminPage need="directory.read_private"><QualityScreen /></AdminPage>;
+    case "reports": return <AdminPage need={["directory.read_private", "content.manage", "commercial.read_metrics", "requests.review"]}><ReportsScreen /></AdminPage>;
+    case "media": return <AdminPage need={["media.manage", "media.editorial", "media.commercial", "submissions.review"]}><MediaScreen /></AdminPage>;
+    case "emergency": return <AdminPage need="directory.read_private"><EmergencyScreen /></AdminPage>;
+    case "highlights": return <AdminPage need={["commercial.highlights", "directory.manage"]}><HighlightsScreen /></AdminPage>;
+    case "requests": return <AdminPage need="requests.review"><RequestsScreen /></AdminPage>;
+    case "users": return <AdminPage need="users.read"><UsersScreen /></AdminPage>;
+    case "permissions": return <AdminPage need="users.read"><PermissionsScreen /></AdminPage>;
+    case "audit": return <AdminPage need="audit.read"><AuditScreen /></AdminPage>;
+    case "settings": return <AdminPage><SettingsScreen /></AdminPage>;
+    case "pharmacy_shifts": {
+      const resource = RESOURCES.pharmacy_shifts;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource}
+        listExtra={<CalendarPanel table="pharmacy_shifts" path={resource.path} titleKey="organization.name" select="id, starts_at, ends_at, organization_id, organization:organizations(name)" />} /></AdminPage>;
+    }
+    case "health_events": {
+      const resource = RESOURCES.health_events;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource}
+        listExtra={<CalendarPanel table="health_events" path={resource.path} titleKey="title" select="id, title, starts_at, ends_at" />} /></AdminPage>;
+    }
+    case "cities": {
+      const resource = RESOURCES.cities;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} editorExtra={(id) => <CityAssociations id={id} />} /></AdminPage>;
+    }
+    case "professionals": {
+      const resource = RESOURCES.professionals;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} editorExtra={(id) => <ProfessionalRelated id={id} />} /></AdminPage>;
+    }
+    default: {
+      const resource = RESOURCES[route];
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} /></AdminPage>;
+    }
+  }
+}

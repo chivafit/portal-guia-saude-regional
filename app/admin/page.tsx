@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { AdminScreen } from "@/components/auth/AdminScreen";
+import { adminMetadata } from "@/lib/admin/meta";
+import { AdminRouteView } from "@/components/admin/Pages";
 
-// Página privada: renderizada no navegador (exportação estática), fora do sitemap e sem indexação.
-export const metadata: Metadata = {
-  title: "Área administrativa",
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
-};
+export const metadata = adminMetadata("Dashboard");
 
 export default function Page() {
-  return <AdminScreen />;
+  return <AdminRouteView route="dashboard" />;
 }
