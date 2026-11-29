@@ -42,7 +42,7 @@ function Sidebar({ access, collapsed, onCollapse, open, onClose }: { access: Acc
   const pathname = usePathname();
   const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => hasAny(access.permissions, item.permission)) })).filter((group) => group.items.length);
   return (
-    <aside className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
+    <aside id="ga-admin-sidebar" className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
       <div className="ga-sidebar-head">
         <Link href="/admin/" className="ga-brand" onClick={onClose}>
           <span className="ga-brand-mark" aria-hidden="true">GS</span>
@@ -85,32 +85,37 @@ type Hit = { label: string; meta: string; href: string };
 
 function GlobalSearch({ access }: { access: Access }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<{ q: string; hits: Hit[] }>({ q: "", hits: [] });
+  const [results, setResults] = useState<{ q: string; hits: Hit[]; error?: boolean }>({ q: "", hits: [] });
   const [open, setOpen] = useState(false);
   const listId = useId();
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const term = searchTerm(query);
 
   useEffect(() => {
     if (term.length < 2) return;
     let active = true;
     const timer = setTimeout(async () => {
-      const supabase = getSupabase();
-      const like = `%${term}%`;
-      const jobs: Promise<Hit[]>[] = [];
-      if (access.permissions.includes("directory.read_private")) {
-        jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
-        jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
+      try {
+        const supabase = getSupabase();
+        const like = `%${term}%`;
+        const jobs: Promise<Hit[]>[] = [];
+        if (access.permissions.includes("directory.read_private")) {
+          jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
+          jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
+        }
+        if (access.permissions.includes("content.manage")) {
+          jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
+          jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
+        }
+        const hits = (await Promise.all(jobs)).flat();
+        if (active) setResults({ q: term, hits });
+      } catch {
+        if (active) setResults({ q: term, hits: [], error: true });
       }
-      if (access.permissions.includes("content.manage")) {
-        jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
-        jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
-      }
-      const hits = (await Promise.all(jobs)).flat();
-      if (active) setResults({ q: term, hits });
     }, 250);
     return () => {
       active = false;
@@ -123,14 +128,34 @@ function GlobalSearch({ access }: { access: Access }) {
   return (
     <div className="ga-search" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false); }}>
       <Search size={16} aria-hidden="true" />
-      <input type="search" placeholder="Buscar cadastros e conteúdos…" value={query} aria-label="Buscar no painel"
-        aria-expanded={visible} aria-controls={listId} role="combobox" aria-autocomplete="list"
+      <input ref={searchInputRef} type="search" placeholder="Buscar cadastros e conteúdos…" value={query} aria-label="Buscar no painel"
+        aria-controls={visible ? listId : undefined}
         onChange={(event) => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
-        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }} />
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setOpen(false);
+          if (event.key === "ArrowDown" && visible && hits.length) {
+            event.preventDefault();
+            event.currentTarget.parentElement?.querySelector<HTMLAnchorElement>(".ga-search-results a")?.focus();
+          }
+        }} />
       {visible ? (
-        <ul id={listId} className="ga-search-results" role="listbox" aria-label="Resultados">
-          {results.q !== term ? <li className="ga-muted">Buscando…</li> : hits.length ? hits.map((hit) => (
-            <li key={hit.href} role="option" aria-selected="false"><Link href={hit.href} onClick={() => setOpen(false)}><span>{hit.label}</span><small>{hit.meta}</small></Link></li>
+        <ul id={listId} className="ga-search-results" role="list" aria-label="Resultados"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              setOpen(false);
+              searchInputRef.current?.focus();
+              return;
+            }
+            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+            const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
+            const index = links.indexOf(event.target as HTMLAnchorElement);
+            if (index < 0 || links.length === 0) return;
+            event.preventDefault();
+            links[(index + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus();
+          }}>
+          {results.q !== term ? <li role="status" className="ga-muted">Buscando…</li> : results.error ? <li role="status" className="ga-muted">Falha na busca. Tente novamente.</li> : hits.length ? hits.map((hit) => (
+            <li key={hit.href}><Link href={hit.href} onClick={() => setOpen(false)}><span>{hit.label}</span><small>{hit.meta}</small></Link></li>
           )) : <li className="ga-muted">Nenhum resultado.</li>}
         </ul>
       ) : null}
@@ -141,10 +166,17 @@ function GlobalSearch({ access }: { access: Access }) {
 function AccountMenu({ state }: { state: AuthState }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
   useEffect(() => {
     if (!open) return;
     const close = (event: MouseEvent | KeyboardEvent) => {
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !ref.current?.contains(event.target as Node)) setOpen(false);
+      if (event instanceof KeyboardEvent) {
+        if (event.key === "Escape") {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      } else if (!ref.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", close);
@@ -157,17 +189,17 @@ function AccountMenu({ state }: { state: AuthState }) {
   const initials = name.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
   return (
     <div className="ga-account" ref={ref}>
-      <button type="button" className="ga-account-button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={open ? menuId : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <span className="ga-avatar" aria-hidden="true">{initials || "GS"}</span>
         <span className="ga-account-name">{name}</span>
       </button>
       {open ? (
-        <div className="ga-account-menu" role="menu">
+        <div id={menuId} className="ga-account-menu" aria-label="Opções da conta">
           <p className="ga-account-roles">{state.access.roles.map((role) => role.label).join(" · ")}</p>
           {state.access.aal !== "aal2" ? <p className="ga-account-warning">Verificação em duas etapas não ativa nesta sessão.</p> : null}
-          <Link role="menuitem" href="/minha-conta/"><UserRound size={16} aria-hidden="true" />Minha conta</Link>
-          <Link role="menuitem" href="/"><BookOpen size={16} aria-hidden="true" />Ver o portal</Link>
-          <button role="menuitem" type="button" onClick={() => signOut()}><LogOut size={16} aria-hidden="true" />Sair</button>
+          <Link href="/minha-conta/" onClick={() => setOpen(false)}><UserRound size={16} aria-hidden="true" />Minha conta</Link>
+          <Link href="/" onClick={() => setOpen(false)}><BookOpen size={16} aria-hidden="true" />Ver o portal</Link>
+          <button type="button" onClick={() => { setOpen(false); void signOut(); }}><LogOut size={16} aria-hidden="true" />Sair</button>
         </div>
       ) : null}
     </div>
@@ -177,6 +209,24 @@ function AccountMenu({ state }: { state: AuthState }) {
 function Shell({ state, children }: { state: AuthState; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const closeMobile = () => {
+    setMobileOpen(false);
+    mobileTriggerRef.current?.focus();
+  };
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpen(false);
+        mobileTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.querySelector<HTMLButtonElement>(".ga-sidebar.is-open .ga-only-mobile")?.focus();
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
   const toggle = () => {
     setCollapsed((value) => {
       try {
@@ -190,11 +240,11 @@ function Shell({ state, children }: { state: AuthState; children: ReactNode }) {
   return (
     <div className={`ga-app${collapsed ? " is-collapsed" : ""}`}>
       <a href="#ga-main" className="ga-skip">Pular para o conteúdo</a>
-      <Sidebar access={state.access} collapsed={collapsed} onCollapse={toggle} open={mobileOpen} onClose={() => setMobileOpen(false)} />
-      {mobileOpen ? <button type="button" className="ga-scrim" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} /> : null}
+      <Sidebar access={state.access} collapsed={collapsed} onCollapse={toggle} open={mobileOpen} onClose={closeMobile} />
+      {mobileOpen ? <button type="button" className="ga-scrim" aria-label="Fechar menu" onClick={closeMobile} /> : null}
       <div className="ga-main-wrap">
         <header className="ga-topbar">
-          <button type="button" className="ga-icon-button ga-only-mobile" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} aria-hidden="true" /></button>
+          <button ref={mobileTriggerRef} type="button" className="ga-icon-button ga-only-mobile" onClick={() => setMobileOpen(true)} aria-label="Abrir menu" aria-controls="ga-admin-sidebar" aria-expanded={mobileOpen}><Menu size={20} aria-hidden="true" /></button>
           <GlobalSearch access={state.access} />
           <AccountMenu state={state} />
         </header>
