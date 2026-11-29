@@ -22,3 +22,9 @@ O rollback operacional em `supabase/rollback/20261130111000_crm_pause.sql` bloqu
 A auditoria guarda ator, ação e identificador do registro, sem copiar nota, nome do contato ou evidência de aceite. A exclusão da conta desvincula seu identificador do CRM. Isso não substitui uma política de retenção nem anonimiza os textos registrados. A aprovação deve especificar prazo por classe de registro, marco inicial da contagem, tratamento do titular, guarda contratual e financeira, exceções e responsável pelo atendimento. Nenhum prazo, descarte automático ou termo contratual foi criado nesta entrega.
 
 O rascunho fica vinculado à proposta aceita, que conserva valor, benefícios e condições registrados. Criar o rascunho deixa a oportunidade disponível para revisão. A equipe escolhe o início, revisa o contrato e lança o pagamento no módulo existente, de forma manual.
+
+### Navegador
+
+No export local autenticado, o callback de sessão travou em “Verificando acesso”. O ajuste passou a consultar o papel após o retorno do callback. Depois da recompilação, o dashboard autenticado abriu, o funil exibiu agenda e histórico, a revisão com aceite mostrou os links de contrato e pagamento, e um pagamento sintético foi salvo pelo formulário financeiro com vencimento de teste. A geração simultânea do rascunho foi exercitada no PostgREST. No portal, foram inspecionadas as rotas de início, busca, diretório, perfil, revista, podcast e Anuncie. O teste funcional de busca retornou perfis de Oftalmologia. No HTML distribuído de Anuncie, Tab focou o atalho visível e Enter transferiu foco para o conteúdo. Foram usadas larguras de 1440 e 390 px, com capturas na sessão de homologação.
+
+Resta um ensaio sistemático de contraste, teclado e estados de todos os destinos, incluindo os demais papéis pela interface. A validação de permissões por API cobre os cinco perfis. O refinamento visual desta rodada concentrou-se no painel e em Anuncie, usando a identidade existente do Guia Saúde.
