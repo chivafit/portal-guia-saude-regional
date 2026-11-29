@@ -9000,3 +9000,14 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-editor-sections a { min-height:44px; }
   .ga-app .ga-editor-save-state { flex-basis:100%; }
 }
+
+/* Etapa 11.4 — superfície editorial. */
+.ga-app .ga-rte { border-radius:8px; }
+.ga-app .ga-rte-toolbar { background:var(--ga-bg); gap:4px; }
+.ga-app .ga-rte-toolbar button { border-radius:6px; }
+.ga-app .ga-rte-area,.ga-app .ga-rte-preview { padding:24px; line-height:1.75; overflow-wrap:anywhere; }
+.ga-app .ga-rte-summary { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 14px; border-top:1px solid var(--ga-line); color:var(--ga-muted); background:var(--ga-bg); font-size:.75rem; }
+@media (max-width:640px) {
+  .ga-app .ga-rte-area,.ga-app .ga-rte-preview { padding:14px; }
+  .ga-app .ga-rte-toolbar button { min-width:44px; min-height:44px; }
+}
