@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import type { Field } from "@/lib/admin/resources";
 import { fromLocalInput, slugify, toLocalInput } from "@/lib/admin/format";
-import { sanitizeHtml } from "@/lib/admin/sanitize";
+import { htmlToText, sanitizeHtml } from "@/lib/admin/sanitize";
 import { formatBytes, uploadAsset, validateFile, type MediaAsset } from "@/lib/admin/media";
 import { getSupabase } from "@/lib/supabase/client";
 import { useOptions } from "./AdminShell";
@@ -261,6 +261,8 @@ function RichTextEditor({ id, value, onChange, entitySlug, disabled }: { id: str
   const last = useRef<string | null>(null);
   const [preview, setPreview] = useState(false);
   const [picker, setPicker] = useState(false);
+  const plainText = htmlToText(sanitizeHtml(value)).trim();
+  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
 
   useEffect(() => {
     const element = ref.current;
@@ -297,7 +299,7 @@ function RichTextEditor({ id, value, onChange, entitySlug, disabled }: { id: str
         {disabled ? null : RTE_TOOLS.map((tool) => (
           <button key={tool.key} type="button" title={tool.label} aria-label={tool.label} onMouseDown={(event) => event.preventDefault()} onClick={() => handle(tool.key)} disabled={preview}>{tool.icon}</button>
         ))}
-        <button type="button" className="ga-rte-toggle" aria-pressed={preview} onClick={() => { last.current = null; setPreview((value) => !value); }}>{preview ? "Editar" : "Pré-visualizar"}</button>
+        <button type="button" className="ga-rte-toggle" aria-pressed={preview} onClick={() => { last.current = null; setPreview((value) => !value); }}>{preview ? (disabled ? "Voltar ao texto" : "Editar") : "Pré-visualizar"}</button>
       </div>
       {preview ? (
         <div className="ga-rte-preview ga-prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(value) }} />
@@ -306,12 +308,14 @@ function RichTextEditor({ id, value, onChange, entitySlug, disabled }: { id: str
           aria-multiline="true" aria-label="Corpo da matéria" onInput={emit} onBlur={emit}
           onPaste={(event) => {
             event.preventDefault();
+            if (disabled) return;
             const html = event.clipboardData.getData("text/html");
             const text = event.clipboardData.getData("text/plain");
             document.execCommand("insertHTML", false, html ? sanitizeHtml(html) : text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string).replace(/\n/g, "<br>"));
             emit();
           }} />
       )}
+      <div className="ga-rte-summary"><span>{wordCount.toLocaleString("pt-BR")} {wordCount === 1 ? "palavra" : "palavras"}</span><span>{preview ? "Prévia do conteúdo" : disabled ? "Somente leitura" : "Editor de conteúdo"}</span></div>
       <MediaPicker open={picker} onClose={() => setPicker(false)} bucket="article-media" entityType="article" entitySlug={entitySlug} role="image"
         onPick={(asset) => asset.public_url && exec("insertHTML", `<img src="${asset.public_url}" alt="${(asset.alt_text ?? "").replace(/"/g, "&quot;")}" />`)} />
     </div>
