@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowUp, Download, ExternalLink, Plus, Save, Search } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, formatMoney, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
@@ -28,13 +28,13 @@ function cell(row: Row, column: Resource["columns"][number]): ReactNode {
     case "status": return <StatusBadge status={String(value)} />;
     case "featured": return <FeaturedBadge kind={value as string | null} />;
     case "date": return formatDate(value as string);
-    case "datetime": return formatDateTime(value as string);
+    case "datetime": return <span className="ga-table-date">{formatDateTime(value as string)}</span>;
     case "bool": return value ? <Badge tone="ok">Sim</Badge> : <Badge tone="muted">Não</Badge>;
     case "badge": return value ? <Badge>{column.options?.find((option) => option.value === value)?.label ?? String(value)}</Badge> : <span className="ga-muted">—</span>;
     case "money": return value === null || value === undefined ? <span className="ga-muted">—</span> : formatMoney(Number(value));
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
-      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" aria-label="Sem imagem" />;
+      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" role="img" aria-label="Sem imagem">{String(row.name ?? row.title ?? "").trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("") || "—"}</span>;
     default:
       if (Array.isArray(value)) return value.length ? value.join(", ") : <span className="ga-muted">—</span>;
       return value === null || value === undefined || value === "" ? <span className="ga-muted">—</span> : String(value);
@@ -88,6 +88,8 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
   const [page, setPage] = useState(0);
   const [exporting, setExporting] = useState(false);
   const term = searchTerm(query);
+  const hasFilters = Boolean(query.trim()) || Object.values(filters).some(Boolean);
+  const clearFilters = () => { setQuery(""); setFilters({}); setPage(0); };
   const key = JSON.stringify([resource.key, term, filters, sort, page]);
 
   const { data, error, loading, reload } = useQuery(key, async () => {
@@ -139,7 +141,7 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
       <PageHeader title={resource.title} description={resource.description}
         actions={<>
           {resource.csvPermission && can(resource.csvPermission) ? <Button onClick={exportCsv} loading={exporting}><Download size={16} aria-hidden="true" />Exportar CSV</Button> : null}
-          {can(resource.permission) ? <Link className="ga-button is-primary" href={`${resource.path}?novo=1`}><Plus size={16} aria-hidden="true" />Novo {resource.singular}</Link> : null}
+          {can(resource.permission) ? <Link className="ga-button is-primary" href={`${resource.path}?novo=1`}><Plus size={16} aria-hidden="true" />{["specialties", "cities", "articles", "magazines", "commercial_promotions", "ad_bookings"].includes(resource.key) ? "Nova" : "Novo"} {resource.singular}</Link> : null}
         </>} />
       {extra}
       <div className="ga-toolbar">
@@ -151,10 +153,14 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
           </label>
         ) : null}
         {resource.filters.map((filter) => <FilterSelect key={filter.key} filter={filter} value={filters[filter.key] ?? ""} onChange={(value) => setFilter(filter.key, value)} />)}
+        {hasFilters ? <Button variant="ghost" onClick={clearFilters}>Limpar filtros</Button> : null}
+      </div>
+      <div className="ga-list-summary" role="status" aria-live="polite">
+        {loading ? "Atualizando resultados…" : error ? "Não foi possível carregar os resultados." : data ? `${data.total.toLocaleString("pt-BR")} ${data.total === 1 ? "registro encontrado" : "registros encontrados"}` : ""}
       </div>
       {error ? <ErrorState message={error} onRetry={reload} /> : null}
-      <div className="ga-table-wrap">
-        <table className="ga-table">
+      <div className="ga-table-wrap" aria-busy={loading}>
+        <table className="ga-table" aria-label={resource.title}>
           <thead>
             <tr>
               {resource.columns.map((column) => (
@@ -169,8 +175,10 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
             </tr>
           </thead>
           <tbody>
-            {loading && !data ? (
+            {loading ? (
               <tr><td colSpan={resource.columns.length}><Skeleton rows={8} /></td></tr>
+            ) : error ? (
+              <tr><td colSpan={resource.columns.length}>Não foi possível carregar os registros.</td></tr>
             ) : data?.rows.length ? data.rows.map((row) => (
               <tr key={String(row.id)} className={loading ? "is-stale" : ""}>
                 {resource.columns.map((column, index) => (
@@ -183,15 +191,15 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
               </tr>
             )) : (
               <tr><td colSpan={resource.columns.length}>
-                <EmptyState title={term || Object.values(filters).some(Boolean) ? "Nenhum registro encontrado com estes filtros." : `Nenhum ${resource.singular} cadastrado ainda.`}>
-                  {can(resource.permission) && !term ? <Link href={`${resource.path}?novo=1`}>Cadastrar {resource.singular}</Link> : null}
+                <EmptyState title={term || Object.values(filters).some(Boolean) ? "Nenhum registro encontrado com estes filtros." : "Nenhum registro cadastrado ainda."}>
+                  {hasFilters ? <Button onClick={clearFilters}>Limpar filtros</Button> : can(resource.permission) ? <Link href={`${resource.path}?novo=1`}>Cadastrar {resource.singular}</Link> : null}
                 </EmptyState>
               </td></tr>
             )}
           </tbody>
         </table>
       </div>
-      {data ? <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPage={setPage} /> : null}
+      {data && !loading && !error ? <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPage={setPage} /> : null}
     </>
   );
 }
@@ -338,6 +346,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   const confirm = useConfirm();
   const prefill = useMemo(() => (id ? {} : prefillValues(resource, new URLSearchParams(params.toString()))), [id, resource, params]);
   const [tab, setTab] = useState("data");
+  const sectionPrefix = useId();
   const [values, setValues] = useState<Record<string, unknown> | null>(null);
   const [baseline, setBaseline] = useState("");
   const [loadedKey, setLoadedKey] = useState("");
@@ -374,7 +383,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   const status = (row?.editorial_status as EditorialStatus | undefined) ?? "draft";
   const canEditField = (field: Field) => editable && (!field.editPermission || can(field.editPermission));
   const sections = useMemo(() => [...new Set(resource.fields.map((field) => field.section ?? "Dados"))], [resource]);
-  const title = row ? String(getPath(row, resource.titleField) ?? "") : `Novo ${resource.singular}`;
+  const title = row ? String(getPath(row, resource.titleField) ?? "") : `${["specialties", "cities", "articles", "magazines", "commercial_promotions", "ad_bookings"].includes(resource.key) ? "Nova" : "Novo"} ${resource.singular}`;
   const publicPath = row && resource.publicPath ? resource.publicPath(row) : null;
 
   if (loading && !values) return <Skeleton rows={10} />;
@@ -444,7 +453,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
           if (linkError) throw linkError;
         }
       }
-      toast("success", row ? "Alterações salvas no banco de dados." : resource.workflow ? `${resource.singular[0].toUpperCase()}${resource.singular.slice(1)} cadastrado como rascunho.` : "Registro salvo no banco de dados.");
+      toast("success", row ? "Alterações salvas no banco de dados." : resource.workflow ? "Registro cadastrado como rascunho." : "Registro salvo no banco de dados.");
       setSlugUnlocked(false);
       if (!row) router.replace(`${resource.path}?id=${savedId}`);
       else reload();
@@ -476,6 +485,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     }
   }
 
+  const dirty = JSON.stringify(values) !== baseline;
   const publishAllowed = can(resource.publishPermission ?? resource.permission);
   const transitions = resource.workflow && row && editable ? TRANSITIONS.filter((item) => item.from.includes(status) && (!item.publish || publishAllowed)) : [];
 
@@ -490,9 +500,13 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
       {!editable ? <p className="ga-note">Você pode consultar, mas não editar este módulo.</p> : null}
       {row ? <Tabs label="Seções do registro" active={tab} onChange={setTab} tabs={[{ key: "data", label: "Dados" }, { key: "history", label: "Histórico" }]} /> : null}
       {tab === "history" && row ? <HistoryPanel table={resource.table} id={String(row.id)} slug={row.slug as string | undefined} /> : (
-        <form className="ga-form" onSubmit={(event) => { event.preventDefault(); void save(); }} noValidate>
-          {sections.map((section) => (
-            <Card key={section} title={sections.length > 1 ? section : undefined}>
+        <form className="ga-form" onSubmit={(event) => { event.preventDefault(); if (!saving && editable) void save(); }} noValidate>
+          {sections.length > 1 ? <nav className="ga-editor-sections" aria-label="Seções do formulário">
+            {sections.map((section, index) => <a key={section} href={`#${sectionPrefix}-${index}`}>{section}</a>)}
+          </nav> : null}
+          {sections.map((section, index) => (
+            <div key={section} id={`${sectionPrefix}-${index}`} className="ga-editor-section">
+            <Card title={sections.length > 1 ? section : undefined}>
               <div className="ga-form-grid">
                 {resource.fields.filter((field) => (field.section ?? "Dados") === section).map((field) => (
                   <FieldInput key={field.key} field={field} value={values[field.key]} values={values} error={errors[field.key]}
@@ -501,6 +515,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
                 ))}
               </div>
             </Card>
+            </div>
           ))}
           {row ? (
             <Card title="Informações do registro">
@@ -514,9 +529,10 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
           {editable ? (
             <div className="ga-actionbar">
               <div className="ga-actionbar-status">
+                <span className="ga-editor-save-state" role="status">{saving ? "Salvando…" : dirty ? "Alterações não salvas" : row ? "Sem alterações pendentes" : "Novo registro"}</span>
                 {transitions.map((item) => (
                   <Button key={item.label} size="sm" variant={item.tone === "danger" ? "danger" : item.tone === "primary" ? "primary" : "secondary"}
-                    onClick={() => transition(item.to, item.confirm)}>{item.label}</Button>
+                    disabled={saving} onClick={() => transition(item.to, item.confirm)}>{item.label}</Button>
                 ))}
               </div>
               <Button type="submit" variant="primary" loading={saving}><Save size={16} aria-hidden="true" />{row ? "Salvar alterações" : "Salvar rascunho"}</Button>

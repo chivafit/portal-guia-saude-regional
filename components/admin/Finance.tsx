@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { Download, Plus, RotateCw } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
-import { AD_CHANNEL, BILLING_CYCLE, PAYMENT_METHOD, PAYMENT_STATUS } from "@/lib/admin/resources";
+import { AD_CHANNEL, BILLING_CYCLE, CONTRACT_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from "@/lib/admin/resources";
 import { downloadText, formatDate, formatMoney, toCsv } from "@/lib/admin/format";
 import { useAdmin } from "./AdminShell";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton, Stat, must, useQuery } from "./ui";
@@ -38,13 +38,20 @@ export function FinanceScreen() {
     <>
       <PageHeader eyebrow="Comercial" title="Financeiro"
         description="Calculado somente a partir dos contratos e pagamentos registrados no painel. Sem cobrança automática e sem valores estimados."
-        actions={manage ? <>
+        actions={<>
+          <Button onClick={reload} loading={loading}><RotateCw size={16} aria-hidden="true" />Atualizar</Button>
+          {manage ? <>
           <Link className="ga-button is-ghost" href="/admin/pagamentos/?novo=1"><Plus size={16} aria-hidden="true" />Lançar pagamento</Link>
           <Link className="ga-button is-primary" href="/admin/contratos/?novo=1"><Plus size={16} aria-hidden="true" />Novo contrato</Link>
-        </> : null} />
-      <div className="ga-stats">
+        </> : null}</>} />
+      <p className="ga-muted" role="status">{loading ? "Atualizando indicadores…" : `Data de referência: ${formatDate(data.today)}`}</p>
+      <h2 className="ga-subtitle">Receita recorrente</h2>
+      <div className="ga-stats ga-stats-two">
         <Stat label="Receita recorrente mensal (MRR)" value={formatMoney(data.mrr)} hint={`${data.active_contracts} contrato(s) vigente(s)`} href={manage ? "/admin/contratos/" : undefined} />
         <Stat label="Receita recorrente anual (ARR)" value={formatMoney(data.arr)} hint="MRR × 12" />
+      </div>
+      <h2 className="ga-subtitle">Recebimentos e pendências</h2>
+      <div className="ga-stats ga-stats-three">
         <Stat label="Recebido no mês" value={formatMoney(data.received_this_month)} hint={`No ano: ${formatMoney(data.received_this_year)}`} href={manage ? "/admin/pagamentos/?status=paid" : undefined} />
         <Stat label="Em atraso" value={formatMoney(data.overdue_total)} hint={`${data.overdue.length} pagamento(s) pendente(s) vencido(s)`} />
         <Stat label="Avulsos no mês" value={formatMoney(data.one_time_this_month)} hint="Contratos avulsos iniciados no mês" />
@@ -95,7 +102,7 @@ export function FinanceScreen() {
               <tbody>{data.inventory.map((item) => (
                 <tr key={item.id}><td>{manage ? <Link href={`/admin/veiculacoes/?inventory_id=${item.id}`}>{item.name}</Link> : item.name}</td>
                   <td>{label(AD_CHANNEL, item.channel)}</td>
-                  <td><Badge tone={item.in_use_today >= item.capacity ? "warn" : "ok"}>{item.in_use_today} de {item.capacity}</Badge></td></tr>
+                  <td><Badge tone={item.in_use_today >= item.capacity ? "warn" : "ok"}>{item.in_use_today} de {item.capacity}</Badge>{item.capacity > 0 ? <div className="ga-occupancy"><progress max={item.capacity} value={Math.max(0, Math.min(item.in_use_today, item.capacity))} aria-label={`Ocupação de ${item.name}`} /><small>{Math.round(item.in_use_today / item.capacity * 100)}%</small></div> : null}</td></tr>
               ))}</tbody>
             </table>
           ) : <EmptyState title="Nenhum espaço publicitário ativo cadastrado." />}
@@ -199,9 +206,9 @@ export function AdvertiserContracts({ id }: { id: string }) {
   return (
     <Card title="Contratos" actions={<Link className="ga-button is-sm is-secondary" href={`/admin/contratos/?novo=1&advertiser_id=${id}`}><Plus size={14} aria-hidden="true" />Novo contrato</Link>}>
       {data.length ? (
-        <ul className="ga-plain-list">{data.map((item) => (
-          <li key={String(item.id)}><Link href={`/admin/contratos/?id=${item.id}`}>{String(item.title)}</Link> · {formatMoney(Number(item.amount))} · {String(item.status)}{item.ends_on ? ` · até ${formatDate(String(item.ends_on))}` : ""}</li>
-        ))}</ul>
+        <div className="ga-table-wrap"><table className="ga-table is-compact" aria-label="Contratos do anunciante"><thead><tr><th scope="col">Contrato</th><th scope="col">Valor</th><th scope="col">Ciclo</th><th scope="col">Situação</th><th scope="col">Vigência</th></tr></thead><tbody>{data.map((item) => (
+          <tr key={String(item.id)}><td><Link className="ga-row-link" href={`/admin/contratos/?id=${item.id}`}>{String(item.title)}</Link></td><td>{formatMoney(Number(item.amount))}</td><td>{label(BILLING_CYCLE, item.billing_cycle)}</td><td><Badge tone={item.status === "active" ? "ok" : item.status === "suspended" ? "warn" : "neutral"}>{label(CONTRACT_STATUS, item.status)}</Badge></td><td>{formatDate(String(item.starts_on))}{item.ends_on ? ` a ${formatDate(String(item.ends_on))}` : ""}</td></tr>
+        ))}</tbody></table></div>
       ) : <EmptyState title="Nenhum contrato registrado para este anunciante." />}
     </Card>
   );
@@ -216,9 +223,9 @@ export function PlanBenefits({ id }: { id: string }) {
   return (
     <Card title="Benefícios configurados" actions={<Link className="ga-button is-sm is-secondary" href={`/admin/beneficios/?novo=1&plan_id=${id}`}><Plus size={14} aria-hidden="true" />Adicionar benefício</Link>}>
       {data.length ? (
-        <ul className="ga-plain-list">{data.map((item) => (
-          <li key={String(item.id)}><Link href={`/admin/beneficios/?id=${item.id}`}>{String(item.label)}</Link>{item.quantity !== null ? ` · ${item.quantity}` : ""}{item.active ? "" : " · inativo"}</li>
-        ))}</ul>
+        <div className="ga-table-wrap"><table className="ga-table is-compact" aria-label="Benefícios do plano"><thead><tr><th scope="col">Benefício</th><th scope="col">Quantidade</th><th scope="col">Situação</th></tr></thead><tbody>{data.map((item) => (
+          <tr key={String(item.id)}><td><Link className="ga-row-link" href={`/admin/beneficios/?id=${item.id}`}>{String(item.label)}</Link></td><td>{item.quantity == null ? "—" : String(item.quantity)}</td><td><Badge tone={item.active ? "ok" : "neutral"}>{item.active ? "Ativo" : "Inativo"}</Badge></td></tr>
+        ))}</tbody></table></div>
       ) : <EmptyState title="Nenhum benefício configurado." />}
     </Card>
   );

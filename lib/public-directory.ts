@@ -10,7 +10,6 @@ import { applyMedicalSequenceOverride } from "./data/medical-sequence-overrides"
 import { applyNonMedicalSequenceOverride } from "./data/nonmedical-sequence-overrides";
 import { podcastImageForProfessional } from "./podcast-guests";
 import { resolveProfessionalImage } from "./avatars";
-import { dataSourceMode } from "./source";
 
 function normalizedProfessionalIdentity(value: string) {
   return value
@@ -38,8 +37,6 @@ function enrichProfessional(professional: Professional) {
 }
 
 function professionalDirectory(source: Professional[] = professionals) {
-  // Build sombra: o banco já guarda a versão final (adições e correções aplicadas).
-  if (dataSourceMode === "snapshot" && source === professionals) return source;
   const enriched = source.map(enrichProfessional);
 
   const additions = source === professionals

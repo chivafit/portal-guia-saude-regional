@@ -1,5 +1,4 @@
 import { organizationsForProfessional } from "./public-directory";
-import { sourceCommercialOrganizations } from "./source";
 // Busca do portal: normaliza acentos, caixa e pontuação para comparações tolerantes.
 import type { PublicOrganization, PublicProfessional } from "./directory";
 import { categoryForOrganization, normalizeTaxonomyValue, organizationSearchText, resolveServiceCategory } from "./service-taxonomy";
@@ -31,8 +30,7 @@ export function filterProfessionals(items: PublicProfessional[], filters: Search
   });
 }
 
-/** Destaque comercial: no build sombra vem do banco (featured_kind = commercial); a Drogaria Americana é legado. */
-export function isFeaturedOrganization(slug: string): boolean { return sourceCommercialOrganizations ? sourceCommercialOrganizations.has(slug) : slug === "drogaria-americana-piumhi"; }
+export function isFeaturedOrganization(slug: string): boolean { return slug === "drogaria-americana-piumhi"; }
 
 export function filterOrganizations(items: PublicOrganization[], filters: SearchFilters): PublicOrganization[] {
   const { query = "", city = "", category = "" } = filters;

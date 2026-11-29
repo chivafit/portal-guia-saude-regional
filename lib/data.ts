@@ -1,8 +1,8 @@
+import { applyEditorialOrder, applyOrganizationDates } from "./public-editorial-metadata";
 import { resolveProfessionalImage } from "./avatars";
 import { directoryAuditOrganizations } from "./data/directory-audit-organizations";
 import { rehabilitationOrganizations } from "./data/rehabilitation-organizations";
 import youtubeEpisodes from "./data/podcast-youtube.json";
-import { sourceArticles, sourceMagazines, sourceOrganizations, sourcePodcasts, sourceProfessionals } from "./source";
 
 export type ProfessionalLocation = {
   name: string;
@@ -594,7 +594,7 @@ const professionalPublicationDefaults: Pick<Professional, "publicationStatus" | 
   commercialStatus: "organic",
 };
 
-export const professionals: Professional[] = sourceProfessionals ?? [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
+export const professionals: Professional[] = [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
   .filter(notDemo)
   .map((professional) => ({
     ...professional,
@@ -783,7 +783,7 @@ function mapSearchUrl(organization: Organization) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export const organizations: Organization[] = sourceOrganizations ?? [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
+const staticOrganizations: Organization[] = [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
   .filter((org) => Boolean(publishedOrganizationConfig[org.slug]))
   .map((org) => ({
     ...org,
@@ -795,6 +795,7 @@ export const organizations: Organization[] = sourceOrganizations ?? [...piumhiIm
     mapUrl: org.mapUrl ?? mapSearchUrl(org),
   }))
   .sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+export const organizations = applyOrganizationDates(staticOrganizations);
 
 export { cityNames as cities, cityDetails } from "./cities";
 export const professions = ["Médico", "Dentista", "Psicólogo", "Fisioterapeuta", "Nutricionista", "Fonoaudiólogo", "Enfermeiro", "Farmacêutico", "Educador físico", "Terapeuta Ocupacional", "Psicanalista", "Tecnólogo em radiologia"];
@@ -1013,6 +1014,7 @@ const staticArticles: Article[] = [
     ],
   },
 ];
+export const articles = applyEditorialOrder(staticArticles, "articles");
 
 // Episódios reais do podcast Conexão Saúde (Revista Guia Saúde / Rede Megga),
 // coletados do Instagram @saudeguia (25/07/2026). Terças, 19h, ao vivo na Rede
@@ -1075,7 +1077,7 @@ const youtubePodcasts: PodcastEpisode[] = (youtubeEpisodes as { videoId: string;
   }));
 
 /** Todos os episódios, do mais recente para o mais antigo. */
-export const podcasts: PodcastEpisode[] = sourcePodcasts ?? [...editorialPodcasts, ...youtubePodcasts]
+export const podcasts: PodcastEpisode[] = [...editorialPodcasts, ...youtubePodcasts]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 
@@ -1253,7 +1255,4 @@ const staticMagazineEditions: MagazineEdition[] = [
   },
 ];
 
-
-// Etapa 10: no build sombra (modo "snapshot") estes dados vêm da projeção pública do Supabase.
-export const articles: Article[] = sourceArticles ?? staticArticles;
-export const magazineEditions: MagazineEdition[] = sourceMagazines ?? staticMagazineEditions;
+export const magazineEditions = applyEditorialOrder(staticMagazineEditions, "magazines");

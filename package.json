@@ -26,6 +26,8 @@
     "validate:css": "node scripts/validate-css-architecture.mjs",
     "validate:release": "npm run validate:professionals && npm run build:pages",
     "test": "npm run build:pages",
+    "test:editorial-metadata": "node --import tsx scripts/etapa10-editorial-shadow.ts",
+    "prepare:editorial-metadata": "node --import tsx scripts/prepare-editorial-metadata.ts",
     "lint": "eslint app components lib scripts tests *.ts *.mjs --no-warn-ignored",
     "revista:webp": "node scripts/convert-magazine-webp.mjs",
     "podcast:sync": "node scripts/sync-youtube-podcasts.mjs",
@@ -51,6 +53,7 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.2",
+    "@electric-sql/pglite": "0.3.14",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
