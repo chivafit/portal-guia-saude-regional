@@ -3,6 +3,7 @@
 import { RESOURCES } from "@/lib/admin/resources";
 import { AdminPage } from "./AdminShell";
 import { ResourcePage } from "./ResourceViews";
+import { CommercialOverview } from "./CommercialOverview";
 import { DashboardScreen, QualityScreen, ReportsScreen } from "./Overview";
 import { CalendarPanel, CityAssociations, EmergencyScreen, HighlightsScreen, ProfessionalRelated, RequestsScreen } from "./Operations";
 import { AdvertiserContracts, ContractExtras, FinanceScreen, PlanBenefits } from "./Finance";
@@ -35,7 +36,7 @@ export function AdminRouteView({ route }: { route: AdminRoute }) {
     }
     case "advertisers": {
       const resource = RESOURCES.advertisers;
-      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} editorExtra={(id) => <AdvertiserContracts id={id} />} /></AdminPage>;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} listExtra={<CommercialOverview />} editorExtra={(id) => <AdvertiserContracts id={id} />} /></AdminPage>;
     }
     case "commercial_plans": {
       const resource = RESOURCES.commercial_plans;
