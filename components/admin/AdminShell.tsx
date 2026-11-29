@@ -58,7 +58,7 @@ function Sidebar({ access, collapsed, onCollapse, open, onClose }: { access: Acc
               {group.items.map((item) => {
                 const Icon = ICONS[item.icon] ?? LayoutDashboard;
                 const base = item.href.split("?")[0];
-                const active = base === "/admin/" ? pathname === "/admin" || pathname === "/admin/" : pathname.startsWith(base.replace(/\/$/, ""));
+                const active = base === "/admin/" ? pathname === "/admin" || pathname === "/admin/" : (pathname === base.replace(/\/$/, "") || pathname.startsWith(`${base.replace(/\/$/, "")}/`));
                 return (
                   <li key={item.href}>
                     <Link href={item.href} className={active && !item.href.includes("?") ? "is-active" : active ? "is-section" : ""}

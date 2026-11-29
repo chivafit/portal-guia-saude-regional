@@ -183,8 +183,10 @@ export function UsersScreen() {
         <label className="ga-filter is-search"><span className="ga-visually-hidden">Buscar usuários</span>
           <input type="search" value={search} placeholder="Buscar por e-mail ou nome…" onChange={(event) => setSearch(event.target.value)} /></label>
         <Button type="submit">Buscar</Button>
+        {search || term ? <Button variant="ghost" onClick={() => { setSearch(""); setTerm(""); }}>Limpar busca</Button> : null}
       </form>
-      {error ? <ErrorState message={error} onRetry={reload} /> : loading && !data ? <Skeleton /> : data?.length ? (
+      <p className="ga-list-summary" role="status">{loading ? "Consultando usuários…" : error ? "Não foi possível consultar usuários." : data ? `${data.length.toLocaleString("pt-BR")} conta(s) encontrada(s)` : ""}</p>
+      {error ? <ErrorState message={error} onRetry={reload} /> : loading ? <Skeleton /> : data?.length ? (
         <div className="ga-grid-2">{data.map((user) => <UserCard key={user.user_id} user={user} onChanged={reload} selfId={state.session?.user.id ?? ""} />)}</div>
       ) : <EmptyState title="Nenhuma conta encontrada.">As contas aparecem aqui após o primeiro convite aceito.</EmptyState>}
     </>
@@ -242,7 +244,7 @@ export function AuditScreen() {
     <>
       <PageHeader eyebrow="Configurações" title="Auditoria"
         description="Registro imutável de alterações. Ninguém, nem a administração, consegue editar ou apagar estes registros."
-        actions={data?.rows.length ? <Button onClick={() => downloadText(`auditoria-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data.rows, [
+        actions={!loading && !error && data?.rows.length ? <Button onClick={() => downloadText(`auditoria-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data.rows, [
           { key: "occurred_at", label: "Data" }, { key: "actor", label: "Autor" }, { key: "action", label: "Ação" }, { key: "entity_type", label: "Tipo" }, { key: "entity_id", label: "Registro" }, { key: "details", label: "Detalhes" }]))}>
           <Download size={16} aria-hidden="true" />Exportar página</Button> : null} />
       <div className="ga-toolbar">
@@ -283,7 +285,11 @@ export function SettingsScreen() {
   const { access, can } = useAdmin();
   const toast = useToast();
   const confirm = useConfirm();
-  const { data, reload } = useQuery("security-settings", async () => (await getSupabase().from("security_settings").select("require_mfa_for_staff, updated_at").maybeSingle()).data as Row | null);
+  const { data, error, loading, reload } = useQuery("security-settings", async () => {
+    const result = await getSupabase().from("security_settings").select("require_mfa_for_staff, updated_at").maybeSingle();
+    if (result.error) throw result.error;
+    return result.data as Row | null;
+  });
   const toggleMfa = async (value: boolean) => {
     if (!(await confirm({ title: value ? "Exigir verificação em duas etapas da equipe?" : "Deixar de exigir verificação em duas etapas?", message: value
       ? "Contas da equipe sem MFA perderão o acesso administrativo até ativarem a verificação. Ative antes nas contas das superadministradoras."
@@ -296,15 +302,16 @@ export function SettingsScreen() {
       <PageHeader eyebrow="Configurações" title="Configurações gerais" />
       <Card title={<><ShieldAlert size={18} aria-hidden="true" /> Segurança da equipe</>}>
         <KeyValue items={[
-          { label: "Verificação em duas etapas obrigatória", value: data ? (data.require_mfa_for_staff ? <Badge tone="ok">Exigida</Badge> : <Badge tone="warn">Não exigida</Badge>) : "…" },
+          { label: "Verificação em duas etapas obrigatória", value: loading ? "Consultando…" : error || !data ? "Não foi possível verificar" : data.require_mfa_for_staff ? <Badge tone="ok">Exigida</Badge> : <Badge tone="warn">Não exigida</Badge> },
           { label: "Sua sessão", value: access.aal === "aal2" ? <Badge tone="ok">Com verificação em duas etapas</Badge> : <Badge tone="warn">Somente senha</Badge> },
         ]} />
-        {can("security.settings") ? (
+        {error ? <ErrorState message={error} onRetry={reload} /> : null}
+        {can("security.settings") && data && !error && !loading ? (
           <div className="ga-row-actions">
             {data?.require_mfa_for_staff ? <Button variant="danger" onClick={() => toggleMfa(false)}>Deixar de exigir</Button> : <Button variant="primary" onClick={() => toggleMfa(true)} disabled={access.aal !== "aal2"}>Exigir para toda a equipe</Button>}
             {access.aal !== "aal2" ? <small className="ga-field-help">Para alterar, entre com a verificação em duas etapas ativa (<Link href="/minha-conta/">Minha conta</Link>).</small> : null}
           </div>
-        ) : <p className="ga-note">Somente superadministradores alteram esta configuração.</p>}
+        ) : !can("security.settings") ? <p className="ga-note">Somente superadministradores alteram esta configuração.</p> : null}
       </Card>
       <Card title="Ambiente">
         <KeyValue items={[
@@ -438,15 +445,18 @@ export function MediaScreen() {
   const [entity, setEntity] = useState("");
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
+  const [fileType, setFileType] = useState("");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<MediaAsset | null>(null);
   const [upload, setUpload] = useState({ entity: "general", slug: "", role: "image" });
   const [busy, setBusy] = useState(false);
   const paramId = params.get("id");
-  const { data, error, loading, reload } = useQuery(`media:${entity}:${status}:${query}:${page}:${paramId}`, async () => {
+  const { data, error, loading, reload } = useQuery(`media:${entity}:${status}:${query}:${fileType}:${page}:${paramId}`, async () => {
     let request = getSupabase().from("media_assets").select("*", { count: "exact" });
     if (paramId) request = request.eq("id", paramId);
     if (entity) request = request.eq("entity_type", entity);
+    if (fileType === "image") request = request.like("mime_type", "image/%");
+    if (fileType === "pdf") request = request.eq("mime_type", "application/pdf");
     if (status) request = request.eq("status", status); else request = request.neq("status", "archived");
     if (query.trim()) request = request.ilike("entity_slug", `%${query.trim().toLowerCase()}%`);
     const result = await request.order("created_at", { ascending: false }).range(page * 48, page * 48 + 47);
@@ -489,9 +499,12 @@ export function MediaScreen() {
           <div className="ga-toolbar">
             <label className="ga-filter is-search"><span className="ga-visually-hidden">Buscar</span><input type="search" placeholder="Buscar pelo slug…" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} /></label>
             <label className="ga-filter"><span>Cadastro</span><select value={entity} onChange={(event) => { setEntity(event.target.value); setPage(0); }}><option value="">Todos</option>{ENTITY_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label className="ga-filter"><span>Situação</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(0); }}><option value="">Em uso</option><option value="pending">Pendentes</option><option value="approved">Aprovados</option><option value="rejected">Rejeitados</option><option value="archived">Arquivados</option></select></label>
+            <label className="ga-filter"><span>Situação</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(0); }}><option value="">Não arquivados</option><option value="pending">Pendentes</option><option value="approved">Aprovados</option><option value="rejected">Rejeitados</option><option value="archived">Arquivados</option></select></label>
+            <label className="ga-filter"><span>Tipo de arquivo</span><select value={fileType} onChange={(event) => { setFileType(event.target.value); setPage(0); }}><option value="">Todos</option><option value="image">Imagens</option><option value="pdf">PDFs</option></select></label>
+            {entity || status || query || fileType ? <Button variant="ghost" onClick={() => { setEntity(""); setStatus(""); setQuery(""); setFileType(""); setPage(0); }}>Limpar filtros</Button> : null}
           </div>
-          {error ? <ErrorState message={error} onRetry={reload} /> : loading && !data ? <Skeleton /> : data?.rows.length ? (
+          <p className="ga-list-summary" role="status">{loading ? "Atualizando arquivos…" : error ? "Não foi possível carregar os arquivos." : data ? `${data.total.toLocaleString("pt-BR")} arquivo(s) encontrado(s)` : ""}</p>
+          {error ? <ErrorState message={error} onRetry={reload} /> : loading ? <Skeleton /> : data?.rows.length ? (
             <>
               <ul className="ga-media-grid">{data.rows.map((asset) => (
                 <li key={asset.id}>
@@ -502,8 +515,8 @@ export function MediaScreen() {
                     ) : <FileText size={32} aria-hidden="true" />}
                     <span>{asset.entity_slug}</span>
                     <small>{asset.role} · {asset.width && asset.height ? `${asset.width}×${asset.height} · ` : ""}{formatBytes(asset.bytes)}</small>
-                    {(data.duplicates.get(asset.sha256) ?? 0) > 1 ? <Badge tone="warn">Duplicado</Badge> : null}
-                    {asset.status === "pending" ? <Badge tone="warn">Pendente</Badge> : null}
+                    {(data.duplicates.get(asset.sha256) ?? 0) > 1 ? <Badge tone="warn">Duplicado nesta página</Badge> : null}
+                    {asset.status === "pending" ? <Badge tone="warn">Pendente</Badge> : asset.status === "approved" ? <Badge tone="ok">Aprovado</Badge> : asset.status === "rejected" ? <Badge tone="danger">Rejeitado</Badge> : asset.status === "archived" ? <Badge tone="muted">Arquivado</Badge> : null}
                     {!asset.alt_text && asset.mime_type.startsWith("image/") ? <Badge tone="muted">Sem texto alternativo</Badge> : null}
                   </button>
                 </li>

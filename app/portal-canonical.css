@@ -8948,3 +8948,105 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-icon-button { min-width:44px; }
   .ga-app .ga-account-menu { min-width:min(240px,calc(100vw - 24px)); }
 }
+
+/* Etapa 11 — foco visível e controles compartilhados. */
+.ga-app :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid var(--ga-blue);
+  outline-offset:2px;
+}
+.ga-app .ga-table td { overflow-wrap:anywhere; }
+.ga-app .ga-toolbar > * { min-width:0; }
+.ga-app .ga-page-actions { flex-wrap:wrap; }
+.ga-app .ga-modal { border-radius:8px; }
+.ga-app .ga-modal-foot { flex-wrap:wrap; }
+@media (max-width:640px) {
+  .ga-app .ga-table td[data-label]:not([data-label=""])::before {
+    flex-basis:min(110px,35%);
+  }
+  .ga-app .ga-modal-head,.ga-app .ga-modal-body,.ga-app .ga-modal-foot { padding:12px; }
+  .ga-app .ga-tabs { max-width:100%; }
+}
+
+/* Etapa 11.3 — resumo e filtros das listagens compartilhadas. */
+.ga-app .ga-list-summary {
+  min-height:1.5rem;
+  margin:0 0 10px;
+  color:var(--ga-muted);
+  font-size:.8125rem;
+  font-variant-numeric:tabular-nums;
+}
+.ga-app .ga-toolbar { align-items:flex-end; gap:12px; }
+.ga-app .ga-table-wrap { border-radius:8px; }
+.ga-app .ga-row-link { text-underline-offset:3px; }
+.ga-app .ga-row-link:hover { text-decoration:underline; }
+@media (max-width:640px) {
+  .ga-app .ga-toolbar { gap:8px; }
+  .ga-app .ga-toolbar .ga-button { flex:0 1 auto; }
+}
+
+/* Etapa 11.3 — navegação e estado de edição. */
+.ga-app .ga-editor-sections {
+  display:flex; flex-wrap:wrap; gap:6px; padding:10px;
+  background:var(--ga-card); border:1px solid var(--ga-line); border-radius:8px;
+}
+.ga-app .ga-editor-sections a {
+  display:inline-flex; align-items:center; min-height:36px; padding:6px 10px;
+  border-radius:6px; color:var(--ga-blue-dark); text-decoration:none; font-weight:500;
+}
+.ga-app .ga-editor-sections a:hover { background:var(--ga-light); }
+.ga-app .ga-editor-section { min-width:0; scroll-margin-top:88px; }
+.ga-app .ga-editor-save-state { color:var(--ga-muted); font-size:.8125rem; }
+@media (max-width:640px) {
+  .ga-app .ga-editor-sections a { min-height:44px; }
+  .ga-app .ga-editor-save-state { flex-basis:100%; }
+}
+
+/* Etapa 11.4 — superfície editorial. */
+.ga-app .ga-rte { border-radius:8px; }
+.ga-app .ga-rte-toolbar { background:var(--ga-bg); gap:4px; }
+.ga-app .ga-rte-toolbar button { border-radius:6px; }
+.ga-app .ga-rte-area,.ga-app .ga-rte-preview { padding:24px; line-height:1.75; overflow-wrap:anywhere; }
+.ga-app .ga-rte-summary { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 14px; border-top:1px solid var(--ga-line); color:var(--ga-muted); background:var(--ga-bg); font-size:.75rem; }
+@media (max-width:640px) {
+  .ga-app .ga-rte-area,.ga-app .ga-rte-preview { padding:14px; }
+  .ga-app .ga-rte-toolbar button { min-width:44px; min-height:44px; }
+}
+
+/* Etapa 11.6 — indicadores financeiros e ocupação publicitária. */
+.ga-app .ga-occupancy { display:flex; align-items:center; gap:8px; margin-top:6px; }
+.ga-app .ga-occupancy progress { width:100%; min-width:48px; max-width:120px; height:8px; accent-color:var(--ga-blue); }
+.ga-app .ga-occupancy small { color:var(--ga-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ga-app .ga-table.is-compact td { font-variant-numeric:tabular-nums; }
+
+/* Etapa 11.7 — biblioteca de mídia. */
+.ga-app .ga-media-grid { gap:16px; }
+.ga-app .ga-media-grid li { min-width:0; }
+.ga-app .ga-media-grid li > button { border-radius:8px; overflow:hidden; text-align:left; }
+.ga-app .ga-media-grid li > button:hover { border-color:var(--ga-blue); }
+.ga-app .ga-media-grid img { object-fit:contain; background:var(--ga-bg); }
+.ga-app .ga-media-grid span,.ga-app .ga-media-grid small { overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .ga-app .ga-media-grid { gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); }
+}
+
+/* Etapa 11.9 — refinamento visual da home pública, sem alterar conteúdo ou rotas. */
+:is(.official-home,.gsm-home) :is(a,button,input,select):focus-visible {
+  outline:2px solid #315bc2;
+  outline-offset:3px;
+  box-shadow:0 0 0 2px #fff;
+}
+.official-home .official-search-form:focus-within,
+.gsm-home .gsm-search:focus-within { box-shadow:0 0 0 3px rgba(49,91,194,.22); }
+.official-home .official-search-form label,
+.official-home .official-search-form input,
+.gsm-home .gsm-search { min-width:0; }
+.official-home .official-professional-copy,
+.gsm-home .gsm-content strong { overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .gsm-home .hm-filter { min-width:44px; min-height:44px; }
+  .gsm-home .gs-utility-home a { min-height:44px; overflow-wrap:anywhere; }
+  .gsm-home .gsm-feature-head { flex-wrap:wrap; gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.official-home,.gsm-home) :is(a,button) { transition:none!important; animation:none!important; }
+}
