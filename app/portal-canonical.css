@@ -8983,3 +8983,20 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-toolbar { gap:8px; }
   .ga-app .ga-toolbar .ga-button { flex:0 1 auto; }
 }
+
+/* Etapa 11.3 — navegação e estado de edição. */
+.ga-app .ga-editor-sections {
+  display:flex; flex-wrap:wrap; gap:6px; padding:10px;
+  background:var(--ga-card); border:1px solid var(--ga-line); border-radius:8px;
+}
+.ga-app .ga-editor-sections a {
+  display:inline-flex; align-items:center; min-height:36px; padding:6px 10px;
+  border-radius:6px; color:var(--ga-blue-dark); text-decoration:none; font-weight:500;
+}
+.ga-app .ga-editor-sections a:hover { background:var(--ga-light); }
+.ga-app .ga-editor-section { min-width:0; scroll-margin-top:88px; }
+.ga-app .ga-editor-save-state { color:var(--ga-muted); font-size:.8125rem; }
+@media (max-width:640px) {
+  .ga-app .ga-editor-sections a { min-height:44px; }
+  .ga-app .ga-editor-save-state { flex-basis:100%; }
+}
