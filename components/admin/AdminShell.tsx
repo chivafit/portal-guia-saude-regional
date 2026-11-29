@@ -85,32 +85,37 @@ type Hit = { label: string; meta: string; href: string };
 
 function GlobalSearch({ access }: { access: Access }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<{ q: string; hits: Hit[] }>({ q: "", hits: [] });
+  const [results, setResults] = useState<{ q: string; hits: Hit[]; error?: boolean }>({ q: "", hits: [] });
   const [open, setOpen] = useState(false);
   const listId = useId();
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const term = searchTerm(query);
 
   useEffect(() => {
     if (term.length < 2) return;
     let active = true;
     const timer = setTimeout(async () => {
+      try {
       const supabase = getSupabase();
       const like = `%${term}%`;
       const jobs: Promise<Hit[]>[] = [];
       if (access.permissions.includes("directory.read_private")) {
         jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
+          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
         jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
+          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
       }
       if (access.permissions.includes("content.manage")) {
         jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
+          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
         jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
+          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
       }
       const hits = (await Promise.all(jobs)).flat();
       if (active) setResults({ q: term, hits });
+      } catch {
+        if (active) setResults({ q: term, hits: [], error: true });
+      }
     }, 250);
     return () => {
       active = false;
@@ -123,14 +128,34 @@ function GlobalSearch({ access }: { access: Access }) {
   return (
     <div className="ga-search" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false); }}>
       <Search size={16} aria-hidden="true" />
-      <input type="search" placeholder="Buscar cadastros e conteúdos…" value={query} aria-label="Buscar no painel"
-        aria-expanded={visible} aria-controls={listId} role="combobox" aria-autocomplete="list"
+      <input ref={searchInputRef} type="search" placeholder="Buscar cadastros e conteúdos…" value={query} aria-label="Buscar no painel"
+        aria-controls={visible ? listId : undefined}
         onChange={(event) => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
-        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }} />
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setOpen(false);
+          if (event.key === "ArrowDown" && visible && hits.length) {
+            event.preventDefault();
+            event.currentTarget.parentElement?.querySelector<HTMLAnchorElement>(".ga-search-results a")?.focus();
+          }
+        }} />
       {visible ? (
-        <ul id={listId} className="ga-search-results" role="listbox" aria-label="Resultados">
-          {results.q !== term ? <li className="ga-muted">Buscando…</li> : hits.length ? hits.map((hit) => (
-            <li key={hit.href} role="option" aria-selected="false"><Link href={hit.href} onClick={() => setOpen(false)}><span>{hit.label}</span><small>{hit.meta}</small></Link></li>
+        <ul id={listId} className="ga-search-results" role="list" aria-label="Resultados"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              setOpen(false);
+              searchInputRef.current?.focus();
+              return;
+            }
+            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+            const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
+            const index = links.indexOf(event.target as HTMLAnchorElement);
+            if (index < 0 || links.length === 0) return;
+            event.preventDefault();
+            links[(index + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus();
+          }}>
+          {results.q !== term ? <li role="status" className="ga-muted">Buscando…</li> : results.error ? <li role="status" className="ga-muted">Falha na busca. Tente novamente.</li> : hits.length ? hits.map((hit) => (
+            <li key={hit.href}><Link href={hit.href} onClick={() => setOpen(false)}><span>{hit.label}</span><small>{hit.meta}</small></Link></li>
           )) : <li className="ga-muted">Nenhum resultado.</li>}
         </ul>
       ) : null}
