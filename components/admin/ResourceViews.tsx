@@ -88,6 +88,8 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
   const [page, setPage] = useState(0);
   const [exporting, setExporting] = useState(false);
   const term = searchTerm(query);
+  const hasFilters = Boolean(query.trim()) || Object.values(filters).some(Boolean);
+  const clearFilters = () => { setQuery(""); setFilters({}); setPage(0); };
   const key = JSON.stringify([resource.key, term, filters, sort, page]);
 
   const { data, error, loading, reload } = useQuery(key, async () => {
@@ -151,10 +153,14 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
           </label>
         ) : null}
         {resource.filters.map((filter) => <FilterSelect key={filter.key} filter={filter} value={filters[filter.key] ?? ""} onChange={(value) => setFilter(filter.key, value)} />)}
+        {hasFilters ? <Button variant="ghost" onClick={clearFilters}>Limpar filtros</Button> : null}
+      </div>
+      <div className="ga-list-summary" role="status" aria-live="polite">
+        {loading ? "Atualizando resultados…" : error ? "Não foi possível carregar os resultados." : data ? `${data.total.toLocaleString("pt-BR")} ${data.total === 1 ? "registro encontrado" : "registros encontrados"}` : ""}
       </div>
       {error ? <ErrorState message={error} onRetry={reload} /> : null}
-      <div className="ga-table-wrap">
-        <table className="ga-table">
+      <div className="ga-table-wrap" aria-busy={loading}>
+        <table className="ga-table" aria-label={resource.title}>
           <thead>
             <tr>
               {resource.columns.map((column) => (
@@ -169,8 +175,10 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
             </tr>
           </thead>
           <tbody>
-            {loading && !data ? (
+            {loading ? (
               <tr><td colSpan={resource.columns.length}><Skeleton rows={8} /></td></tr>
+            ) : error ? (
+              <tr><td colSpan={resource.columns.length}>Não foi possível carregar os registros.</td></tr>
             ) : data?.rows.length ? data.rows.map((row) => (
               <tr key={String(row.id)} className={loading ? "is-stale" : ""}>
                 {resource.columns.map((column, index) => (
@@ -184,14 +192,14 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
             )) : (
               <tr><td colSpan={resource.columns.length}>
                 <EmptyState title={term || Object.values(filters).some(Boolean) ? "Nenhum registro encontrado com estes filtros." : `Nenhum ${resource.singular} cadastrado ainda.`}>
-                  {can(resource.permission) && !term ? <Link href={`${resource.path}?novo=1`}>Cadastrar {resource.singular}</Link> : null}
+                  {hasFilters ? <Button onClick={clearFilters}>Limpar filtros</Button> : can(resource.permission) ? <Link href={`${resource.path}?novo=1`}>Cadastrar {resource.singular}</Link> : null}
                 </EmptyState>
               </td></tr>
             )}
           </tbody>
         </table>
       </div>
-      {data ? <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPage={setPage} /> : null}
+      {data && !loading && !error ? <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPage={setPage} /> : null}
     </>
   );
 }
