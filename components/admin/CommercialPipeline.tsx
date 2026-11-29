@@ -46,8 +46,8 @@ export function CommercialPipeline() {
         <label>Contato <input maxLength={200} value={contact} onChange={e=>setContact(e.target.value)} /></label>
         <button className="ga-button is-primary" disabled={busy||!name.trim()}>Adicionar oportunidade</button>
       </form>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(6,minmax(180px,1fr))",gap:12,overflowX:"auto",padding:"16px 0"}}>
-        {stages.map(([stage,label])=><section key={stage} aria-label={label}><h3>{label}</h3>{data.opportunities.filter(o=>o.stage===stage).map(o=><article key={o.id} style={{border:"1px solid #e0e5ec",borderRadius:8,padding:12,marginBottom:8}}>
+      <div className="ga-crm-board" tabIndex={0} aria-label="Etapas do funil comercial">
+        {stages.map(([stage,label])=><section className="ga-crm-lane" key={stage} aria-label={label}><h3>{label} <span>{data.opportunities.filter(o=>o.stage===stage).length}</span></h3>{!data.opportunities.some(o=>o.stage===stage)&&<p className="ga-crm-empty">Nenhuma oportunidade</p>}{data.opportunities.filter(o=>o.stage===stage).map(o=><article key={o.id} className="ga-crm-card">
           <strong>{o.name}</strong><p>{o.contact}</p><p>{o.owner_name || "Sem responsável"} · {o.plan_name || "Sem plano"}</p><p>{o.amount_cents===null?"Sem valor":(o.amount_cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}</p>{o.follow_up_on && <p>Retorno: {o.follow_up_on.split("-").reverse().join("/")}</p>}
           <label>Etapa <select disabled={busy} value={o.stage} onChange={e=>{const value=e.target.value;void mutate(()=>getSupabase().from("crm_opportunities").update({stage:value}).eq("id",o.id).select("id").single());}}>{stages.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
           <button type="button" onClick={()=>openDetails(o)}>Detalhes e histórico</button>
@@ -65,7 +65,7 @@ export function CommercialPipeline() {
         {data.contacts.filter(c=>c.opportunity_id===selected).map(c=><p key={c.id}>{new Date(c.created_at).toLocaleString("pt-BR")} — {c.note}</p>)}
         <form onSubmit={async e=>{e.preventDefault();if(await mutate(()=>getSupabase().from("crm_contacts").insert({opportunity_id:selected,note:note.trim()})))setNote("");}}>
           <label>Novo contato <textarea required maxLength={2000} value={note} onChange={e=>setNote(e.target.value)}/></label>
-          <button disabled={busy||!note.trim()}>Registrar contato</button>
+          <button className="ga-button" disabled={busy||!note.trim()}>Registrar contato</button>
         </form>
       </section>}
       <p>Exibindo até 200 oportunidades e 500 contatos recentes. Fechar uma oportunidade não cria contrato nem receita.</p>

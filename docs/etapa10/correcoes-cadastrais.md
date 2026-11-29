@@ -1,0 +1,97 @@
+# Etapa 10 — Correções cadastrais para aprovação
+
+Levantamento de 2026-11-29, feito só com leitura: a fonte estática (o que o portal exibe hoje) comparada com o banco de produção.
+
+**Nenhuma correção foi aplicada.** A aplicação depende de três condições:
+1. sua aprovação definitiva;
+2. o backup real do banco e a homologação final (responsabilidade do Codex);
+3. uma migration de dados versionada, executada primeiro em ambiente isolado.
+
+Não houve divergência em nomes, registros profissionais, WhatsApp, especialidades, fotos dos profissionais nem nos 22 destaques editoriais.
+
+## 1. Capa horizontal de 18 episódios de podcast
+
+Revisado em 2026-11-29 com comparação campo a campo. A revisão anterior propunha trocar `imageUrl`; esta a substitui.
+
+**Situação atual**
+- No site, o episódio tem duas imagens:
+  - a **imagem do catálogo**, que aparece em `/podcast/` e no app;
+  - a **capa horizontal**, que aparece em `/anuncie/`, na página da cidade e nas matérias.
+- No banco, `public_data.imageUrl` é **idêntico** à imagem do catálogo e ao `/app-data/podcasts.json` nos 27 episódios. Não há divergência nesse campo.
+- A coluna pública `cover_url` repete a mesma imagem. A capa horizontal de 18 episódios **não está no banco**.
+
+**Proposta**
+- Gravar só a coluna `cover_url` com a capa horizontal do site.
+- Manter `imageUrl` como está, para não alterar o catálogo nem o app.
+
+Os outros 9 episódios não mudam: 5 miniaturas do YouTube e 3 capas próprias já coincidem, e `neurologia-marcio-jr` não tem imagem nem no site.
+
+| # | Episódio | `cover_url` atual (banco) | `cover_url` proposto (capa do site) |
+|---|---|---|---|
+| 1 | `fisioterapia-pelvica-gabriela-araujo` | `/professionals/gabriela-araujo-fisioterapia-pelvica-piumhi.jpg` | `/podcast/gabriela-araujo-fisioterapia-pelvica-horizontal.png` |
+| 2 | `estetica-regenerativa-patricia-terra` | `/professionals/patricia-terra-odontologia-piumhi.jpg` | `/podcast/patricia-terra-estetica-regenerativa-horizontal.png` |
+| 3 | `endocrinologia-simone-mota-bonisson` | `/professionals/dra-simone-mota-bonisson-endocrinologia-piumhi.jpg` | `/podcast/simone-bonisson-endocrinologia-horizontal.png` |
+| 4 | `radiologia-odontologica` | `/professionals/rodrigo-soares-costa-radiologia-piumhi.png` | `/podcast/radiologia-odontologica.jpg` |
+| 5 | `implantodontia-livia-pereira` | `/professionals/livia-pereira-implantodontia-piumhi.jpg` | `/podcast/implantodontia-livia-pereira.jpg` |
+| 6 | `blefaroplastia-mirian-sansoni` | `/professionals/dra-mirian-sansoni-oftalmologia-piumhi.jpg` | `/podcast/blefaroplastia-mirian-sansoni.jpg` |
+| 7 | `medicalizacao-da-vida-daniela-melo` | `/professionals/daniela-melo-farmacia-piumhi.jpg` | `/podcast/medicalizacao-da-vida-daniela-melo.jpg` |
+| 8 | `vinculos-afetivos-cintia-bonisson` | `/professionals/cintia-bonisson-psicanalise-piumhi.jpg` | `/podcast/vinculos-afetivos-cintia-bonisson.jpg` |
+| 9 | `dermatologia-sem-filtro-gabriela-oliveira` | `/professionals/dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi.png` | `/podcast/dermatologia-sem-filtro-gabriela-oliveira.jpg` |
+| 10 | `fisioterapia-respiratoria-ivana-rezende` | `/professionals/ivana-mara-de-oliveira-rezende-fisioterapia-piumhi.jpg` | `/podcast/fisioterapia-respiratoria-ivana-rezende.jpg` |
+| 11 | `respiracao-na-infancia-nayara-garcia` | `/professionals/nayara-garcia-pediatria-pneumologia-infantil-piumhi.jpg` | `/podcast/respiracao-na-infancia-nayara-garcia.jpg` |
+| 12 | `vida-saudavel-na-pratica-daisy-faria` | `/professionals/daisy-cristina-de-faria-nutricao-piumhi.png` | `/podcast/vida-saudavel-na-pratica-daisy-faria.jpg` |
+| 13 | `ortodontia-atraves-das-geracoes-lopes-soares` | `/professionals/reinaldo-lopes-soares-ortodontia-piumhi.png` | `/podcast/ortodontia-atraves-das-geracoes-lopes-soares.jpg` |
+| 14 | `oftalmologia-sergio-paulo` | `/professionals/dr-sergio-paulo-mota-soares-oftalmologia-piumhi.png` | `/podcast/sergio-paulo-oftalmologia.jpg` |
+| 15 | `ginecologia-sem-tabu-larissa-vaz` | `/professionals/dra-larissa-vaz-ginecologia-piumhi.png` | `/podcast/larissa-vaz-ginecologia.jpg` |
+| 16 | `ortodontia-idade-certa-karla-soares` | `/professionals/karla-soares-lopes-teixeira-ortodontia-piumhi.png` | `/podcast/karla-soares-ortodontia.jpg` |
+| 17 | `terapia-regenerativa-diego-mota-fernandes` | `/professionals/dr-diego-mota-fernandes-ortopedia-piumhi.jpg` | `/podcast/diego-mota-fernandes-terapia-regenerativa.jpg` |
+| 18 | `cirurgia-refrativa-paulo-henrique-faria` | `/professionals/dr-paulo-henrique-faria-silva-oftalmologia-piumhi.jpg` | `/podcast/paulo-henrique-faria-cirurgia-refrativa.jpg` |
+
+## 2. Apelido para busca (1 profissional)
+
+| Profissional | Campo | Atual no banco | Proposto (igual ao site) |
+|---|---|---|---|
+| `dr-matheus-lopes-sansoni-cirurgia-piumhi` | `aliases` | (não existe) | `["Dr. Matheus Sansoni"]` |
+
+Também é preciso incluir `aliases` na lista de campos públicos do profissional (`authz.public_professional_json`): o apelido só serve à busca.
+
+## 3. Site do profissional (1 profissional)
+
+| Profissional | Campo | Atual no banco | Proposto (igual ao site) |
+|---|---|---|---|
+| `gabriela-araujo-fisioterapia-pelvica-piumhi` | coluna `website` e `public_profile.website` | `null` | `https://www.nucleodeintegracaopelvica.com.br/gabriela-araujo` |
+
+Hoje o site do profissional só é usado para pré-preencher o formulário de atualização (`/inclusao/`); ele não aparece no perfil público. Inclua `website` nos campos públicos apenas se for desejado exibi-lo.
+
+## 4. Ordem de exibição dos profissionais (150 registros)
+
+| Campo | Atual no banco | Proposto |
+|---|---|---|
+| `professionals.display_order` (novo, inteiro) | não existe; a ordem atual vem do código | posição de 1 a 150, igual à ordem atual do portal |
+
+As 10 primeiras posições, como ficariam:
+
+| Posição | Profissional |
+|---|---|
+| 1 | `dr-wallace-costa-mota-clinica-medica-piumhi` |
+| 2 | `dr-gabriel-wobeto-clinica-medica-piumhi` |
+| 3 | `dr-paulo-henrique-faria-silva-oftalmologia-piumhi` |
+| 4 | `dr-diego-mota-fernandes-ortopedia-piumhi` |
+| 5 | `dr-wenner-terra-freitas-otorrinolaringologia-piumhi` |
+| 6 | `dr-elton-henrique-alves-cardiologia-piumhi` |
+| 7 | `dr-everton-arantes-melo-cardiologia-piumhi` |
+| 8 | `dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi` |
+| 9 | `dr-wagner-de-oliveira-dornela-pediatria-piumhi` |
+| 10 | `dr-jose-antonio-dias-dermatologia-piumhi` |
+
+A lista completa é gerada de forma determinística por `publicProfessionals` no momento da migration. Sem esse campo, o início, as listagens e a página da cidade mudariam de ordem ao trocar a fonte. Isso foi demonstrado no build sombra.
+
+## 5. Já resolvido pela migration do Codex (aprovada conceitualmente)
+
+- **Posição editorial das 11 matérias:** tabela `article_editorial_positions`.
+- **Data pública "Atualizadas em" dos 9 estabelecimentos:** tabela `organization_public_update_dates`. Os outros 59 ficam sem data.
+- **Edição pelo painel:** permissões na migration `20261130102000_editorial_metadata_staff.sql`, testadas com `npm run test:editorial-staff`.
+
+## Como aprovar
+
+Responda com os itens aprovados, por exemplo "aprovo 1, 2 e 4". A migration de dados só será preparada para os itens aprovados e será aplicada somente depois do backup e da homologação.
