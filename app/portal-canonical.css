@@ -9028,3 +9028,25 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 @media (max-width:640px) {
   .ga-app .ga-media-grid { gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); }
 }
+
+/* Etapa 11.9 — refinamento visual da home pública, sem alterar conteúdo ou rotas. */
+:is(.official-home,.gsm-home) :is(a,button,input,select):focus-visible {
+  outline:2px solid #315bc2;
+  outline-offset:3px;
+  box-shadow:0 0 0 2px #fff;
+}
+.official-home .official-search-form:focus-within,
+.gsm-home .gsm-search:focus-within { box-shadow:0 0 0 3px rgba(49,91,194,.22); }
+.official-home .official-search-form label,
+.official-home .official-search-form input,
+.gsm-home .gsm-search { min-width:0; }
+.official-home .official-professional-copy,
+.gsm-home .gsm-content strong { overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .gsm-home .hm-filter { min-width:44px; min-height:44px; }
+  .gsm-home .gs-utility-home a { min-height:44px; overflow-wrap:anywhere; }
+  .gsm-home .gsm-feature-head { flex-wrap:wrap; gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.official-home,.gsm-home) :is(a,button) { transition:none!important; animation:none!important; }
+}
