@@ -262,6 +262,18 @@ export function Tabs({ tabs, active, onChange, label }: { tabs: { key: string; l
     <div className="ga-tabs" role="tablist" aria-label={label}>
       {tabs.map((tab) => (
         <button key={tab.key} type="button" role="tab" aria-selected={tab.key === active} className={tab.key === active ? "is-active" : ""}
+          tabIndex={tab.key === active ? 0 : -1}
+          onKeyDown={(event) => {
+            const index = tabs.findIndex((item) => item.key === tab.key);
+            const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+              : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+              : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
+            if (next < 0) return;
+            event.preventDefault();
+            const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+            onChange(tabs[next].key);
+            buttons?.[next]?.focus();
+          }}
           onClick={() => onChange(tab.key)}>
           {tab.label}{typeof tab.count === "number" ? <span className="ga-tab-count">{tab.count}</span> : null}
         </button>
