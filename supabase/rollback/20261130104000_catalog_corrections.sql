@@ -2,6 +2,9 @@
 -- e volta as projeções públicas ao estado anterior. Não altera o status editorial.
 begin;
 
+-- A projeção original é administrada por postgres. O criador de uma
+-- view nova recebe os defaults da sessão, por isso restaure a ACL explícita.
+set local role postgres;
 drop view public.public_professionals;
 create view public.public_professionals with (security_invoker = true, security_barrier = true) as
   select p.id, p.slug, c.slug as city_slug, p.featured, p.featured_kind, p.public_data as data,
@@ -9,8 +12,10 @@ create view public.public_professionals with (security_invoker = true, security_
               join public.specialties s on s.id = ps.specialty_id where ps.professional_id = p.id), '{}') as specialty_slugs
   from public.professionals p left join public.cities c on c.id = p.city_id
   where p.published and p.editorial_status = 'published';
+revoke all on public.public_professionals from public, anon, authenticated, service_role;
 grant select on public.public_professionals to anon, authenticated;
 grant all on public.public_professionals to service_role;
+reset role;
 
 alter table public.professionals drop column display_order;
 

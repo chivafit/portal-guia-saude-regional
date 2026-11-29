@@ -155,7 +155,17 @@ try {
   await db.exec("reset role; update public.podcasts set editorial_status = 'draft'; update public.professionals set editorial_status = 'draft'");
 
   // Reversão: volta à projeção e às colunas originais.
+  // Reproduce the managed database's permissive defaults for newly created views.
+  await db.exec("alter default privileges in schema public grant all on tables to anon, authenticated");
   await db.exec(await text("supabase/rollback/20261130104000_catalog_corrections.sql"));
+  const rollbackAcl = await db.query<{ owner: string; select_anon: boolean; write_anon: boolean; write_authenticated: boolean }>(`
+    select pg_get_userbyid(relowner) as owner,
+      has_table_privilege('anon', oid, 'SELECT') as select_anon,
+      has_table_privilege('anon', oid, 'INSERT,UPDATE,DELETE') as write_anon,
+      has_table_privilege('authenticated', oid, 'INSERT,UPDATE,DELETE') as write_authenticated
+    from pg_class where oid = 'public.public_professionals'::regclass
+  `);
+  assert.deepEqual(rollbackAcl.rows, [{ owner: "postgres", select_anon: true, write_anon: false, write_authenticated: false }]);
   const reverted = await snapshot();
   for (const [slug, row] of reverted.podcasts) assert.deepEqual(row.public_data, before.podcasts.get(slug)!.public_data, slug);
   for (const [slug, row] of reverted.professionals) {
