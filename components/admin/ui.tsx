@@ -154,7 +154,7 @@ export function Button({ variant = "secondary", size, loading, children, classNa
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" className={`ga-button is-${variant}${size ? ` is-${size}` : ""}${className ? ` ${className}` : ""}`}
-      disabled={loading || props.disabled} aria-busy={loading || undefined} {...props}>
+      {...props} disabled={loading || props.disabled} aria-busy={loading || props["aria-busy"]}>
       {loading ? <Loader2 size={16} className="ga-spin" aria-hidden="true" /> : null}
       {children}
     </button>
