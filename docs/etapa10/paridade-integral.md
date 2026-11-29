@@ -20,3 +20,15 @@ O ledger versionado contém os IDs e hashes históricos, além do mapeamento das
 A migration limita a sincronização do JSON público às colunas que realmente o alimentam. Mudanças de status deixam de disparar essa sincronização. Gatilhos de autorização, auditoria e transição editorial permanecem ativos.
 
 Antes do commit, aborte a transação em caso de desvio. Depois do commit, restaure primeiro a fonte estática e rode a reversão de estados pelo manifesto com os gatilhos corrigidos ainda ativos. Compare o inventário. A reversão dos gatilhos fica em supabase/rollback e pode ser executada depois. Se conteúdo ou estados mudaram desde a captura, recupere em ambiente isolado e revise a correção antes de aplicar qualquer operação externa.
+
+## Evidência desta rodada
+
+A comparação usa duas compilações do mesmo código com base na main 3662f52. Os 86 HTML originalmente divergentes se distribuíam entre estabelecimentos (69), matérias (12), revistas (2), cidade (1), início (1) e podcast (1).
+
+- A ordem curada e os vínculos explícitos equalizaram as listas, os seis estabelecimentos, o início, a cidade e o sitemap.
+- A capa pública existente das matérias foi preservada. Quatro páginas mantiveram a decisão original de exibir ou omitir um link de perfil. A auditoria de imagens e de SEO passou.
+- Props de listas e ícones foram limitadas aos campos consumidos. Isso eliminou diferenças no payload de navegação, inclusive nas 68 páginas de estabelecimentos, sem passar o registro completo ao componente de ícone.
+
+A comparação normalizada passou em 302 HTML, 1.486 arquivos de texto, no sitemap com 252 URLs canônicas e nos três JSON dos apps. Passaram 21 testes de Auth/admin e 26 de exportação por variante, além da suíte de edição de metadados e dos testes locais de Auth, RBAC e RLS. O lote exato de 333 estados e o rollback pós-commit preservaram o inventário. Os 96 hashes de Storage e o manifesto do dump foram conferidos novamente.
+
+O único desvio remanescente do manifesto textual é a serialização de chaves dos objetos de podcast. Os objetos comparados e o JSON dos apps são equivalentes após a leitura. O arquivo evidencia-sombra-integral.json lista individualmente os 22 hashes de episódio e o hash do export afetado para revisão. Nenhuma alteração editorial de podcast foi aplicada.

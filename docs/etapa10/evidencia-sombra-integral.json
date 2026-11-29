@@ -1,0 +1,243 @@
+{
+  "baseline": "3662f52",
+  "comparison": {
+    "html": {
+      "reference": 302,
+      "candidate": 302,
+      "rawIdentical": 3,
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "text": {
+      "reference": 1486,
+      "candidate": 1486,
+      "rawIdentical": 1,
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "xml": {
+      "reference": 1,
+      "candidate": 1,
+      "rawIdentical": 1,
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "appData": {
+      "reference": 3,
+      "candidate": 3,
+      "rawIdentical": 1,
+      "missing": [],
+      "added": [],
+      "changed": []
+    }
+  },
+  "previous_html_divergences": [
+    "cidades/piumhi/index.html",
+    "empresas/academia-equilibrio-piumhi/index.html",
+    "empresas/barufarma-piumhi/index.html",
+    "empresas/biomagistral-farmaceutica-piumhi/index.html",
+    "empresas/borboletando-piumhi/index.html",
+    "empresas/caps-ad-desafio-piumhi/index.html",
+    "empresas/caps-ii-piumhi/index.html",
+    "empresas/central-municipal-vacinacao-piumhi/index.html",
+    "empresas/central-otica-piumhi/index.html",
+    "empresas/centro-medico-odontologico-de-piumhi/index.html",
+    "empresas/centro-reabilitacao-hidroterapia-piumhi/index.html",
+    "empresas/ceo-socrates-alves-da-costa-piumhi/index.html",
+    "empresas/certus-laboratorio-piumhi/index.html",
+    "empresas/clinapsi-piumhi/index.html",
+    "empresas/clinica-do-coracao-piumhi/index.html",
+    "empresas/clinica-mais-saude-gms-piumhi/index.html",
+    "empresas/clinica-moviment-piumhi/index.html",
+    "empresas/clinica-olhos-roberto-santos-piumhi/index.html",
+    "empresas/clinica-ophtalmocenter-piumhi/index.html",
+    "empresas/clinica-priorizze-piumhi/index.html",
+    "empresas/clinica-sao-judas-tadeu-piumhi/index.html",
+    "empresas/clinica-sao-rafael-unimed-piumhi/index.html",
+    "empresas/drogamais-piumhi/index.html",
+    "empresas/drogamelo-piumhi/index.html",
+    "empresas/drogaria-americana-piumhi/index.html",
+    "empresas/drogaria-nossa-senhora-livramento-piumhi/index.html",
+    "empresas/drogarias-ultrapopular-piumhi/index.html",
+    "empresas/entrefarma-piumhi/index.html",
+    "empresas/farmacia-municipal-helvidio-menezes-piumhi/index.html",
+    "empresas/farmalucas-piumhi/index.html",
+    "empresas/farmelhor-centro-piumhi/index.html",
+    "empresas/fisiocenter-piumhi/index.html",
+    "empresas/index.html",
+    "empresas/instituto-nomma-piumhi/index.html",
+    "empresas/laboratorio-bioanalise-piumhi/index.html",
+    "empresas/life-mais-fisioterapia-pilates-piumhi/index.html",
+    "empresas/mergulho-natacao-piumhi/index.html",
+    "empresas/michelle-freire-pilates-fisioterapia-piumhi/index.html",
+    "empresas/natus-farma-piumhi/index.html",
+    "empresas/nucleo-atencao-saude-unimed-piumhi/index.html",
+    "empresas/nucleo-dermatologico-cirurgico-piumhi/index.html",
+    "empresas/odant-medicina-diagnostica-piumhi/index.html",
+    "empresas/oficina-do-corpo-piumhi/index.html",
+    "empresas/oraldents-piumhi/index.html",
+    "empresas/orthoclinicas-piumhi/index.html",
+    "empresas/phd-piumhi-hospital-dia/index.html",
+    "empresas/piumhi-tenis-clube-academia/index.html",
+    "empresas/poupa-minas-piumhi/index.html",
+    "empresas/primelab-piumhi/index.html",
+    "empresas/psf-bossuet-costa-piumhi/index.html",
+    "empresas/psf-inho-firmino-piumhi/index.html",
+    "empresas/psf-joaquim-terra-dos-santos-piumhi/index.html",
+    "empresas/psf-jose-martins-de-faria-piumhi/index.html",
+    "empresas/psf-sarah-vitoria-piumhi/index.html",
+    "empresas/psf-sudario-dos-santos-piumhi/index.html",
+    "empresas/pulmocardio-fisioterapia-piumhi/index.html",
+    "empresas/recuperarte-fisioterapia-estetica-piumhi/index.html",
+    "empresas/rfitness-piumhi/index.html",
+    "empresas/rizo-centro-odontologico-piumhi/index.html",
+    "empresas/rosa-farma-manipulacao-piumhi/index.html",
+    "empresas/santa-casa-piumhi/index.html",
+    "empresas/secretaria-municipal-saude-piumhi/index.html",
+    "empresas/servico-municipal-diagnostico-piumhi/index.html",
+    "empresas/solucao-farma-piumhi/index.html",
+    "empresas/sport-mais-academia-piumhi/index.html",
+    "empresas/ubs-arlindo-barbosa-neto-piumhi/index.html",
+    "empresas/ubs-joao-guilherme-to-rural-piumhi/index.html",
+    "empresas/ubs-mitermyer-alves-terra-piumhi/index.html",
+    "empresas/ubs-totonha-tome-dona-tina-piumhi/index.html",
+    "empresas/ws-medicos-piumhi/index.html",
+    "index.html",
+    "materias/cirurgia-refrativa-enxergar-sem-oculos/index.html",
+    "materias/cuidados-com-a-pele-dermatologia/index.html",
+    "materias/fisioterapia-respiratoria-quando-buscar/index.html",
+    "materias/implantodontia-reabilitacao-oral/index.html",
+    "materias/index.html",
+    "materias/prevencao-na-rotina/index.html",
+    "materias/radiologia-odontologica-diagnostico/index.html",
+    "materias/respiracao-na-infancia-sinais/index.html",
+    "materias/terapia-regenerativa-lesoes/index.html",
+    "materias/uso-consciente-de-medicamentos/index.html",
+    "materias/vida-saudavel-pequenas-mudancas/index.html",
+    "materias/vinculos-afetivos-saude-mental/index.html",
+    "podcast/index.html",
+    "revista/12a-edicao/index.html",
+    "revista/13a-edicao/index.html"
+  ],
+  "manifest_serialization_only": {
+    "podcast_export": {
+      "static": "d7c35e020e66293e5da3a7debaec23b223c7f068e66596f969eda59ff971b93a",
+      "snapshot": "adc0bafb935b6bc2f4285acf921671c290446d3bd7715320c962c06b139ea903"
+    },
+    "episodes": [
+      {
+        "slug": "biomagistral-farmacia-manipulacao",
+        "static": "7b69e163cc296f28fcca1cf96c3f59119ad759470a0b95d4982f8b4001d9502c",
+        "snapshot": "5ca320498f9b5b7b93217bb51c31c464612584c84abe948e088041d02b747c64"
+      },
+      {
+        "slug": "fisioterapia-pelvica-gabriela-araujo",
+        "static": "dd9ae9c175187d535505e8868e4f310008f89a5b05030a44f2f7749cfbd823a0",
+        "snapshot": "0a77d04a50c54278b9756e9a86e2dd97d4a4de38a9a9123811e4ee45cd108f03"
+      },
+      {
+        "slug": "estetica-regenerativa-patricia-terra",
+        "static": "4fb5d40324efd87bf7941df611cf170a173eb92c5fa0e411686df301ff6bd99d",
+        "snapshot": "8f0ca626b3f59a32c5e7c56a70c072976e1e2fa9c7b261b183272a38e5822457"
+      },
+      {
+        "slug": "endocrinologia-simone-mota-bonisson",
+        "static": "1760efa5448d9a7511df93e0a8d5fd7f8a9f8142438a91b6b4f0e17837b45ddd",
+        "snapshot": "13df8376564f90175f33e9618a20a95fab7a0faf50b6c0cc565c54b803b6c3ee"
+      },
+      {
+        "slug": "radiologia-odontologica",
+        "static": "a167789ba2645033ef5ac5995386540b2d0d82efebfdf7466ad166aacef2dd83",
+        "snapshot": "df6b4611fcbf94f97f1dca16f1000401fe31d503005c2af0bb0deece693a5b02"
+      },
+      {
+        "slug": "implantodontia-livia-pereira",
+        "static": "a74341acc799024fe20ee9eec2195723ce757c9baa8cf72aa0e640cd87394611",
+        "snapshot": "38c1945385574a116d9d0a7d77620ddf231be4024035d9cb6d11e11302d48bb0"
+      },
+      {
+        "slug": "blefaroplastia-mirian-sansoni",
+        "static": "6819780da8cde5593064580d3e799cb33c873854a6ba80bb172dd7f88db605f4",
+        "snapshot": "335fc002eb46525b4e88f0c11963fa32797bb9d9058ef979d056cccd03568fd7"
+      },
+      {
+        "slug": "medicalizacao-da-vida-daniela-melo",
+        "static": "8cdedd9d747a255f181f39d4b9dcf796396c981f32e7978761801e920edd1249",
+        "snapshot": "1f77013bf041b020dde784d906fa488b6b8533a5e3e500533c1415afcb0bcf02"
+      },
+      {
+        "slug": "vinculos-afetivos-cintia-bonisson",
+        "static": "85a8cf39ff22c6ddde0f77b7a5d80b55f5069cc1625da078277f6680babc9d4d",
+        "snapshot": "405543f42a65582033f4f062c3a12214c6619424324233333ac365da8edcd2df"
+      },
+      {
+        "slug": "dermatologia-sem-filtro-gabriela-oliveira",
+        "static": "d1236e783a1604c5fe8a180ea66d8b0acc1be9f27ea44cefdc45a6593590b0b4",
+        "snapshot": "0d71b9ee327ae3990cd3f4dd20645a809cc5fa357369d8e76be08043a63f76d2"
+      },
+      {
+        "slug": "fisioterapia-respiratoria-ivana-rezende",
+        "static": "4440179b55b821d48137000fc34be90cb9237e1f562c92681ff27fbcea7ce470",
+        "snapshot": "b6eb8f9338cc4ed064ba7bd10a43975a5c2b012478aa7593bc629bbb60df1596"
+      },
+      {
+        "slug": "respiracao-na-infancia-nayara-garcia",
+        "static": "6551c15a67f12c584f0ef09b32e9664ff0d6a31d9d1b6557a9d4a7e27f421c2b",
+        "snapshot": "aca40e99473b287936dab0cbc922a15852eac1cdc7739be200a58edc80490a64"
+      },
+      {
+        "slug": "vida-saudavel-na-pratica-daisy-faria",
+        "static": "a97d7019ba97d40713a0b49fd02cf278896c9ccf2ed007a8baf5d9d80d40f78e",
+        "snapshot": "a7cd6d42cee6ecadeff0c7d555f42d96aed02e48f2c54a8e1ca5a850f7eb2e5e"
+      },
+      {
+        "slug": "ortodontia-atraves-das-geracoes-lopes-soares",
+        "static": "de992be6655f3d8786e14655a9c7b1ba56ae40e4e9431568181e9a33f166f032",
+        "snapshot": "e0f792340c643b401eebf4ff73949088181d319029073721a9c7ba4ff9d277c0"
+      },
+      {
+        "slug": "conexao-saude-elisa-ribeiro",
+        "static": "aeee21c852f5efe5f509d97338fe6254b8384a4d0052755815c3e28f7839702f",
+        "snapshot": "2e14b8c4df3f616ab3c5edf8b7391d46c6152d9b872fc2926983bddbe3667184"
+      },
+      {
+        "slug": "oftalmologia-sergio-paulo",
+        "static": "f3b481442dca7eeafa3ed3838aeaee3414a080502d2c88adc3556609c4878a0d",
+        "snapshot": "6ce4350a6ccfee8411bfa68493cc397bbaa1a9d8a25aa14cb8443ac1f7534369"
+      },
+      {
+        "slug": "ginecologia-sem-tabu-larissa-vaz",
+        "static": "3151bde8ee308b285df6df3846f862f1a20b86c6878b92e68d8b8fb8564bc033",
+        "snapshot": "179f3b20be2a7723b76a28660d184b0bf5710ac260b05e368e7627c891437db3"
+      },
+      {
+        "slug": "emagrecer-manter-peso-natalia-faria",
+        "static": "5dbeac272d07751c144df41e1d20c28afecc4dce22c64900f0ad3f8b6d52e271",
+        "snapshot": "6487018cce80002f968a23aebdac2072e2c7614332dba390106c1113041f7e75"
+      },
+      {
+        "slug": "natacao-saude-inclusao-raquel-moraes",
+        "static": "cb1fb1804be0e74d24d372adfcbbb7cdced9bca6206d544daeb4bc1802794788",
+        "snapshot": "5bcba7bd19d6f3b9da9ae6004ba70bb9458f6fa3e92a1790433e84e267499db6"
+      },
+      {
+        "slug": "ortodontia-idade-certa-karla-soares",
+        "static": "42012d574b861a9aa8af20823f40b3831ee3cd72fabdbcb4a6c541f1f26dbd48",
+        "snapshot": "0a6a83102ef77059d201df65470c7563e715d342898a2df592cc48ecd5f06683"
+      },
+      {
+        "slug": "terapia-regenerativa-diego-mota-fernandes",
+        "static": "30ba72787acea062eff40f6de1c36f20df144a545fc3a619e7f8fb43a8e400fc",
+        "snapshot": "26138db02232d4f0ec38256ab92cd6f1c2c8f78a73764e8ddb5f3354f129c5ae"
+      },
+      {
+        "slug": "cirurgia-refrativa-paulo-henrique-faria",
+        "static": "5dd20dc43237a3319e93a91a662c54c179ca47564a4f06c6aafabe1c8cf1b0a1",
+        "snapshot": "315010725562ee7ce9fcc40bd175f0a0fd40577ec420b6f88285188faecb5778"
+      }
+    ]
+  }
+}

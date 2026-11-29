@@ -50,7 +50,7 @@ export type MobileSearchProps = {
 };
 
 /** Ícone da categoria da clínica ou serviço (componentes fixos, sem criar componentes na renderização). */
-export function OrganizationIcon({ item, size = 24 }: { item: Organization; size?: number }) {
+export function OrganizationIcon({ item, size = 24 }: { item: Pick<Organization, "categoryKey" | "category">; size?: number }) {
   const key = categoryForOrganization(item)?.key ?? "";
   switch (key) {
     case "odontologia": return <Smile size={size} />;
