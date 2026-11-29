@@ -1,0 +1,38 @@
+-- Proposta para homologação local. Não executar em produção.
+begin;
+create table public.crm_opportunities (
+ id uuid primary key default gen_random_uuid(),
+ name text not null check (char_length(trim(name)) between 1 and 160),
+ contact text check (char_length(contact)<=200),
+ stage text not null default 'prospecting' check (stage in ('prospecting','contacted','proposal','negotiation','won','lost')),
+ plan_name text check (char_length(plan_name)<=100),
+ amount_cents integer check (amount_cents>=0),
+ next_action text check (char_length(next_action)<=500),
+ follow_up_on date,
+ owner_name text check (char_length(owner_name)<=160),
+ advertiser_id uuid references public.advertisers(id),
+ contract_id uuid references public.commercial_contracts(id),
+ created_by uuid not null default auth.uid() references auth.users(id),
+ created_at timestamptz not null default now()
+);
+create table public.crm_contacts (
+ id uuid primary key default gen_random_uuid(),
+ opportunity_id uuid not null references public.crm_opportunities(id),
+ note text not null check (char_length(trim(note)) between 1 and 2000),
+ created_by uuid not null default auth.uid() references auth.users(id),
+ created_at timestamptz not null default now()
+);
+create index crm_contacts_opportunity_idx on public.crm_contacts(opportunity_id,created_at desc);
+alter table public.crm_opportunities enable row level security;
+alter table public.crm_contacts enable row level security;
+revoke all on public.crm_opportunities, public.crm_contacts from public, anon, authenticated;
+grant select on public.crm_opportunities, public.crm_contacts to authenticated;
+grant insert(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id) on public.crm_opportunities to authenticated;
+grant update(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id) on public.crm_opportunities to authenticated;
+grant insert(opportunity_id,note) on public.crm_contacts to authenticated;
+create policy crm_read on public.crm_opportunities for select to authenticated using ((select authz.has_permission('commercial.manage')));
+create policy crm_insert on public.crm_opportunities for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()));
+create policy crm_update on public.crm_opportunities for update to authenticated using ((select authz.has_permission('commercial.manage'))) with check ((select authz.has_permission('commercial.manage')));
+create policy crm_contacts_read on public.crm_contacts for select to authenticated using ((select authz.has_permission('commercial.manage')));
+create policy crm_contacts_insert on public.crm_contacts for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()));
+commit;
