@@ -1,0 +1,32 @@
+-- Execute with psql -X -v ON_ERROR_STOP=1 using the preflight connection.
+-- This verifies the deployed schema, without invoking the payment RPC.
+begin read only;
+
+do $$
+declare
+  payment_rpc regprocedure := to_regprocedure('public.commercial_create_payment(uuid,jsonb)');
+begin
+  if not exists (
+    select 1 from supabase_migrations.schema_migrations where version = '20261130112000'
+  ) then
+    raise exception 'A migration 20261130112000 precisa constar no ledger.';
+  end if;
+
+  if payment_rpc is null then
+    raise exception 'A RPC commercial_create_payment(uuid,jsonb) precisa existir.';
+  end if;
+
+  if not has_function_privilege('authenticated', payment_rpc, 'EXECUTE')
+    or has_function_privilege('anon', payment_rpc, 'EXECUTE') then
+    raise exception 'As permissões da RPC de pagamentos divergem do esperado.';
+  end if;
+
+  if not exists (
+    select 1 from pg_proc where oid = payment_rpc and not prosecdef and prorettype = 'uuid'::regtype
+  ) then
+    raise exception 'A RPC precisa retornar uuid e respeitar as permissões do chamador.';
+  end if;
+end;
+$$;
+
+rollback;
