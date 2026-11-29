@@ -3,6 +3,7 @@
 // Módulo financeiro: visão consolidada (MRR/ARR a partir de contratos reais) e atalhos
 // de contrato. Não há cobrança automática; tudo é lançado manualmente pela equipe.
 import Link from "next/link";
+import { FinanceControls } from "./FinanceControls";
 import { Download, Plus, RotateCw } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { AD_CHANNEL, BILLING_CYCLE, CONTRACT_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from "@/lib/admin/resources";
@@ -15,7 +16,7 @@ const label = (options: { value: string; label: string }[], value: unknown) => o
 
 type Summary = {
   today: string; mrr: number; arr: number; active_contracts: number; one_time_this_month: number;
-  received_this_month: number; received_this_year: number; overdue_total: number;
+  received_this_month: number; received_this_year: number; refunded_this_month?: number; refunded_this_year?: number; overdue_total: number;
   overdue: { id: string; contract_id: string; advertiser: string; due_date: string; amount: number; days: number }[];
   renewals: { id: string; advertiser: string; ends_on: string; auto_renew: boolean; amount: number; billing_cycle: string }[];
   by_plan: { plan: string; contracts: number; mrr: number }[];
@@ -52,7 +53,7 @@ export function FinanceScreen() {
       </div>
       <h2 className="ga-subtitle">Recebimentos e pendências</h2>
       <div className="ga-stats ga-stats-three">
-        <Stat label="Recebido no mês" value={formatMoney(data.received_this_month)} hint={`No ano: ${formatMoney(data.received_this_year)}`} href={manage ? "/admin/pagamentos/?status=paid" : undefined} />
+        <Stat label="Recebido líquido no mês" value={formatMoney(data.received_this_month)} hint={`No ano: ${formatMoney(data.received_this_year)} · Estornos no mês: ${formatMoney(data.refunded_this_month ?? 0)}`} href={manage ? "/admin/pagamentos/?status=paid" : undefined} />
         <Stat label="Em atraso" value={formatMoney(data.overdue_total)} hint={`${data.overdue.length} pagamento(s) pendente(s) vencido(s)`} />
         <Stat label="Avulsos no mês" value={formatMoney(data.one_time_this_month)} hint="Contratos avulsos iniciados no mês" />
       </div>
@@ -108,6 +109,7 @@ export function FinanceScreen() {
           ) : <EmptyState title="Nenhum espaço publicitário ativo cadastrado." />}
         </Card>
       </div>
+      {can("finance.manage") ? <FinanceControls payments={data.recent_payments.filter((item) => item.status === "paid")} onSaved={reload} /> : null}
       <Card title="Histórico financeiro recente" actions={csvButton("historico-financeiro", data.recent_payments, [{ key: "date", label: "Data" }, { key: "advertiser", label: "Anunciante" }, { key: "amount", label: "Valor" }, { key: "status", label: "Situação" }, { key: "method", label: "Forma" }])}>
         {data.recent_payments.length ? (
           <table className="ga-table is-compact">
@@ -180,7 +182,7 @@ export function ContractExtras({ id }: { id: string }) {
                 );
               })}</tbody>
             </table>
-            <p className="ga-muted">Total recebido: {formatMoney(total)}</p>
+            <p className="ga-muted">Total bruto das baixas: {formatMoney(total)}</p>
           </>
         ) : <EmptyState title="Nenhum pagamento lançado." />}
       </Card>

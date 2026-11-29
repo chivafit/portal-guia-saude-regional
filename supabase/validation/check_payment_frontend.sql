@@ -12,6 +12,38 @@ begin
     raise exception 'A migration 20261130112000 precisa constar no ledger.';
   end if;
 
+  if not exists (
+    select 1 from supabase_migrations.schema_migrations where version = '20261130113000'
+  ) then
+    raise exception 'A migration 20261130113000 precisa constar no ledger.';
+  end if;
+
+  if obj_description(to_regprocedure('authz.guard_payment_duplicate()'), 'pg_proc')
+       is distinct from 'guia.payment_duplicate_review.20261130113000.active'
+    or to_regclass('public.commercial_payments_bank_reference') is null
+    or not exists (
+      select 1 from pg_trigger
+      where tgrelid = 'public.commercial_payments'::regclass
+        and tgname = 'payment_duplicate_review' and tgenabled = 'O'
+    ) then
+    raise exception 'A tabela de pagamentos precisa da proteção híbrida e da unicidade bancária.';
+  end if;
+
+  if not exists (
+    select 1 from supabase_migrations.schema_migrations where version = '20261130114000'
+  ) then
+    raise exception 'A migration 20261130114000 precisa constar no ledger.';
+  end if;
+
+  if to_regprocedure('public.commercial_create_payment_refund(uuid,uuid,numeric,date,text)') is null
+    or not has_function_privilege('authenticated',
+      to_regprocedure('public.commercial_create_payment_refund(uuid,uuid,numeric,date,text)'), 'EXECUTE')
+    or has_function_privilege('anon',
+      to_regprocedure('public.commercial_create_payment_refund(uuid,uuid,numeric,date,text)'), 'EXECUTE')
+    or to_regclass('public.finance_payment_duplicate_reviews') is null then
+    raise exception 'O schema de estornos e revisão financeira precisa estar ativo.';
+  end if;
+
   if payment_rpc is null then
     raise exception 'A RPC commercial_create_payment(uuid,jsonb) precisa existir.';
   end if;

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowUp, Download, ExternalLink, Plus, Save, Search } from "lucide-react";
+import { clearPaymentAttempt, paymentAttemptId } from "@/lib/admin/payment-attempt";
 import { getSupabase } from "@/lib/supabase/client";
 import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, formatMoney, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
 import { htmlToText, sanitizeHtml, textToHtml } from "@/lib/admin/sanitize";
@@ -339,7 +340,8 @@ const TRANSITIONS: { from: EditorialStatus[]; to: EditorialStatus; label: string
 ];
 
 export function ResourceEditor({ resource, id }: { resource: Resource; id: string | null }) {
-  const { can } = useAdmin();
+  const { can, state } = useAdmin();
+  const paymentUserId = state.session?.user.id;
   const router = useRouter();
   const params = useSearchParams();
   const toast = useToast();
@@ -368,19 +370,23 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     return { row, links };
   });
 
-  const pendingPaymentId = useRef<string | null>(null);
-
   const dataKey = data ? `${resource.key}:${String(data.row?.id ?? "new")}:${String(data.row?.updated_at ?? "")}` : "";
   useEffect(() => {
     if (!data || dataKey === loadedKey) return;
     queueMicrotask(() => {
-      if (data.row) pendingPaymentId.current = null;
+      if (resource.key === "commercial_payments" && data.row && paymentUserId) {
+        try {
+          clearPaymentAttempt(sessionStorage, paymentUserId, String(data.row.id));
+        } catch {
+          // Storage may be unavailable in restrictive browser modes.
+        }
+      }
       const initial = initialValues(resource, data.row, data.links, prefill);
       setValues(initial);
       setBaseline(JSON.stringify(initial));
       setLoadedKey(dataKey);
     });
-  }, [data, dataKey, loadedKey, resource, prefill]);
+  }, [data, dataKey, loadedKey, resource, prefill, paymentUserId]);
 
   const row = data?.row ?? null;
   const status = (row?.editorial_status as EditorialStatus | undefined) ?? "draft";
@@ -429,6 +435,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     try {
       const supabase = getSupabase();
       const payload = buildPayload(resource, row, values, canEditField);
+      if (resource.key === "commercial_payments" && row && !values.duplicate_justification) delete payload.duplicate_justification;
       let savedId = id;
       if (row) {
         const { error: updateError } = await supabase.from(resource.table).update(payload).eq("id", id);
@@ -438,9 +445,9 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
         const fixed = Object.fromEntries(resource.fields.filter((field) => field.type === "readonly" && prefill[field.key] !== undefined).map((field) => [field.key, prefill[field.key]]));
         const insertPayload = { ...(resource.defaults ?? {}), ...fixed, ...payload };
         if (resource.key === "commercial_payments") {
-          pendingPaymentId.current ??= crypto.randomUUID();
+          if (!paymentUserId) throw new Error("Entre novamente para lançar o pagamento.");
           const { data: paymentId, error: paymentError } = await supabase.rpc("commercial_create_payment", {
-            p_id: pendingPaymentId.current, p_payment: insertPayload,
+            p_id: paymentAttemptId(sessionStorage, paymentUserId), p_payment: insertPayload,
           });
           if (paymentError) throw paymentError;
           savedId = String(paymentId);
