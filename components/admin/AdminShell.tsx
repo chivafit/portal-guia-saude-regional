@@ -166,10 +166,17 @@ function GlobalSearch({ access }: { access: Access }) {
 function AccountMenu({ state }: { state: AuthState }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
   useEffect(() => {
     if (!open) return;
     const close = (event: MouseEvent | KeyboardEvent) => {
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !ref.current?.contains(event.target as Node)) setOpen(false);
+      if (event instanceof KeyboardEvent) {
+        if (event.key === "Escape") {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      } else if (!ref.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", close);
@@ -182,17 +189,17 @@ function AccountMenu({ state }: { state: AuthState }) {
   const initials = name.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
   return (
     <div className="ga-account" ref={ref}>
-      <button type="button" className="ga-account-button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={menuId} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <span className="ga-avatar" aria-hidden="true">{initials || "GS"}</span>
         <span className="ga-account-name">{name}</span>
       </button>
       {open ? (
-        <div className="ga-account-menu" role="menu">
+        <div id={menuId} className="ga-account-menu" aria-label="Opções da conta">
           <p className="ga-account-roles">{state.access.roles.map((role) => role.label).join(" · ")}</p>
           {state.access.aal !== "aal2" ? <p className="ga-account-warning">Verificação em duas etapas não ativa nesta sessão.</p> : null}
-          <Link role="menuitem" href="/minha-conta/"><UserRound size={16} aria-hidden="true" />Minha conta</Link>
-          <Link role="menuitem" href="/"><BookOpen size={16} aria-hidden="true" />Ver o portal</Link>
-          <button role="menuitem" type="button" onClick={() => signOut()}><LogOut size={16} aria-hidden="true" />Sair</button>
+          <Link href="/minha-conta/" onClick={() => setOpen(false)}><UserRound size={16} aria-hidden="true" />Minha conta</Link>
+          <Link href="/" onClick={() => setOpen(false)}><BookOpen size={16} aria-hidden="true" />Ver o portal</Link>
+          <button type="button" onClick={() => { setOpen(false); void signOut(); }}><LogOut size={16} aria-hidden="true" />Sair</button>
         </div>
       ) : null}
     </div>
