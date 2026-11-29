@@ -2,6 +2,7 @@ import { resolveProfessionalImage } from "./avatars";
 import { directoryAuditOrganizations } from "./data/directory-audit-organizations";
 import { rehabilitationOrganizations } from "./data/rehabilitation-organizations";
 import youtubeEpisodes from "./data/podcast-youtube.json";
+import { sourceArticles, sourceMagazines, sourceOrganizations, sourcePodcasts, sourceProfessionals } from "./source";
 
 export type ProfessionalLocation = {
   name: string;
@@ -593,7 +594,7 @@ const professionalPublicationDefaults: Pick<Professional, "publicationStatus" | 
   commercialStatus: "organic",
 };
 
-export const professionals: Professional[] = [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
+export const professionals: Professional[] = sourceProfessionals ?? [...baseProfessionals, ...supplementalProfessionals, ...piumhiImportedProfessionals]
   .filter(notDemo)
   .map((professional) => ({
     ...professional,
@@ -782,7 +783,7 @@ function mapSearchUrl(organization: Organization) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export const organizations: Organization[] = [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
+export const organizations: Organization[] = sourceOrganizations ?? [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
   .filter((org) => Boolean(publishedOrganizationConfig[org.slug]))
   .map((org) => ({
     ...org,
@@ -823,7 +824,7 @@ export type Article = {
 // Matérias editoriais do Guia Saúde. Boa parte nasce das conversas do podcast
 // Conexão Saúde (Rede Megga / Revista Guia Saúde), com os mesmos especialistas
 // da região — conteúdo informativo, sem substituir avaliação profissional.
-export const articles: Article[] = [
+const staticArticles: Article[] = [
   {
     slug: "radiologia-odontologica-diagnostico",
     category: "Saúde bucal",
@@ -1074,7 +1075,7 @@ const youtubePodcasts: PodcastEpisode[] = (youtubeEpisodes as { videoId: string;
   }));
 
 /** Todos os episódios, do mais recente para o mais antigo. */
-export const podcasts: PodcastEpisode[] = [...editorialPodcasts, ...youtubePodcasts]
+export const podcasts: PodcastEpisode[] = sourcePodcasts ?? [...editorialPodcasts, ...youtubePodcasts]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 
@@ -1120,7 +1121,7 @@ export function articleImage(article: Article): string | undefined {
   return ARTICLE_IMAGE_SLUGS.has(article.slug) ? `/materias/${article.slug}.jpg` : undefined;
 }
 
-export const magazineEditions: MagazineEdition[] = [
+const staticMagazineEditions: MagazineEdition[] = [
   {
     slug: "14a-edicao",
     number: "14ª",
@@ -1251,3 +1252,8 @@ export const magazineEditions: MagazineEdition[] = [
     flipbook: { dir: "/revista/flip-2013", pages: 62 },
   },
 ];
+
+
+// Etapa 10: no build sombra (modo "snapshot") estes dados vêm da projeção pública do Supabase.
+export const articles: Article[] = sourceArticles ?? staticArticles;
+export const magazineEditions: MagazineEdition[] = sourceMagazines ?? staticMagazineEditions;

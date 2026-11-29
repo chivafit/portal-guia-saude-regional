@@ -1,5 +1,7 @@
+import { sourceEditorialHighlights } from "./source";
+
 /** Curadoria explícita e independente dos Profissionais em Destaque. */
-export const featuredProfessionalSlugs = new Set<string>([
+const staticFeaturedProfessionalSlugs = new Set<string>([
   "gabriela-araujo-fisioterapia-pelvica-piumhi",
   "patricia-terra-odontologia-piumhi",
   "dra-simone-mota-bonisson-endocrinologia-piumhi",
@@ -23,6 +25,9 @@ export const featuredProfessionalSlugs = new Set<string>([
   "jaine-reis-psicologia-piumhi",
   "dra-raiza-luna-peixoto-anestesiologia-piumhi",
 ]);
+
+/** No build sombra, os destaques editoriais vêm do banco (featured_kind = editorial). */
+export const featuredProfessionalSlugs = sourceEditorialHighlights ?? staticFeaturedProfessionalSlugs;
 
 export function isFeaturedProfessional(slug: string): boolean {
   return featuredProfessionalSlugs.has(slug);
