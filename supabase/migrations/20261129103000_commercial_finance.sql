@@ -360,3 +360,27 @@ end $$;
 revoke all on function authz.contract_title() from public, anon, authenticated;
 drop trigger if exists contract_title on public.commercial_contracts;
 create trigger contract_title before insert or update on public.commercial_contracts for each row execute function authz.contract_title();
+
+-- Reduzir a capacidade de um espaço não pode deixar reservas existentes acima do limite.
+create or replace function authz.ad_inventory_capacity_guard()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare
+  peak integer;
+begin
+  if new.capacity >= old.capacity then return new; end if;
+  -- Serializa com ad_capacity_guard (que bloqueia a mesma linha do inventário).
+  perform 1 from public.ad_inventory where id = new.id for update;
+  select coalesce(max(day_total), 0) into peak from (
+    select d::date, sum(b.quantity) as day_total
+    from public.ad_bookings b
+    cross join lateral generate_series(greatest(b.starts_on, current_date), b.ends_on, interval '1 day') d
+    where b.inventory_id = new.id and b.status in ('reserved', 'active') and b.ends_on >= current_date
+    group by d::date) s;
+  if peak > new.capacity then
+    raise exception 'Capacidade menor que as reservas existentes: % unidade(s) já reservadas no mesmo período', peak using errcode = '23514';
+  end if;
+  return new;
+end $$;
+revoke all on function authz.ad_inventory_capacity_guard() from public, anon, authenticated;
+drop trigger if exists ad_inventory_capacity_guard on public.ad_inventory;
+create trigger ad_inventory_capacity_guard before update of capacity on public.ad_inventory for each row execute function authz.ad_inventory_capacity_guard();

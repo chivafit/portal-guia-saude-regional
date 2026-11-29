@@ -116,11 +116,13 @@ export function FinanceScreen() {
   );
 }
 
-function addPeriod(date: string, cycle: string): string {
-  const base = new Date(`${date}T12:00:00Z`);
-  if (cycle === "yearly") base.setUTCFullYear(base.getUTCFullYear() + 1);
-  else base.setUTCMonth(base.getUTCMonth() + 1);
-  return base.toISOString().slice(0, 10);
+/** Próximo vencimento (+1 mês ou +1 ano), limitado ao último dia do mês de destino (31/01 → 28/02; 29/02 → 28/02). */
+export function addPeriod(date: string, cycle: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  const targetYear = cycle === "yearly" ? year + 1 : month === 12 ? year + 1 : year;
+  const targetMonth = cycle === "yearly" ? month : month === 12 ? 1 : month + 1;
+  const lastDay = new Date(Date.UTC(targetYear, targetMonth, 0)).getUTCDate();
+  return `${targetYear}-${String(targetMonth).padStart(2, "0")}-${String(Math.min(day, lastDay)).padStart(2, "0")}`;
 }
 
 function shiftDays(date: string, days: number): string {

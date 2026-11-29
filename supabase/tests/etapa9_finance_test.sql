@@ -119,6 +119,8 @@ begin
   perform pg_temp.chk('arte sem https recusada', pg_temp.cl(co), format('insert into public.ad_bookings (inventory_id, advertiser_id, starts_on, ends_on, creative_url) values (%L, %L, current_date + 50, current_date + 51, ''http://x.com/a.png'')', inv, adv), 'erro');
   perform pg_temp.chk('canal inválido recusado', pg_temp.cl(co), 'insert into public.ad_inventory (name, channel) values (''X espaço'', ''tv'')', 'erro');
   perform pg_temp.chk('ocupação do dia no resumo', pg_temp.cl(co), format('select 1 from jsonb_array_elements(public.admin_finance_summary() -> ''inventory'') e where e ->> ''id'' = %L and (e ->> ''in_use_today'')::int = 2', inv), '1');
+  perform pg_temp.chk('reduzir capacidade abaixo das reservas recusado', pg_temp.cl(co), format('update public.ad_inventory set capacity = 1 where id = %L', inv), 'erro');
+  perform pg_temp.chk('aumentar capacidade aceito', pg_temp.cl(co), format('update public.ad_inventory set capacity = 3 where id = %L', inv), 'ok:1');
   perform pg_temp.chk('editor: não cria espaço publicitário', pg_temp.cl(ed), 'insert into public.ad_inventory (name, channel) values (''X espaço'', ''magazine'')', 'erro');
 
   -- Nada atribuído automaticamente

@@ -103,7 +103,7 @@ O banco recusa `<script>`, `on*=`, `javascript:` e outras marcas perigosas (`art
 - `commercial_contracts`: anunciante, plano, promoção, profissional/estabelecimento beneficiado, ciclo (mensal, anual, avulso), valor acordado, vigência, renovação prevista (só lembrete), situação, contrato de origem (`renewed_from`) e rótulo gerado (`title`). **Não pode ser excluído** (encerra-se ou cancela-se).
 - `commercial_payments`: lançamento manual (vencimento, valor, situação, data do pagamento, forma, referência). “Pago” exige data. **Não pode ser excluído** (cancela-se ou estorna-se). Inadimplência = pendente com vencimento passado.
 - `ad_inventory`: espaços por canal (`portal_banner`, `portal_highlight`, `sponsored_content`, `magazine`, `podcast`, `instagram`, `one_off`) com quantidade simultânea e preço de referência opcional.
-- `ad_bookings`: veiculação por espaço, anunciante e contrato opcional, com período e quantidade. O gatilho `ad_capacity_guard` recusa reservas que ultrapassem a capacidade em qualquer dia do período (reservas canceladas ou finalizadas não contam).
+- `ad_bookings`: veiculação por espaço, anunciante e contrato opcional, com período e quantidade. O gatilho `ad_capacity_guard` recusa reservas que ultrapassem a capacidade em qualquer dia do período (reservas canceladas ou finalizadas não contam). `ad_inventory_capacity_guard` impede reduzir a capacidade de um espaço abaixo das reservas vigentes.
 - `admin_finance_summary()`: MRR (mensais + anuais ÷ 12 dos contratos vigentes), ARR (MRR × 12), avulsos do mês, recebido no mês e no ano, inadimplência, renovações (−30 a +60 dias), MRR por plano, ocupação do inventário e últimos 20 pagamentos.
 - Novos campos em `advertisers`: responsável, contatos, plano, início e término, destaques contratados e observações internas.
 - `advertiser_professionals` e `advertiser_organizations`: vínculos.
@@ -184,7 +184,7 @@ São as mesmas da etapa 8 (`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PU
 | Conjunto | Resultado |
 |---|---|
 | SQL etapa 9 (`supabase/tests/etapa9_admin_test.sql`, transação revertida) | 47/47 |
-| SQL financeiro (`supabase/tests/etapa9_finance_test.sql`, transação revertida) | 43/43 |
+| SQL financeiro (`supabase/tests/etapa9_finance_test.sql`, transação revertida) | 45/45 |
 | SQL etapa 8 (RBAC/RLS, reexecutado) | 88/88 |
 | Ponta a ponta no navegador (`tests/e2e/admin-e2e.mjs`, Playwright + Supabase real) | 65/65 |
 | Unidades (`npm run test:auth`: sanitização/XSS, CSV, slugs, datas + autenticação) | 15/15 |
