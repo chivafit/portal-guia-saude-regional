@@ -9011,3 +9011,9 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-rte-area,.ga-app .ga-rte-preview { padding:14px; }
   .ga-app .ga-rte-toolbar button { min-width:44px; min-height:44px; }
 }
+
+/* Etapa 11.6 — indicadores financeiros e ocupação publicitária. */
+.ga-app .ga-occupancy { display:flex; align-items:center; gap:8px; margin-top:6px; }
+.ga-app .ga-occupancy progress { width:100%; min-width:48px; max-width:120px; height:8px; accent-color:var(--ga-blue); }
+.ga-app .ga-occupancy small { color:var(--ga-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ga-app .ga-table.is-compact td { font-variant-numeric:tabular-nums; }
