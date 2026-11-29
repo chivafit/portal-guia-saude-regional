@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { promisify } from "node:util";
 
 const auth = "http://127.0.0.1:58775";
 const rest = "http://127.0.0.1:58776";
@@ -31,6 +35,19 @@ const cases = {
   magazines: { title: "Revista sintética", edition: 99991, year: 2099 },
   podcasts: { title: "Episódio sintético", guest: "Convidado fictício", media_url: "https://www.youtube.com/watch?v=00000000000" },
 };
+async function captured(table, slug) {
+  const folder = await mkdtemp(join(tmpdir(), "guia-catalogo-teste-"));
+  try {
+    const file = join(folder, "snapshot.json");
+    await promisify(execFile)(process.execPath, [
+      new URL("./capture-public-catalog.mjs", import.meta.url).pathname, file,
+    ], { env: { ...process.env, CATALOG_REST_URL: rest, CATALOG_PUBLISHABLE_KEY: "" } });
+    const snapshot = JSON.parse(await readFile(file, "utf8"));
+    return snapshot[table].some(row => row.slug === slug);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+}
 const outcomes = [];
 for (const [table, fields] of Object.entries(cases)) {
   const slug = `homologacao-${table}-${randomUUID()}`;
@@ -53,9 +70,11 @@ for (const [table, fields] of Object.entries(cases)) {
     await transition("approved");
     await transition("published");
     assert.deepEqual(await request(rest, projection), { status: 200, data: [{ slug }] });
+    assert.equal(await captured(table, slug), true);
     await transition("approved");
     await absent();
-    outcomes.push({ table, draft: true, review: true, published: true, unpublished: true, commercialDenied: true });
+    assert.equal(await captured(table, slug), false);
+    outcomes.push({ table, draft: true, review: true, published: true, unpublished: true, commercialDenied: true, snapshotUpdated: true });
   } finally {
     await transition("archived");
     await absent();
