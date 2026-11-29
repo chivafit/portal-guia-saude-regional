@@ -8966,3 +8966,20 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-modal-head,.ga-app .ga-modal-body,.ga-app .ga-modal-foot { padding:12px; }
   .ga-app .ga-tabs { max-width:100%; }
 }
+
+/* Etapa 11.3 — resumo e filtros das listagens compartilhadas. */
+.ga-app .ga-list-summary {
+  min-height:1.5rem;
+  margin:0 0 10px;
+  color:var(--ga-muted);
+  font-size:.8125rem;
+  font-variant-numeric:tabular-nums;
+}
+.ga-app .ga-toolbar { align-items:flex-end; gap:12px; }
+.ga-app .ga-table-wrap { border-radius:8px; }
+.ga-app .ga-row-link { text-underline-offset:3px; }
+.ga-app .ga-row-link:hover { text-decoration:underline; }
+@media (max-width:640px) {
+  .ga-app .ga-toolbar { gap:8px; }
+  .ga-app .ga-toolbar .ga-button { flex:0 1 auto; }
+}
