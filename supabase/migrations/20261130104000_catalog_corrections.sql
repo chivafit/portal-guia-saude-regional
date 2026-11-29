@@ -1,10 +1,11 @@
 -- Etapa 10 — Correções cadastrais aprovadas pelo responsável em 2026-11-29
 -- (docs/etapa10/correcoes-cadastrais.md, itens 1 a 4). Só dados e projeção pública;
--- não publica nenhum registro. Reversão: supabase/rollback/20261130103000_catalog_corrections.sql.
+-- não publica nenhum registro. Reversão: supabase/rollback/20261130104000_catalog_corrections.sql.
 --
 -- Cuidados:
---  - authz.public_json_sync reescreve public_episode.imageUrl a partir de cover_url em todo
---    UPDATE de podcast. Por isso a capa horizontal vai para a chave nova public_episode.coverUrl,
+--  - Depende de 20261130103000_scope_public_json_sync (Codex). Mesmo com o gatilho limitado,
+--    authz.public_json_sync reescreve public_episode.imageUrl a partir de cover_url sempre que
+--    public_episode muda. Por isso a capa horizontal vai para a chave nova public_episode.coverUrl,
 --    e cover_url/imageUrl ficam como estão (idênticos ao catálogo e ao app).
 --  - public_data é coluna gerada e só é recalculada quando a linha é atualizada. Só as linhas
 --    atualizadas aqui ganham as chaves novas; nenhuma outra linha tem aliases ou coverUrl.

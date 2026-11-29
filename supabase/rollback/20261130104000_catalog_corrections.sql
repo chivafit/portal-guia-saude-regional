@@ -1,4 +1,4 @@
--- Reverte 20261130103000: remove a ordem, o apelido, o site e as capas horizontais,
+-- Reverte 20261130104000: remove a ordem, o apelido, o site e as capas horizontais,
 -- e volta as projeções públicas ao estado anterior. Não altera o status editorial.
 begin;
 

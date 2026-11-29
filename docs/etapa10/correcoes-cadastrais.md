@@ -1,6 +1,6 @@
 # Etapa 10 — Correções cadastrais
 
-**Itens 1 a 4 aprovados pelo responsável em 2026-11-29.** Estão implementados em `supabase/migrations/20261130103000_catalog_corrections.sql`, com rollback e o teste `npm run test:catalog-corrections`. A migration **ainda não foi aplicada** em produção.
+**Itens 1 a 4 aprovados pelo responsável em 2026-11-29.** Estão implementados em `supabase/migrations/20261130104000_catalog_corrections.sql`, com rollback e o teste `npm run test:catalog-corrections`. A migration **ainda não foi aplicada** em produção.
 
 Levantamento de 2026-11-29, feito só com leitura: a fonte estática (o que o portal exibe hoje) comparada com o banco de produção.
 
@@ -24,7 +24,7 @@ Revisado em 2026-11-29 com comparação campo a campo. A revisão anterior propu
 
 **Proposta aprovada, com um ajuste técnico**
 - A capa horizontal vai para a chave nova `coverUrl` da projeção pública, e não para a coluna `cover_url`.
-- O motivo: o gatilho `authz.public_json_sync` copia `cover_url` para `imageUrl` em toda alteração de podcast. Gravar a capa na coluna mudaria a imagem do catálogo e do app.
+- O motivo: o gatilho `authz.public_json_sync` copia `cover_url` para `imageUrl` sempre que o podcast é reescrito. Isso continua valendo com o gatilho limitado do Codex. Gravar a capa na coluna mudaria a imagem do catálogo e do app.
 - O resultado é o aprovado: a capa fica no banco, e `imageUrl` e `cover_url` ficam como estão.
 
 Os outros 9 episódios não mudam: 5 miniaturas do YouTube e 3 capas próprias já coincidem, e `neurologia-marcio-jr` não tem imagem nem no site.
