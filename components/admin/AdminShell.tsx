@@ -96,23 +96,23 @@ function GlobalSearch({ access }: { access: Access }) {
     let active = true;
     const timer = setTimeout(async () => {
       try {
-      const supabase = getSupabase();
-      const like = `%${term}%`;
-      const jobs: Promise<Hit[]>[] = [];
-      if (access.permissions.includes("directory.read_private")) {
-        jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
-          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
-        jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
-          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
-      }
-      if (access.permissions.includes("content.manage")) {
-        jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
-          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
-        jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
-          .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
-      }
-      const hits = (await Promise.all(jobs)).flat();
-      if (active) setResults({ q: term, hits });
+        const supabase = getSupabase();
+        const like = `%${term}%`;
+        const jobs: Promise<Hit[]>[] = [];
+        if (access.permissions.includes("directory.read_private")) {
+          jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
+          jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
+        }
+        if (access.permissions.includes("content.manage")) {
+          jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
+          jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
+            .then(({ data, error }) => error ? Promise.reject(error) : (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
+        }
+        const hits = (await Promise.all(jobs)).flat();
+        if (active) setResults({ q: term, hits });
       } catch {
         if (active) setResults({ q: term, hits: [], error: true });
       }
@@ -189,7 +189,7 @@ function AccountMenu({ state }: { state: AuthState }) {
   const initials = name.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
   return (
     <div className="ga-account" ref={ref}>
-      <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={menuId} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={open ? menuId : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <span className="ga-avatar" aria-hidden="true">{initials || "GS"}</span>
         <span className="ga-account-name">{name}</span>
       </button>
@@ -219,7 +219,8 @@ function Shell({ state, children }: { state: AuthState; children: ReactNode }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        closeMobile();
+        setMobileOpen(false);
+        mobileTriggerRef.current?.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown);
