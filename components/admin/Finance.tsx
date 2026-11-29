@@ -38,13 +38,20 @@ export function FinanceScreen() {
     <>
       <PageHeader eyebrow="Comercial" title="Financeiro"
         description="Calculado somente a partir dos contratos e pagamentos registrados no painel. Sem cobrança automática e sem valores estimados."
-        actions={manage ? <>
+        actions={<>
+          <Button onClick={reload} loading={loading}><RotateCw size={16} aria-hidden="true" />Atualizar</Button>
+          {manage ? <>
           <Link className="ga-button is-ghost" href="/admin/pagamentos/?novo=1"><Plus size={16} aria-hidden="true" />Lançar pagamento</Link>
           <Link className="ga-button is-primary" href="/admin/contratos/?novo=1"><Plus size={16} aria-hidden="true" />Novo contrato</Link>
-        </> : null} />
+        </> : null}</>} />
+      <p className="ga-muted" role="status">{loading ? "Atualizando indicadores…" : `Data de referência: ${formatDate(data.today)}`}</p>
+      <h2 className="ga-subtitle">Receita recorrente</h2>
       <div className="ga-stats">
         <Stat label="Receita recorrente mensal (MRR)" value={formatMoney(data.mrr)} hint={`${data.active_contracts} contrato(s) vigente(s)`} href={manage ? "/admin/contratos/" : undefined} />
         <Stat label="Receita recorrente anual (ARR)" value={formatMoney(data.arr)} hint="MRR × 12" />
+      </div>
+      <h2 className="ga-subtitle">Recebimentos e pendências</h2>
+      <div className="ga-stats">
         <Stat label="Recebido no mês" value={formatMoney(data.received_this_month)} hint={`No ano: ${formatMoney(data.received_this_year)}`} href={manage ? "/admin/pagamentos/?status=paid" : undefined} />
         <Stat label="Em atraso" value={formatMoney(data.overdue_total)} hint={`${data.overdue.length} pagamento(s) pendente(s) vencido(s)`} />
         <Stat label="Avulsos no mês" value={formatMoney(data.one_time_this_month)} hint="Contratos avulsos iniciados no mês" />
@@ -95,7 +102,7 @@ export function FinanceScreen() {
               <tbody>{data.inventory.map((item) => (
                 <tr key={item.id}><td>{manage ? <Link href={`/admin/veiculacoes/?inventory_id=${item.id}`}>{item.name}</Link> : item.name}</td>
                   <td>{label(AD_CHANNEL, item.channel)}</td>
-                  <td><Badge tone={item.in_use_today >= item.capacity ? "warn" : "ok"}>{item.in_use_today} de {item.capacity}</Badge></td></tr>
+                  <td><Badge tone={item.in_use_today >= item.capacity ? "warn" : "ok"}>{item.in_use_today} de {item.capacity}</Badge>{item.capacity > 0 ? <div className="ga-occupancy"><progress max={item.capacity} value={Math.max(0, Math.min(item.in_use_today, item.capacity))} aria-label={`Ocupação de ${item.name}`} /><small>{Math.round(item.in_use_today / item.capacity * 100)}%</small></div> : null}</td></tr>
               ))}</tbody>
             </table>
           ) : <EmptyState title="Nenhum espaço publicitário ativo cadastrado." />}
