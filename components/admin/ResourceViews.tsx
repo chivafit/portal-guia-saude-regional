@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowUp, Download, ExternalLink, Plus, Save, Search } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, formatMoney, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
@@ -368,10 +368,13 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     return { row, links };
   });
 
+  const pendingPaymentId = useRef<string | null>(null);
+
   const dataKey = data ? `${resource.key}:${String(data.row?.id ?? "new")}:${String(data.row?.updated_at ?? "")}` : "";
   useEffect(() => {
     if (!data || dataKey === loadedKey) return;
     queueMicrotask(() => {
+      if (data.row) pendingPaymentId.current = null;
       const initial = initialValues(resource, data.row, data.links, prefill);
       setValues(initial);
       setBaseline(JSON.stringify(initial));
@@ -433,9 +436,19 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
       } else {
         // Campos somente leitura pré-preenchidos (ex.: contrato de origem de uma renovação).
         const fixed = Object.fromEntries(resource.fields.filter((field) => field.type === "readonly" && prefill[field.key] !== undefined).map((field) => [field.key, prefill[field.key]]));
-        const { data: created, error: insertError } = await supabase.from(resource.table).insert({ ...(resource.defaults ?? {}), ...fixed, ...payload }).select("id").single();
-        if (insertError) throw insertError;
-        savedId = String((created as Row).id);
+        const insertPayload = { ...(resource.defaults ?? {}), ...fixed, ...payload };
+        if (resource.key === "commercial_payments") {
+          pendingPaymentId.current ??= crypto.randomUUID();
+          const { data: paymentId, error: paymentError } = await supabase.rpc("commercial_create_payment", {
+            p_id: pendingPaymentId.current, p_payment: insertPayload,
+          });
+          if (paymentError) throw paymentError;
+          savedId = String(paymentId);
+        } else {
+          const { data: created, error: insertError } = await supabase.from(resource.table).insert(insertPayload).select("id").single();
+          if (insertError) throw insertError;
+          savedId = String((created as Row).id);
+        }
         createdId = savedId;
       }
       for (const field of resource.fields.filter((item) => item.type === "m2m" && item.join && canEditField(item))) {
