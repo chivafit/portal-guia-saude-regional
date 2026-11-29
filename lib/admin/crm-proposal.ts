@@ -1,6 +1,11 @@
 export type Proposal = { customer:string; plan:string; amountCents:number; billing:string; validity:string; benefits:string; terms:string };
+function validDate(value:string) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const date=new Date(value+"T00:00:00Z");
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+}
 export function validateProposal(p:Proposal) {
-  return Boolean(p.customer.trim() && p.plan.trim() && Number.isSafeInteger(p.amountCents) && p.amountCents>=0 && ["Mensal","Anual","Avulso"].includes(p.billing) && /^\d{4}-\d{2}-\d{2}$/.test(p.validity) && p.benefits.trim());
+  return Boolean(p.customer.trim() && p.plan.trim() && Number.isSafeInteger(p.amountCents) && p.amountCents>=0 && p.amountCents<=2147483647 && ["Mensal","Anual","Avulso"].includes(p.billing) && validDate(p.validity) && p.benefits.trim() && p.customer.trim().length<=160 && p.plan.trim().length<=100 && p.benefits.length<=4000 && p.terms.length<=2000);
 }
 const escapeHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]??c));
 export function proposalHtml(p:Proposal) {
