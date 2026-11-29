@@ -1,0 +1,14 @@
+.ga-app .ga-crm-create,.ga-app .ga-crm-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end;margin:16px 0}
+.ga-app .ga-crm-create label,.ga-app .ga-crm-edit label,.ga-app .ga-crm-card label{display:grid;gap:6px;font-size:13px;font-weight:500}
+.ga-app .ga-crm-create :is(input,textarea),.ga-app .ga-crm-edit :is(input,select),.ga-app .ga-crm-card select{width:100%;min-width:0;min-height:40px;border:1px solid #e0e5ec;border-radius:6px;padding:8px;background:#fff;color:#192b45}
+.ga-app .ga-crm-board{display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:12px;overflow-x:auto;padding:8px 0 16px;scroll-snap-type:x proximity}
+.ga-app .ga-crm-lane{background:#f6f8fb;border:1px solid #e0e5ec;border-radius:8px;padding:12px;scroll-snap-align:start;min-width:0}
+.ga-app .ga-crm-lane h3{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;margin:0 0 12px;color:#192b45}
+.ga-app .ga-crm-lane h3 span{font-variant-numeric:tabular-nums;color:#475569;background:#e0e5ec;border-radius:12px;padding:2px 8px}
+.ga-app .ga-crm-card{background:#fff;border:1px solid #e0e5ec;border-radius:8px;padding:12px;margin-bottom:8px;display:grid;gap:8px;overflow-wrap:anywhere}
+.ga-app .ga-crm-card p{margin:0;font-size:13px;color:#475569}
+.ga-app .ga-crm-card strong{font-size:14px;color:#192b45}
+.ga-app .ga-crm-empty{font-size:12px;color:#475569;padding:12px 0}
+.ga-app .ga-crm-detail{border-top:1px solid #e0e5ec;margin-top:16px;padding-top:20px}
+.ga-app .ga-crm-board:focus-visible{outline:2px solid #315bc2;outline-offset:2px}
+@media(max-width:600px){.ga-app .ga-crm-board{grid-template-columns:repeat(6,minmax(240px,80%))}.ga-app .ga-crm-card button,.ga-app .ga-crm-create button,.ga-app .ga-crm-edit button{min-height:44px}}
