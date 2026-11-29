@@ -31,7 +31,7 @@ function NamedList({ items, base, empty }: { items: Named[]; base: string; empty
 }
 
 export function DashboardScreen() {
-  const { access, can } = useAdmin();
+  const { can } = useAdmin();
   const { data, error, loading, reload } = useQuery("dashboard", async () => must<Dashboard>(await getSupabase().rpc("admin_dashboard")));
   if (loading && !data) return <><PageHeader title="Dashboard" /><Skeleton rows={10} /></>;
   if (error) return <><PageHeader title="Dashboard" /><ErrorState message={error} onRetry={reload} /></>;
@@ -41,7 +41,7 @@ export function DashboardScreen() {
   const r = data?.requests;
   return (
     <>
-      <PageHeader eyebrow="Visão geral" title={`Olá${access.full_name ? `, ${access.full_name.split(" ")[0]}` : ""}`}
+      <PageHeader eyebrow="Visão geral" title="Dashboard"
         description="Indicadores calculados agora a partir do banco de dados. O site público ainda exibe o conteúdo atual até a integração da etapa 10."
         actions={<>
           {can("directory.manage") ? <Link className="ga-button is-primary" href="/admin/profissionais/?novo=1"><Plus size={16} aria-hidden="true" />Novo profissional</Link> : null}
@@ -49,7 +49,7 @@ export function DashboardScreen() {
         </>} />
       {d ? <section aria-label="Diretório e qualidade">
         <h2 className="ga-subtitle">Diretório e qualidade</h2>
-        <div className="ga-stats">
+        <div className="ga-stats ga-stats-five">
           <Stat label="Profissionais" value={d.professionals} hint={`${d.professionals_published} prontos para o portal`} href="/admin/profissionais/" />
           <Stat label="Profissionais em revisão" value={d.professionals_in_review} hint="Em revisão ou aprovados" />
           <Stat label="Estabelecimentos" value={d.organizations} hint={`${d.organizations_published} prontos para o portal`} href="/admin/estabelecimentos/" />
@@ -59,7 +59,7 @@ export function DashboardScreen() {
       </section> : null}
       {c ? <section aria-label="Conteúdo editorial">
         <h2 className="ga-subtitle">Conteúdo editorial</h2>
-        <div className="ga-stats">
+        <div className="ga-stats ga-stats-three">
           <Stat label="Matérias prontas" value={c.articles_published} hint={`${c.articles} cadastradas · ${c.articles_in_review} em revisão`} href="/admin/materias/" />
           <Stat label="Revistas" value={c.magazines} href="/admin/revistas/" />
           <Stat label="Podcasts prontos" value={c.podcasts_published} hint={`${c.podcasts} episódios cadastrados`} href="/admin/podcasts/" />
@@ -67,7 +67,7 @@ export function DashboardScreen() {
       </section> : null}
       {m || r ? <section aria-label="Comercial e solicitações">
         <h2 className="ga-subtitle">Comercial e solicitações</h2>
-        <div className="ga-stats">
+        <div className="ga-stats ga-stats-two">
         {m ? <Stat label="Anunciantes ativos" value={m.advertisers_active} hint={`${m.commercial_highlights} destaque(s) comercial(is) · ${m.editorial_highlights} editoriais`} href={can("commercial.manage") ? "/admin/anunciantes/" : undefined} /> : null}
         {r ? <Stat label="Solicitações pendentes" value={r.pending} href="/admin/solicitacoes/" /> : null}
         </div>
