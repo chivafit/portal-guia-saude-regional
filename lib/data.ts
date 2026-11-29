@@ -1,3 +1,4 @@
+import { applyEditorialOrder, applyOrganizationDates } from "./public-editorial-metadata";
 import { resolveProfessionalImage } from "./avatars";
 import { directoryAuditOrganizations } from "./data/directory-audit-organizations";
 import { rehabilitationOrganizations } from "./data/rehabilitation-organizations";
@@ -782,7 +783,7 @@ function mapSearchUrl(organization: Organization) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export const organizations: Organization[] = [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
+const staticOrganizations: Organization[] = [...piumhiImportedOrganizations.filter((item) => !rehabilitationOrganizations.some((entry) => entry.slug === item.slug)), ...vettedLocalOrganizations, ...rehabilitationOrganizations, ...directoryAuditOrganizations]
   .filter((org) => Boolean(publishedOrganizationConfig[org.slug]))
   .map((org) => ({
     ...org,
@@ -794,6 +795,7 @@ export const organizations: Organization[] = [...piumhiImportedOrganizations.fil
     mapUrl: org.mapUrl ?? mapSearchUrl(org),
   }))
   .sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+export const organizations = applyOrganizationDates(staticOrganizations);
 
 export { cityNames as cities, cityDetails } from "./cities";
 export const professions = ["Médico", "Dentista", "Psicólogo", "Fisioterapeuta", "Nutricionista", "Fonoaudiólogo", "Enfermeiro", "Farmacêutico", "Educador físico", "Terapeuta Ocupacional", "Psicanalista", "Tecnólogo em radiologia"];
@@ -823,7 +825,7 @@ export type Article = {
 // Matérias editoriais do Guia Saúde. Boa parte nasce das conversas do podcast
 // Conexão Saúde (Rede Megga / Revista Guia Saúde), com os mesmos especialistas
 // da região — conteúdo informativo, sem substituir avaliação profissional.
-export const articles: Article[] = [
+const staticArticles: Article[] = [
   {
     slug: "radiologia-odontologica-diagnostico",
     category: "Saúde bucal",
@@ -1012,6 +1014,7 @@ export const articles: Article[] = [
     ],
   },
 ];
+export const articles = applyEditorialOrder(staticArticles, "articles");
 
 // Episódios reais do podcast Conexão Saúde (Revista Guia Saúde / Rede Megga),
 // coletados do Instagram @saudeguia (25/07/2026). Terças, 19h, ao vivo na Rede
@@ -1120,7 +1123,7 @@ export function articleImage(article: Article): string | undefined {
   return ARTICLE_IMAGE_SLUGS.has(article.slug) ? `/materias/${article.slug}.jpg` : undefined;
 }
 
-export const magazineEditions: MagazineEdition[] = [
+const staticMagazineEditions: MagazineEdition[] = [
   {
     slug: "14a-edicao",
     number: "14ª",
@@ -1251,3 +1254,5 @@ export const magazineEditions: MagazineEdition[] = [
     flipbook: { dir: "/revista/flip-2013", pages: 62 },
   },
 ];
+
+export const magazineEditions = applyEditorialOrder(staticMagazineEditions, "magazines");
