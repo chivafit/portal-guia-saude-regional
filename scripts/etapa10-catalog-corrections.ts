@@ -1,4 +1,4 @@
-// Etapa 10 — testa a migration 20261130103000 (correções cadastrais) em Postgres embarcado,
+// Etapa 10 — testa a migration 20261130104000 (correções cadastrais) em Postgres embarcado,
 // com os perfis e episódios exportados pelo próprio portal (out/app-data) e as funções
 // e gatilhos reais de produção. Requer um build antes (npm run build:pages ou npm test).
 import assert from "node:assert/strict";
@@ -83,10 +83,20 @@ try {
       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
       [e.slug, e.topic, e.guest || null, e.topic, e.duration || null, e.episodeUrl || null, e.imageUrl || null, e.publishedAt || null, e]);
   }
+  // Gatilhos como em produção hoje; depois, a limitação do Codex (20261130103000).
   for (const triggerTable of ["professionals", "podcasts"]) {
     await db.exec(`create trigger editorial_sync before insert or update on public.${triggerTable} for each row execute function authz.editorial_sync();
       create trigger public_json_sync before insert or update on public.${triggerTable} for each row execute function authz.public_json_sync();`);
   }
+  // A migration do Codex também recria os gatilhos de organizations, articles e magazines: tabelas mínimas bastam.
+  await db.exec(`create table public.organizations (id uuid primary key default gen_random_uuid(), public_record jsonb, name text, slug text, category text,
+      phone text, address text, whatsapp text, website text, hours text, summary text, services text[]);
+    create table public.articles (id uuid primary key default gen_random_uuid(), public_article jsonb, title text, slug text, excerpt text, author text, author_role text, category text);
+    create table public.magazines (id uuid primary key default gen_random_uuid(), public_edition jsonb, title text, slug text, description text, year int);
+    create trigger public_json_sync before insert or update on public.organizations for each row execute function authz.public_json_sync();
+    create trigger public_json_sync before insert or update on public.articles for each row execute function authz.public_json_sync();
+    create trigger public_json_sync before insert or update on public.magazines for each row execute function authz.public_json_sync();`);
+  await db.exec(await text("supabase/migrations/20261130103000_scope_public_json_sync.sql"));
   // Linha de base: a projeção do banco é igual ao que o portal exporta.
   const snapshot = async () => ({
     professionals: new Map((await db.query<Row>("select slug, public_data, website from public.professionals")).rows.map((r) => [r.slug, r])),
@@ -94,7 +104,7 @@ try {
   });
   const before = await snapshot();
 
-  await db.exec(await text("supabase/migrations/20261130103000_catalog_corrections.sql"));
+  await db.exec(await text("supabase/migrations/20261130104000_catalog_corrections.sql"));
   const after = await snapshot();
 
   // 1. Capas: 18 episódios ganham coverUrl; imageUrl, cover_url e o resto não mudam.
@@ -132,8 +142,20 @@ try {
   assert.deepEqual(visible, [{ slug: order[0], display_order: 1 }]);
   await db.exec(`reset role; update public.professionals set editorial_status = 'draft' where slug = '${order[0]}'`);
 
+  // Publicação simulada (somente nesta cópia) com o gatilho limitado: a mudança de status não
+  // reescreve a projeção, inclusive no episódio sem imagem (neurologia-marcio-jr).
+  const prePublish = await snapshot();
+  await db.exec("update public.podcasts set editorial_status = 'published'; update public.professionals set editorial_status = 'published'");
+  const published = await snapshot();
+  for (const [slug, row] of published.podcasts) assert.deepEqual(row.public_data, prePublish.podcasts.get(slug)!.public_data, `publicar ${slug}`);
+  for (const [slug, row] of published.professionals) assert.deepEqual(row.public_data, prePublish.professionals.get(slug)!.public_data, `publicar ${slug}`);
+  assert.equal(published.podcasts.get("neurologia-marcio-jr")!.public_data.imageUrl, undefined);
+  await db.exec("set role anon");
+  assert.equal((await db.query("select 1 from public.public_professionals")).rows.length, 150);
+  await db.exec("reset role; update public.podcasts set editorial_status = 'draft'; update public.professionals set editorial_status = 'draft'");
+
   // Reversão: volta à projeção e às colunas originais.
-  await db.exec(await text("supabase/rollback/20261130103000_catalog_corrections.sql"));
+  await db.exec(await text("supabase/rollback/20261130104000_catalog_corrections.sql"));
   const reverted = await snapshot();
   for (const [slug, row] of reverted.podcasts) assert.deepEqual(row.public_data, before.podcasts.get(slug)!.public_data, slug);
   for (const [slug, row] of reverted.professionals) {
@@ -145,7 +167,7 @@ try {
   assert.equal((await db.query("select * from public.public_professionals")).rows.length, 0);
   await db.exec("reset role");
 
-  console.log("Correções cadastrais validadas: 18 capas, apelido, site, ordem 1–150, projeção inalterada fora delas, nada publicado e reversão.");
+  console.log("Correções cadastrais validadas sobre o gatilho limitado do Codex: 18 capas, apelido, site, ordem 1–150, projeção inalterada fora delas, publicação sem reescrita (inclusive neurologia) e reversão.");
 } finally {
   await db.close();
 }
