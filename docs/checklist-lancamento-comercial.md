@@ -12,7 +12,7 @@ Linha de base conferida em 29/11/2026: main `2f207e40c`. O PR #186 incorporou a 
 
 ## Antes da liberação
 
-- [ ] Conciliar a cadeia histórica na cópia isolada. Os arquivos de correções cadastrais e de escopo dos gatilhos compartilham a versão `20261130103000`. Atribuir versões únicas e repetir a homologação da sequência integral.
+- [ ] Conciliar a cadeia histórica na cópia isolada. Os arquivos de correções cadastrais e de escopo dos gatilhos compartilham a versão `20261130103000`. O PR #187 do Claude propõe a renumeração da correção cadastral para `20261130104000`. Após integração, repetir a homologação da sequência integral.
 - [ ] Homologar o CRM com os papéis reais do Supabase, Auth e PostgREST, incluindo acesso anônimo, conta sem papel, editor, comercial e superadmin. Verificar também paginação, datas e os erros apresentados pela interface.
 - [ ] Completar auditoria, estratégia de retenção e anonimização, migration versionada e reversão com preservação dos dados. Exercitar em uma restauração.
 - [ ] Validar oportunidade, revisão arquivada, aceite, geração de contrato em rascunho e pagamento manual, mantendo catálogo e condições aprovados. Testar o limite de 30 vagas Fundadores sob concorrência.
