@@ -8948,3 +8948,21 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
   .ga-app .ga-icon-button { min-width:44px; }
   .ga-app .ga-account-menu { min-width:min(240px,calc(100vw - 24px)); }
 }
+
+/* Etapa 11 — foco visível e controles compartilhados. */
+.ga-app :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid var(--ga-blue);
+  outline-offset:2px;
+}
+.ga-app .ga-table td { overflow-wrap:anywhere; }
+.ga-app .ga-toolbar > * { min-width:0; }
+.ga-app .ga-page-actions { flex-wrap:wrap; }
+.ga-app .ga-modal { border-radius:8px; }
+.ga-app .ga-modal-foot { flex-wrap:wrap; }
+@media (max-width:640px) {
+  .ga-app .ga-table td[data-label]:not([data-label=""])::before {
+    flex-basis:min(110px,35%);
+  }
+  .ga-app .ga-modal-head,.ga-app .ga-modal-body,.ga-app .ga-modal-foot { padding:12px; }
+  .ga-app .ga-tabs { max-width:100%; }
+}
