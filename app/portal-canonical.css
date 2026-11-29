@@ -8894,3 +8894,57 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 .ga-app .ga-page-head h1{letter-spacing:-.01em}
 .ga-app .ga-filter select,.ga-app .ga-filter input{max-width:100%}
 @media (max-width:640px){.ga-app .ga-filter{min-width:0}.ga-app .ga-filter select{width:100%}}
+
+
+/* Etapa 11.1 — tokens e refinamento administrativo; isolado do portal público. */
+.ga-app {
+  --ga-blue:#315bc2; --ga-blue-dark:#27499e; --ga-navy:#192b45;
+  --ga-bg:#f6f8fb; --ga-light:#e7edfa; --ga-muted:#52617a;
+  --ga-line:#e0e5ec; --ga-card:#fff; --ga-radius:8px;
+  --ga-side:240px; font-family:Inter,var(--gs-font-body,system-ui),sans-serif;
+  font-size:.875rem;
+}
+.ga-app.is-collapsed { --ga-side:64px; }
+.ga-app .ga-sidebar { background:var(--ga-bg); color:var(--ga-navy); border-right:1px solid var(--ga-line); }
+.ga-app .ga-sidebar-head { border-bottom:1px solid var(--ga-line); min-height:72px; }
+.ga-app .ga-brand { color:var(--ga-navy); }
+.ga-app .ga-brand-mark { border-radius:8px; }
+.ga-app .ga-brand-text small,.ga-app .ga-nav-title { color:var(--ga-muted); }
+.ga-app .ga-nav a,.ga-app .ga-collapse { color:var(--ga-muted); border-radius:6px; }
+.ga-app .ga-nav a:hover,.ga-app .ga-collapse:hover { background:#e9eef5; color:var(--ga-navy); }
+.ga-app .ga-nav a.is-active { background:var(--ga-light); color:var(--ga-blue-dark); }
+.ga-app .ga-nav a.is-section { color:var(--ga-navy); }
+.ga-app .ga-topbar { background:#fff; min-height:64px; }
+.ga-app .ga-search { border-radius:6px; min-width:0; background:var(--ga-bg); }
+.ga-app .ga-search input { min-width:0; width:100%; }
+.ga-app .ga-main { padding:32px; margin-inline:auto; }
+.ga-app .ga-page-head { margin-bottom:24px; }
+.ga-app .ga-page-head h1 { font-size:1.75rem; font-weight:600; letter-spacing:-.025em; }
+.ga-app .ga-card { padding:20px; box-shadow:0 1px 2px rgba(25,43,69,.035); min-width:0; }
+.ga-app .ga-stat { padding:18px; gap:5px; min-width:0; }
+.ga-app .ga-stat-value { font-size:2rem; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
+.ga-app .ga-button,.ga-app .ga-icon-button,.ga-app .ga-filter select,.ga-app .ga-filter input,.ga-app .ga-filter.is-search { border-radius:6px; }
+.ga-app .ga-table thead th { text-transform:none; letter-spacing:0; background:var(--ga-bg); }
+.ga-app .ga-table tbody tr:hover { background:#f7f9fc; }
+.ga-app .ga-badge { border-radius:4px; }
+.ga-app .ga-account-menu,.ga-app .ga-search-results,.ga-app .ga-toast { border-radius:8px; }
+.ga-app .ga-avatar { background:var(--ga-light); color:var(--ga-blue-dark); }
+.ga-app .ga-pagination { flex-wrap:wrap; }
+.ga-app .ga-page-actions { max-width:100%; }
+@media (max-width:900px) {
+  .ga-app,.ga-app.is-collapsed { --ga-side:min(280px,85vw); }
+  .ga-app .ga-main { padding:16px; }
+  .ga-app .ga-sidebar:not(.is-open) { visibility:hidden; }
+  .ga-app .ga-sidebar.is-open { visibility:visible; }
+  .ga-app .ga-topbar { gap:8px; }
+}
+@media (max-width:640px) {
+  .ga-app .ga-main { padding:14px; }
+  .ga-app .ga-page-head h1 { font-size:1.375rem; }
+  .ga-app .ga-stats { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:8px; }
+  .ga-app .ga-stat,.ga-app .ga-card { padding:14px; }
+  .ga-app .ga-stat-value { font-size:1.625rem; }
+  .ga-app .ga-icon-button,.ga-app .ga-button { min-height:44px; }
+  .ga-app .ga-icon-button { min-width:44px; }
+  .ga-app .ga-account-menu { min-width:min(240px,calc(100vw - 24px)); }
+}
