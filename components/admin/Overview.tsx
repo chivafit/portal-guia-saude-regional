@@ -47,22 +47,31 @@ export function DashboardScreen() {
           {can("directory.manage") ? <Link className="ga-button is-primary" href="/admin/profissionais/?novo=1"><Plus size={16} aria-hidden="true" />Novo profissional</Link> : null}
           {can("content.manage") ? <Link className="ga-button" href="/admin/materias/?novo=1"><Plus size={16} aria-hidden="true" />Nova matéria</Link> : null}
         </>} />
-      <div className="ga-stats">
-        {d ? <>
+      {d ? <section aria-label="Diretório e qualidade">
+        <h2 className="ga-subtitle">Diretório e qualidade</h2>
+        <div className="ga-stats">
           <Stat label="Profissionais" value={d.professionals} hint={`${d.professionals_published} prontos para o portal`} href="/admin/profissionais/" />
           <Stat label="Profissionais em revisão" value={d.professionals_in_review} hint="Em revisão ou aprovados" />
           <Stat label="Estabelecimentos" value={d.organizations} hint={`${d.organizations_published} prontos para o portal`} href="/admin/estabelecimentos/" />
           <Stat label="Especialidades" value={d.specialties} href="/admin/especialidades/" />
           <Stat label="Cadastros sem contato" value={d.incomplete} hint="Sem telefone nem WhatsApp" href="/admin/qualidade/" />
-        </> : null}
-        {c ? <>
+        </div>
+      </section> : null}
+      {c ? <section aria-label="Conteúdo editorial">
+        <h2 className="ga-subtitle">Conteúdo editorial</h2>
+        <div className="ga-stats">
           <Stat label="Matérias prontas" value={c.articles_published} hint={`${c.articles} cadastradas · ${c.articles_in_review} em revisão`} href="/admin/materias/" />
           <Stat label="Revistas" value={c.magazines} href="/admin/revistas/" />
           <Stat label="Podcasts prontos" value={c.podcasts_published} hint={`${c.podcasts} episódios cadastrados`} href="/admin/podcasts/" />
-        </> : null}
+        </div>
+      </section> : null}
+      {m || r ? <section aria-label="Comercial e solicitações">
+        <h2 className="ga-subtitle">Comercial e solicitações</h2>
+        <div className="ga-stats">
         {m ? <Stat label="Anunciantes ativos" value={m.advertisers_active} hint={`${m.commercial_highlights} destaque(s) comercial(is) · ${m.editorial_highlights} editoriais`} href={can("commercial.manage") ? "/admin/anunciantes/" : undefined} /> : null}
         {r ? <Stat label="Solicitações pendentes" value={r.pending} href="/admin/solicitacoes/" /> : null}
-      </div>
+        </div>
+      </section> : null}
       <div className="ga-grid-2">
         {r ? (
           <Card title="Solicitações aguardando análise" actions={<Link href="/admin/solicitacoes/">Ver todas</Link>}>
