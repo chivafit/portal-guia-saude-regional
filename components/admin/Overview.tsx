@@ -40,9 +40,9 @@ export function DashboardScreen() {
   const m = data?.commercial;
   const r = data?.requests;
   return (
-    <>
+    <div className="ga-dashboard">
       <PageHeader eyebrow="Visão geral" title="Dashboard"
-        description="Indicadores calculados agora a partir do banco de dados. O site público ainda exibe o conteúdo atual até a integração da etapa 10."
+        description="Acompanhe a qualidade do diretório, a fila editorial e a operação comercial."
         actions={<>
           {can("directory.manage") ? <Link className="ga-button is-primary" href="/admin/profissionais/?novo=1"><Plus size={16} aria-hidden="true" />Novo profissional</Link> : null}
           {can("content.manage") ? <Link className="ga-button" href="/admin/materias/?novo=1"><Plus size={16} aria-hidden="true" />Nova matéria</Link> : null}
@@ -116,7 +116,7 @@ export function DashboardScreen() {
           {can("users.invite") ? <Link href="/admin/usuarios/">Convidar pessoa</Link> : null}
         </div>
       </Card>
-    </>
+    </div>
   );
 }
 

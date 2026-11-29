@@ -9078,3 +9078,12 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 .ga-app .ga-brand-mark .guia-logo-symbol { width:36px; height:36px; flex:none; }
 .ga-app .ga-brand-mark .guia-logo-wordmark { display:none; }
 @media(min-width:1280px) { .ga-app .ga-stats-five { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+/* Launch dashboard: keep actions and metrics readable at narrow widths. */
+.ga-app .ga-dashboard > section + section { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.ga-app .ga-dashboard > .ga-grid-2 { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.ga-app .ga-dashboard .ga-stat-value { font-variant-numeric: tabular-nums; }
+.ga-app .ga-dashboard .ga-stat,
+.ga-app .ga-dashboard .ga-card { overflow-wrap: anywhere; }
+.ga-app .ga-dashboard a.ga-stat:hover { border-color: var(--ga-blue); }
+.ga-app .ga-dashboard :is(a, button):focus-visible { outline-offset: 4px; }
