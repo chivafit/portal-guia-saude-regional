@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GuiaSaudeLogo } from "@/components/GuiaSaudeLogo";
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
@@ -45,7 +46,7 @@ function Sidebar({ access, collapsed, onCollapse, open, onClose }: { access: Acc
     <aside id="ga-admin-sidebar" className={`ga-sidebar${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menu do painel">
       <div className="ga-sidebar-head">
         <Link href="/admin/" className="ga-brand" onClick={onClose}>
-          <span className="ga-brand-mark" aria-hidden="true">GS</span>
+          <span className="ga-brand-mark" aria-hidden="true"><GuiaSaudeLogo compact /></span>
           <span className="ga-brand-text">Guia Saúde<small>Painel administrativo</small></span>
         </Link>
         <button type="button" className="ga-icon-button ga-only-mobile" onClick={onClose} aria-label="Fechar menu"><X size={18} aria-hidden="true" /></button>
@@ -191,10 +192,11 @@ function AccountMenu({ state }: { state: AuthState }) {
     <div className="ga-account" ref={ref}>
       <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={open ? menuId : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <span className="ga-avatar" aria-hidden="true">{initials || "GS"}</span>
-        <span className="ga-account-name">{name}</span>
+        <span className="ga-account-name" title={name}>{state.access.full_name || "Minha conta"}</span>
       </button>
       {open ? (
         <div id={menuId} className="ga-account-menu" aria-label="Opções da conta">
+          <p className="ga-account-identity">{name}</p>
           <p className="ga-account-roles">{state.access.roles.map((role) => role.label).join(" · ")}</p>
           {state.access.aal !== "aal2" ? <p className="ga-account-warning">Verificação em duas etapas não ativa nesta sessão.</p> : null}
           <Link href="/minha-conta/" onClick={() => setOpen(false)}><UserRound size={16} aria-hidden="true" />Minha conta</Link>

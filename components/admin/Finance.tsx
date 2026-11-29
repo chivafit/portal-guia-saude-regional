@@ -46,12 +46,12 @@ export function FinanceScreen() {
         </> : null}</>} />
       <p className="ga-muted" role="status">{loading ? "Atualizando indicadores…" : `Data de referência: ${formatDate(data.today)}`}</p>
       <h2 className="ga-subtitle">Receita recorrente</h2>
-      <div className="ga-stats">
+      <div className="ga-stats ga-stats-two">
         <Stat label="Receita recorrente mensal (MRR)" value={formatMoney(data.mrr)} hint={`${data.active_contracts} contrato(s) vigente(s)`} href={manage ? "/admin/contratos/" : undefined} />
         <Stat label="Receita recorrente anual (ARR)" value={formatMoney(data.arr)} hint="MRR × 12" />
       </div>
       <h2 className="ga-subtitle">Recebimentos e pendências</h2>
-      <div className="ga-stats">
+      <div className="ga-stats ga-stats-three">
         <Stat label="Recebido no mês" value={formatMoney(data.received_this_month)} hint={`No ano: ${formatMoney(data.received_this_year)}`} href={manage ? "/admin/pagamentos/?status=paid" : undefined} />
         <Stat label="Em atraso" value={formatMoney(data.overdue_total)} hint={`${data.overdue.length} pagamento(s) pendente(s) vencido(s)`} />
         <Stat label="Avulsos no mês" value={formatMoney(data.one_time_this_month)} hint="Contratos avulsos iniciados no mês" />
