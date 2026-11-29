@@ -28,13 +28,13 @@ function cell(row: Row, column: Resource["columns"][number]): ReactNode {
     case "status": return <StatusBadge status={String(value)} />;
     case "featured": return <FeaturedBadge kind={value as string | null} />;
     case "date": return formatDate(value as string);
-    case "datetime": return formatDateTime(value as string);
+    case "datetime": return <span className="ga-table-date">{formatDateTime(value as string)}</span>;
     case "bool": return value ? <Badge tone="ok">Sim</Badge> : <Badge tone="muted">Não</Badge>;
     case "badge": return value ? <Badge>{column.options?.find((option) => option.value === value)?.label ?? String(value)}</Badge> : <span className="ga-muted">—</span>;
     case "money": return value === null || value === undefined ? <span className="ga-muted">—</span> : formatMoney(Number(value));
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
-      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" aria-label="Sem imagem" />;
+      return value ? <img className="ga-thumb" src={String(value)} alt="" loading="lazy" /> : <span className="ga-thumb is-empty" role="img" aria-label="Sem imagem">—</span>;
     default:
       if (Array.isArray(value)) return value.length ? value.join(", ") : <span className="ga-muted">—</span>;
       return value === null || value === undefined || value === "" ? <span className="ga-muted">—</span> : String(value);
@@ -141,7 +141,7 @@ export function ResourceList({ resource, extra }: { resource: Resource; extra?: 
       <PageHeader title={resource.title} description={resource.description}
         actions={<>
           {resource.csvPermission && can(resource.csvPermission) ? <Button onClick={exportCsv} loading={exporting}><Download size={16} aria-hidden="true" />Exportar CSV</Button> : null}
-          {can(resource.permission) ? <Link className="ga-button is-primary" href={`${resource.path}?novo=1`}><Plus size={16} aria-hidden="true" />Novo {resource.singular}</Link> : null}
+          {can(resource.permission) ? <Link className="ga-button is-primary" href={`${resource.path}?novo=1`}><Plus size={16} aria-hidden="true" />{["specialties", "cities", "articles", "magazines", "commercial_promotions", "ad_bookings"].includes(resource.key) ? "Nova" : "Novo"} {resource.singular}</Link> : null}
         </>} />
       {extra}
       <div className="ga-toolbar">
@@ -383,7 +383,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   const status = (row?.editorial_status as EditorialStatus | undefined) ?? "draft";
   const canEditField = (field: Field) => editable && (!field.editPermission || can(field.editPermission));
   const sections = useMemo(() => [...new Set(resource.fields.map((field) => field.section ?? "Dados"))], [resource]);
-  const title = row ? String(getPath(row, resource.titleField) ?? "") : `Novo ${resource.singular}`;
+  const title = row ? String(getPath(row, resource.titleField) ?? "") : `${["specialties", "cities", "articles", "magazines", "commercial_promotions", "ad_bookings"].includes(resource.key) ? "Nova" : "Novo"} ${resource.singular}`;
   const publicPath = row && resource.publicPath ? resource.publicPath(row) : null;
 
   if (loading && !values) return <Skeleton rows={10} />;
