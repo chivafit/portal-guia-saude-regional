@@ -186,9 +186,9 @@ São as mesmas da etapa 8 (`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PU
 | SQL etapa 9 (`supabase/tests/etapa9_admin_test.sql`, transação revertida) | 47/47 |
 | SQL financeiro (`supabase/tests/etapa9_finance_test.sql`, transação revertida) | 43/43 |
 | SQL etapa 8 (RBAC/RLS, reexecutado) | 88/88 |
-| Ponta a ponta no navegador (`tests/e2e/admin-e2e.mjs`, Playwright + Supabase real) | 58/58 |
+| Ponta a ponta no navegador (`tests/e2e/admin-e2e.mjs`, Playwright + Supabase real) | 65/65 |
 | Unidades (`npm run test:auth`: sanitização/XSS, CSV, slugs, datas + autenticação) | 15/15 |
-| Export estático (`npm test`: 23 rotas do painel com noindex, sitemap, robots, segredos, bundle) | 23/23 |
+| Export estático (`npm test`: 30 rotas do painel com noindex, sitemap, robots, segredos, bundle) | 23/23 |
 
 O teste no navegador cobre:
 
@@ -201,6 +201,7 @@ O teste no navegador cobre:
 - **Mídia:** envio, duplicata por SHA-256 e dimensões.
 - **Módulos de consulta:** auditoria, usuários, matriz, qualidade, relatórios, calendário, destaques (Drogaria Americana comercial e editoriais separados), revistas (11) e podcasts (27).
 - **Atendimento e cadastros:** análise de solicitação sem publicar; estabelecimento; plano e anunciante com período validado.
+- **Comercial e financeiro:** plano nasce como rascunho; preços mensal/anual e benefício individual; contrato a partir do anunciante (pré-preenchido); pagamento manual pré-preenchido; Financeiro com MRR, ARR e inadimplência; espaço publicitário com capacidade 1 recusa a segunda reserva no mesmo período.
 - **Segurança:**
   - colagem com HTML perigoso não executa script e é salva limpa;
   - o banco recusa HTML perigoso;
