@@ -128,7 +128,7 @@ export function MediaPicker({ open, onClose, onPick, bucket, entityType, entityS
   useEffect(() => {
     if (!listKey) return;
     let active = true;
-    let request = getSupabase().from("media_assets").select("*").eq("bucket", bucket).neq("status", "archived").order("created_at", { ascending: false }).limit(60);
+    let request = getSupabase().from("media_assets").select("*").eq("bucket", bucket).eq("status", "approved").order("created_at", { ascending: false }).limit(60);
     if (query.trim()) request = request.ilike("entity_slug", `%${slugify(query)}%`);
     // Só oferece arquivos do tipo aceito pelo campo (ex.: a capa não recebe o PDF da revista).
     Promise.resolve(request).then(({ data }) => active && setAssets({ key: listKey, rows: ((data ?? []) as MediaAsset[]).filter((asset) => mimeAccepted(asset.mime_type, accept)) }));
@@ -138,6 +138,10 @@ export function MediaPicker({ open, onClose, onPick, bucket, entityType, entityS
   }, [listKey, bucket, query, accept]);
 
   function pick(asset: MediaAsset) {
+    if (asset.status !== "approved") {
+      toast("error", "Só arquivos aprovados podem ser usados.");
+      return;
+    }
     if (!mimeAccepted(asset.mime_type, accept)) {
       toast("error", "Este tipo de arquivo não é aceito neste campo.");
       return;

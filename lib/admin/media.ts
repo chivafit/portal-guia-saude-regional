@@ -50,9 +50,14 @@ export function imageSize(file: File): Promise<{ width: number; height: number }
   });
 }
 
+/** Arquivo idêntico já aprovado (só aprovados são reaproveitados). Um idêntico rejeitado bloqueia o envio. */
 export async function findDuplicate(hash: string): Promise<MediaAsset | null> {
-  const { data } = await getSupabase().from("media_assets").select("*").eq("sha256", hash).neq("status", "archived").limit(1);
-  return ((data ?? [])[0] as MediaAsset | undefined) ?? null;
+  const { data } = await getSupabase().from("media_assets").select("*").eq("sha256", hash).in("status", ["approved", "rejected"]).limit(5);
+  const rows = (data ?? []) as MediaAsset[];
+  const approved = rows.find((row) => row.status === "approved");
+  if (approved) return approved;
+  if (rows.some((row) => row.status === "rejected")) throw new Error("Este arquivo foi rejeitado na moderação e não pode ser usado.");
+  return null;
 }
 
 export async function uploadAsset({ file, bucket, entityType, entitySlug, role, altText }: {
