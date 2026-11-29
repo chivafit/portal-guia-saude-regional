@@ -107,6 +107,13 @@ function LocationsEditor({ value, onChange, disabled }: { value: Location[]; onC
 
 /* ---------------------------------------------------- biblioteca */
 
+/** O tipo do arquivo atende ao `accept` do campo? (sem `accept`, só imagens). Aceita "image/*". */
+export function mimeAccepted(mime: string, accept?: string): boolean {
+  const tokens = (accept ?? "image/*").split(",").map((token) => token.trim().toLowerCase()).filter(Boolean);
+  const type = mime.toLowerCase();
+  return tokens.some((token) => (token.endsWith("/*") ? type.startsWith(token.slice(0, -1)) : type === token));
+}
+
 export function MediaPicker({ open, onClose, onPick, bucket, entityType, entitySlug, role, accept }: {
   open: boolean; onClose: () => void; onPick: (asset: MediaAsset) => void; bucket: string; entityType: string; entitySlug: string; role: string; accept?: string;
 }) {
@@ -123,15 +130,25 @@ export function MediaPicker({ open, onClose, onPick, bucket, entityType, entityS
     let active = true;
     let request = getSupabase().from("media_assets").select("*").eq("bucket", bucket).neq("status", "archived").order("created_at", { ascending: false }).limit(60);
     if (query.trim()) request = request.ilike("entity_slug", `%${slugify(query)}%`);
-    Promise.resolve(request).then(({ data }) => active && setAssets({ key: listKey, rows: (data ?? []) as MediaAsset[] }));
+    // Só oferece arquivos do tipo aceito pelo campo (ex.: a capa não recebe o PDF da revista).
+    Promise.resolve(request).then(({ data }) => active && setAssets({ key: listKey, rows: ((data ?? []) as MediaAsset[]).filter((asset) => mimeAccepted(asset.mime_type, accept)) }));
     return () => {
       active = false;
     };
-  }, [listKey, bucket, query]);
+  }, [listKey, bucket, query, accept]);
+
+  function pick(asset: MediaAsset) {
+    if (!mimeAccepted(asset.mime_type, accept)) {
+      toast("error", "Este tipo de arquivo não é aceito neste campo.");
+      return;
+    }
+    onPick(asset);
+    onClose();
+  }
 
   async function upload(file: File | undefined) {
     if (!file) return;
-    const problem = validateFile(file, bucket);
+    const problem = validateFile(file, bucket) ?? (mimeAccepted(file.type, accept ?? "image/webp,image/jpeg,image/png,image/avif,image/svg+xml") ? null : "Este tipo de arquivo não é aceito neste campo.");
     if (problem) {
       toast("error", problem);
       return;
@@ -140,8 +157,7 @@ export function MediaPicker({ open, onClose, onPick, bucket, entityType, entityS
     try {
       const { asset, duplicate } = await uploadAsset({ file, bucket, entityType, entitySlug, role, altText: alt });
       toast(duplicate ? "info" : "success", duplicate ? "Este arquivo já existe na biblioteca; o mesmo arquivo foi reutilizado." : "Arquivo enviado.");
-      onPick(asset);
-      onClose();
+      pick(asset);
     } catch (error) {
       toast("error", errorMessage(error));
     } finally {
@@ -173,7 +189,7 @@ export function MediaPicker({ open, onClose, onPick, bucket, entityType, entityS
             <ul className="ga-media-grid">
               {rows.map((asset) => (
                 <li key={asset.id}>
-                  <button type="button" onClick={() => { onPick(asset); onClose(); }}>
+                  <button type="button" onClick={() => pick(asset)}>
                     {asset.mime_type.startsWith("image/") && asset.public_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={asset.public_url} alt={asset.alt_text ?? ""} loading="lazy" />
