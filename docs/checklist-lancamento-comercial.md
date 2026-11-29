@@ -18,3 +18,11 @@ Linha de base conferida em 29/11/2026: main `2f207e40c`. O PR #186 incorporou a 
 - [ ] Validar oportunidade, revisão arquivada, aceite, geração de contrato em rascunho e pagamento manual, mantendo catálogo e condições aprovados. Testar o limite de 30 vagas Fundadores sob concorrência.
 - [ ] Validar dashboard e portal em desktop e mobile, incluindo navegação por teclado, foco, contraste, busca, filtros, perfis, revistas, podcasts e Anuncie. Revisar o HTML efetivamente exportado de Anuncie.
 - [ ] Confirmar hospedagem comercial, recuperação de acesso da equipe, backup atualizado, plano de reversão e janela de ativação com autorização específica para produção.
+
+## Rodada do CRM isolado
+
+- [x] A base já incorpora a correção da versão duplicada pelos PRs #189–190. A cadeia operacional histórica permanece dependente do pacote privado e da autorização da janela.
+- [x] CRM testado com GoTrue, PostgREST e os cinco perfis reais no Docker. Proposta, aceite, rascunho idempotente, pagamento manual, limite de 30 Fundadores e pausa reversível ensaiados.
+- [x] Revisão do export real de Anuncie por teclado e inspeção em desktop e mobile. A evidência é parcial para o conjunto do portal.
+- [ ] Definir política de retenção e anonimização aprovada e decidir a regra operacional de reaproveitamento de vagas Fundadores.
+- [ ] Concluir a homologação visual e de fluxos no navegador em todas as superfícies previstas. Revisar PRs, hospedagem comercial, uso com a equipe e autorizações específicas da janela.

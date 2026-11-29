@@ -112,29 +112,35 @@ export function useAuthState(): AuthState {
   useEffect(() => {
     const supabase = getSupabase();
     let active = true;
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return;
-      hadSession.current = Boolean(data.session);
-      setSession(data.session);
-      await loadAccess(data.session);
-      if (active) setLoading(false);
-    });
+    let revision = 0;
+    let scheduled: ReturnType<typeof setTimeout> | undefined;
     const { data: listener } = supabase.auth.onAuthStateChange((event, next) => {
       if (!active) return;
-      // Sessão encerrada sem logout explícito = expirada/revogada (ex.: refresh token inválido).
       if (event === "SIGNED_OUT" && hadSession.current && !sessionStorage.getItem("gs-explicit-logout")) setExpired(true);
       if (event === "SIGNED_OUT") sessionStorage.removeItem("gs-explicit-logout");
       hadSession.current = Boolean(next);
       setSession(next);
-      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED" || event === "SIGNED_OUT" || event === "MFA_CHALLENGE_VERIFIED") {
-        void loadAccess(next);
-      }
+      clearTimeout(scheduled);
+      const request = ++revision;
+      // Supabase processes this callback under its Auth lock. Start the RPC
+      // in a later task, after the callback has returned.
+      scheduled = setTimeout(async () => {
+        try {
+          const result = next ? await supabase.rpc("my_access") : null;
+          if (active && request === revision) setAccess(result && !result.error ? normalizeAccess(result.data) : emptyAccess);
+        } catch {
+          if (active && request === revision) setAccess(emptyAccess);
+        } finally {
+          if (active && request === revision) setLoading(false);
+        }
+      }, 0);
     });
     return () => {
       active = false;
+      clearTimeout(scheduled);
       listener.subscription.unsubscribe();
     };
-  }, [loadAccess]);
+  }, []);
 
   return { loading, session, access, expired, refresh };
 }
