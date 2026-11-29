@@ -85,7 +85,7 @@ type Hit = { label: string; meta: string; href: string };
 
 function GlobalSearch({ access }: { access: Access }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<{ q: string; hits: Hit[] }>({ q: "", hits: [] });
+  const [results, setResults] = useState<{ q: string; hits: Hit[]; error?: boolean }>({ q: "", hits: [] });
   const [open, setOpen] = useState(false);
   const listId = useId();
   const term = searchTerm(query);
@@ -99,18 +99,22 @@ function GlobalSearch({ access }: { access: Access }) {
       const jobs: Promise<Hit[]>[] = [];
       if (access.permissions.includes("directory.read_private")) {
         jobs.push(Promise.resolve(supabase.from("professionals").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` }))));
+          .then(({ data, error }) => { if (error) throw error; return (data ?? []).map((row) => ({ label: row.name, meta: "Profissional", href: `/admin/profissionais/?id=${row.id}` })); }));
         jobs.push(Promise.resolve(supabase.from("organizations").select("id, name").ilike("name", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` }))));
+          .then(({ data, error }) => { if (error) throw error; return (data ?? []).map((row) => ({ label: row.name, meta: "Estabelecimento", href: `/admin/estabelecimentos/?id=${row.id}` })); }));
       }
       if (access.permissions.includes("content.manage")) {
         jobs.push(Promise.resolve(supabase.from("articles").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` }))));
+          .then(({ data, error }) => { if (error) throw error; return (data ?? []).map((row) => ({ label: row.title, meta: "Matéria", href: `/admin/materias/?id=${row.id}` })); }));
         jobs.push(Promise.resolve(supabase.from("podcasts").select("id, title").ilike("title", like).limit(5))
-          .then(({ data }) => (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` }))));
+          .then(({ data, error }) => { if (error) throw error; return (data ?? []).map((row) => ({ label: row.title, meta: "Podcast", href: `/admin/podcasts/?id=${row.id}` })); }));
       }
-      const hits = (await Promise.all(jobs)).flat();
-      if (active) setResults({ q: term, hits });
+      try {
+        const hits = (await Promise.all(jobs)).flat();
+        if (active) setResults({ q: term, hits });
+      } catch {
+        if (active) setResults({ q: term, hits: [], error: true });
+      }
     }, 250);
     return () => {
       active = false;
@@ -129,7 +133,7 @@ function GlobalSearch({ access }: { access: Access }) {
         onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }} />
       {visible ? (
         <ul id={listId} className="ga-search-results" role="listbox" aria-label="Resultados">
-          {results.q !== term ? <li className="ga-muted">Buscando…</li> : hits.length ? hits.map((hit) => (
+          {results.q !== term ? <li className="ga-muted">Buscando…</li> : results.error ? <li role="status" className="ga-muted">Não foi possível buscar. Tente outro termo.</li> : hits.length ? hits.map((hit) => (
             <li key={hit.href} role="option" aria-selected="false"><Link href={hit.href} onClick={() => setOpen(false)}><span>{hit.label}</span><small>{hit.meta}</small></Link></li>
           )) : <li className="ga-muted">Nenhum resultado.</li>}
         </ul>
