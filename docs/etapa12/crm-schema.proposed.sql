@@ -9,6 +9,9 @@ create table public.crm_opportunities (
  amount_cents integer check (amount_cents>=0),
  next_action text check (char_length(next_action)<=500),
  follow_up_on date,
+ owner_name text check (char_length(owner_name)<=160),
+ advertiser_id uuid references public.advertisers(id),
+ contract_id uuid references public.commercial_contracts(id),
  created_by uuid not null default auth.uid() references auth.users(id),
  created_at timestamptz not null default now()
 );
@@ -24,8 +27,8 @@ alter table public.crm_opportunities enable row level security;
 alter table public.crm_contacts enable row level security;
 revoke all on public.crm_opportunities, public.crm_contacts from public, anon, authenticated;
 grant select on public.crm_opportunities, public.crm_contacts to authenticated;
-grant insert(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on) on public.crm_opportunities to authenticated;
-grant update(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on) on public.crm_opportunities to authenticated;
+grant insert(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id) on public.crm_opportunities to authenticated;
+grant update(name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id) on public.crm_opportunities to authenticated;
 grant insert(opportunity_id,note) on public.crm_contacts to authenticated;
 create policy crm_read on public.crm_opportunities for select to authenticated using ((select authz.has_permission('commercial.manage')));
 create policy crm_insert on public.crm_opportunities for insert to authenticated with check ((select authz.has_permission('commercial.manage')) and created_by=(select auth.uid()));
