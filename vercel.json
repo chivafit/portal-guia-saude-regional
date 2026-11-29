@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "test \"$VERCEL_ENV\" = preview && node --import tsx scripts/etapa10-editorial-shadow.ts lib/data/public-editorial-metadata.json && npm run build:pages",
+  "buildCommand": "npm run build:pages",
   "outputDirectory": "out",
   "headers": [
     {
