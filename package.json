@@ -27,6 +27,7 @@
     "validate:release": "npm run validate:professionals && npm run build:pages",
     "test": "npm run build:pages",
     "test:editorial-metadata": "node --import tsx scripts/etapa10-editorial-shadow.ts",
+    "test:editorial-staff": "node --import tsx scripts/etapa10-editorial-staff.ts",
     "prepare:editorial-metadata": "node --import tsx scripts/prepare-editorial-metadata.ts",
     "lint": "eslint app components lib scripts tests *.ts *.mjs --no-warn-ignored",
     "revista:webp": "node scripts/convert-magazine-webp.mjs",
