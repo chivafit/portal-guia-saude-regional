@@ -21,6 +21,14 @@ create table public.crm_opportunities (
  updated_at timestamptz not null default now(),
  updated_by uuid default auth.uid() references auth.users(id) on delete set null
 );
+-- Carimba apenas alterações operacionais. A ação referencial que limpa
+-- a autoria após exclusão de usuário não dispara este gatilho.
+create trigger crm_opportunities_touch
+before update of name, contact, stage, plan_name, amount_cents, next_action,
+  follow_up_on, owner_name, advertiser_id, contract_id
+on public.crm_opportunities
+for each row execute function authz.touch_row();
+
 create table public.crm_contacts (
  id uuid primary key default gen_random_uuid(),
  opportunity_id uuid not null references public.crm_opportunities(id),
