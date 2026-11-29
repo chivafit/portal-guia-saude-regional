@@ -9017,3 +9017,14 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 .ga-app .ga-occupancy progress { width:100%; min-width:48px; max-width:120px; height:8px; accent-color:var(--ga-blue); }
 .ga-app .ga-occupancy small { color:var(--ga-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .ga-app .ga-table.is-compact td { font-variant-numeric:tabular-nums; }
+
+/* Etapa 11.7 — biblioteca de mídia. */
+.ga-app .ga-media-grid { gap:16px; }
+.ga-app .ga-media-grid li { min-width:0; }
+.ga-app .ga-media-grid li > button { border-radius:8px; overflow:hidden; text-align:left; }
+.ga-app .ga-media-grid li > button:hover { border-color:var(--ga-blue); }
+.ga-app .ga-media-grid img { object-fit:contain; background:var(--ga-bg); }
+.ga-app .ga-media-grid span,.ga-app .ga-media-grid small { overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .ga-app .ga-media-grid { gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); }
+}
