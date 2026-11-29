@@ -8,5 +8,5 @@ CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_article, title
 DROP TRIGGER public_json_sync ON public.magazines;
 CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_edition, title, slug, description, year ON public.magazines FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
 DROP TRIGGER public_json_sync ON public.podcasts;
-CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_episode, slug, guest, description, title, duration, media_url, cover_url ON public.podcasts FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_episode, slug, guest, description, title, duration, media_url, cover_url, published_on ON public.podcasts FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
 COMMIT;

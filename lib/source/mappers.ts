@@ -35,6 +35,7 @@ export function professionalFromPublic(row: PublicProfessionalRow): Professional
   return {
     slug: row.slug,
     name: str(d.name),
+    aliases: strArray(d.aliases).length ? strArray(d.aliases) : undefined,
     profession: str(d.profession),
     specialty: str(d.specialty),
     city: str(d.city) || "Piumhi",
