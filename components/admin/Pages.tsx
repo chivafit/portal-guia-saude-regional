@@ -3,6 +3,7 @@
 import { RESOURCES } from "@/lib/admin/resources";
 import { AdminPage } from "./AdminShell";
 import { ResourcePage } from "./ResourceViews";
+import { ApprovedCatalog } from "./ApprovedCatalog";
 import { CommercialOverview } from "./CommercialOverview";
 import { DashboardScreen, QualityScreen, ReportsScreen } from "./Overview";
 import { CalendarPanel, CityAssociations, EmergencyScreen, HighlightsScreen, ProfessionalRelated, RequestsScreen } from "./Operations";
@@ -40,7 +41,7 @@ export function AdminRouteView({ route }: { route: AdminRoute }) {
     }
     case "commercial_plans": {
       const resource = RESOURCES.commercial_plans;
-      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} editorExtra={(id) => <PlanBenefits id={id} />} /></AdminPage>;
+      return <AdminPage need={resource.readPermission}><ResourcePage resource={resource} listExtra={<ApprovedCatalog />} editorExtra={(id) => <PlanBenefits id={id} />} /></AdminPage>;
     }
     case "pharmacy_shifts": {
       const resource = RESOURCES.pharmacy_shifts;
