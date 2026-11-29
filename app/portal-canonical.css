@@ -9048,13 +9048,15 @@ a.ga-stat:hover{border-color:var(--ga-blue)}
 .ga-app .ga-dashboard a.ga-stat:hover { border-color: var(--ga-blue); }
 .ga-app .ga-dashboard :is(a, button):focus-visible { outline-offset: 4px; }
 
-/* Priority routes: readable at narrow widths, consistent focus and contact. */
-html body :is(.official-search-form,.gsm-search,.ms-search,.gss-search):focus-within {
-  outline: 2px solid #2448bd;
-  outline-offset: 3px;
+:root {
+  --gs-focus-public: #2448bd;
+  --gs-text-supporting: #43536b;
 }
+
+/* Priority routes: readable at narrow widths, consistent focus and contact. */
+html body :is(.official-search-form,.gsm-search,.ms-search,.gss-search):focus-within,
 html body :is(.ms,.gss,.pf-page,.desktop-home,.gsm-home) :focus-visible {
-  outline: 2px solid #2448bd;
+  outline: 2px solid var(--gs-focus-public);
   outline-offset: 3px;
 }
 html body .gss-aside {
@@ -9071,7 +9073,7 @@ html body .gss-aside {
 
 /* Directory and editorial surfaces share focus, rhythm and restrained elevation. */
 html body :is(.cs-page,.native-specialties-screen,.cn-page,.hos-podcast-page,.native-magazine-screen) :focus-visible {
-  outline: 2px solid #2448bd;
+  outline: 2px solid var(--gs-focus-public);
   outline-offset: 4px;
 }
 html body .cs-page .cs-categories a:not(#gs):not(#p):not(#z) {
@@ -9083,13 +9085,13 @@ html body .native-specialties-list a:not(#gs):not(#p):not(#z) {
   border-radius: 14px !important;
 }
 html body .native-specialties-list small:not(#gs) {
-  color: #43536b !important;
+  color: var(--gs-text-supporting) !important;
 }
 html body .cn-page .cn-listen:not(#gs):not(#p):not(#z) {
   margin-top: 24px !important;
 }
 html body .cn-page .cn-meta:not(#gs) {
-  color: #43536b !important;
+  color: var(--gs-text-supporting) !important;
 }
 html body .native-magazine-feature-copy strong:not(#gs):not(#p):not(#z) {
   font-size: clamp(1.45rem, 2.4vw, 2.15rem) !important;
@@ -9108,13 +9110,14 @@ html body .hos-podcast-page .hos-podcast-row:not(#gs):not(#p):not(#z) {
 /* Administrative surfaces: quieter chrome, clearer labels, consistent records. */
 .ga-app {
   --ga-bg: #f5f7fb;
+  --ga-focus-color: #3459d6;
   --ga-muted: #45556d;
   --ga-line: #dbe3ee;
   --ga-navy: #172a46;
 }
 body:has(.ga-app) { background: #f5f7fb; }
 .ga-app .ga-sidebar { box-shadow: 1px 0 0 var(--ga-line); }
-.ga-app .ga-nav a.is-active { box-shadow: inset 3px 0 0 #3459d6; }
+.ga-app .ga-nav a.is-active { box-shadow: inset 3px 0 0 var(--ga-focus-color); }
 .ga-app .ga-nav a.is-active svg { color: #2846b4; }
 .ga-app .ga-page-head h1 { font-weight: 680; text-wrap: balance; }
 .ga-app .ga-page-head p { max-width: 70ch; }
@@ -9123,7 +9126,7 @@ body:has(.ga-app) { background: #f5f7fb; }
 .ga-app .ga-table thead th { background: #f1f5fa; color: #374863; }
 .ga-app .ga-table tbody tr:focus-within { background: #edf2ff; }
 .ga-app .ga-table td { overflow-wrap: anywhere; }
-.ga-app :is(input, select, textarea):focus-visible { outline: 2px solid #3459d6; }
+.ga-app :is(input, select, textarea):focus-visible { outline: 2px solid var(--ga-focus-color); }
 @media (max-width: 767px) {
   .ga-app :is(.ga-page-head,.ga-card-head) { gap: 12px; }
   .ga-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size: 16px; }
@@ -9139,7 +9142,7 @@ html body .official-discovery :is(.official-section-title > p,.official-category
 }
 html body main:is(.cn-page,.hos-podcast-page,.native-magazine-screen) .hos-section-title :is(span,p):not(#gs):not(#p):not(#z),
 html body .hos-podcast-page .hos-podcast-row p:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
+  color: var(--gs-text-supporting) !important;
 }
 @media (min-width: 768px) {
   html body .native-magazine-screen .native-magazine-feature-copy p:not(#gs):not(#p):not(#z) {
@@ -9148,9 +9151,9 @@ html body .hos-podcast-page .hos-podcast-row p:not(#gs):not(#p):not(#z) {
   }
 }
 html body .official-featured .official-professional-copy > em:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
+  color: var(--gs-text-supporting) !important;
   opacity: 1 !important;
 }
 html body .official-business > div > p:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
+  color: var(--gs-text-supporting) !important;
 }
