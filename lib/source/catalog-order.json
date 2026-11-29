@@ -1,0 +1,487 @@
+{
+  "order": {
+    "professionals": [
+      "dr-wallace-costa-mota-clinica-medica-piumhi",
+      "dr-gabriel-wobeto-clinica-medica-piumhi",
+      "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+      "dr-diego-mota-fernandes-ortopedia-piumhi",
+      "dr-wenner-terra-freitas-otorrinolaringologia-piumhi",
+      "dr-elton-henrique-alves-cardiologia-piumhi",
+      "dr-everton-arantes-melo-cardiologia-piumhi",
+      "dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi",
+      "dr-wagner-de-oliveira-dornela-pediatria-piumhi",
+      "dr-jose-antonio-dias-dermatologia-piumhi",
+      "dra-gabriela-rezende-odontologia-piumhi",
+      "dr-gilson-oliveira-implantodontia-piumhi",
+      "dr-goncalo-da-rocha-rolla-odontologia-piumhi",
+      "adenilson-leandro-ortodontia-piumhi",
+      "dra-franceliz-moleta-odontologia-piumhi",
+      "giuliano-souza-fisioterapia-piumhi",
+      "giovanna-oliveira-beraldo-fisioterapia-piumhi",
+      "marisa-de-fatima-ferreira-fisioterapia-piumhi",
+      "jaqueline-viana-modesto-psicologia-piumhi",
+      "cristina-sansoni-psicologia-piumhi",
+      "amanda-morais-psicologia-piumhi",
+      "kelly-cristina-do-prado-psicologia-piumhi",
+      "erika-costa-psicologia-piumhi",
+      "sandra-siris-faria-psicologia-piumhi",
+      "joao-paulo-soares-psicologia-piumhi",
+      "karina-honorio-psicologia-piumhi",
+      "debora-araujo-sulzbacher-psicologia-piumhi",
+      "maria-isabel-de-melo-psicologia-piumhi",
+      "jaqueline-dias-silva-psicologia-piumhi",
+      "elisangela-lima-psicologia-piumhi",
+      "clarissa-freitas-psicologia-piumhi",
+      "aldo-jose-costa-psicologia-piumhi",
+      "jose-ferreira-leite-psicologia-piumhi",
+      "sandra-cristina-goncalves-psicologia-piumhi",
+      "jaine-reis-psicologia-piumhi",
+      "dra-wanessa-terra-nutricao-piumhi",
+      "dra-graziele-paiz-clinica-medica-piumhi",
+      "julia-augusta-oliveira-lopes-fonoaudiologia-piumhi",
+      "dr-gabriel-tavares-pediatria-piumhi",
+      "bruna-lopes-fisioterapia-piumhi",
+      "dr-andre-fares-dias-angiologia-piumhi",
+      "dra-ludimila-souza-endocrinologia-piumhi",
+      "dr-jose-luiz-da-costa-neto-clinica-medica-piumhi",
+      "dr-bernardo-guimaraes-maia-anestesiologia-piumhi",
+      "dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi",
+      "dr-silvio-cesar-mastologia-piumhi",
+      "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+      "dr-sergio-medeiros-urologia-piumhi",
+      "dr-rogerio-castro-reis-reumatologia-piumhi",
+      "miriam-terra-garcia-lopes-psicologia-piumhi",
+      "dr-gabriel-gueba-ginecologia-piumhi",
+      "dra-laura-gomes-machado-pneumologia-piumhi",
+      "dr-luis-gustavo-belizario-xavier-radiologia-piumhi",
+      "dra-fernanda-piazza-endocrinologia-piumhi",
+      "dra-lorrane-moura-generalista-piumhi",
+      "dra-melissa-lopes-batista-medicina-do-trabalho-piumhi",
+      "dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi",
+      "dr-humberto-leite-ginecologia-piumhi",
+      "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi",
+      "nayara-garcia-pediatria-pneumologia-infantil-piumhi",
+      "daisy-cristina-de-faria-nutricao-piumhi",
+      "reinaldo-lopes-soares-ortodontia-piumhi",
+      "victor-lopes-soares-ortodontia-piumhi",
+      "karla-soares-lopes-teixeira-ortodontia-piumhi",
+      "dr-lucas-camargos-silva-felix-clinica-geral-piumhi",
+      "dr-hildebrando-rosa-junior-endocrinologia-piumhi",
+      "dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi",
+      "dr-gil-cesar-paiva-otorrinolaringologia-piumhi",
+      "dr-jose-maria-veiga-azzi-radiologia-piumhi",
+      "dr-renato-antonio-soares-lima-medicina-de-familia-piumhi",
+      "dra-amanda-s-matos-generalista-piumhi",
+      "dr-arthur-santos-rezende-melo-generalista-piumhi",
+      "dr-saulo-rosa-ferreira-psiquiatria-piumhi",
+      "dr-rodrigo-lana-martins-clinica-geral-piumhi",
+      "dra-renata-oliveira-prado-odontologia-piumhi",
+      "dra-ana-paula-soares-salviano-odontologia-piumhi",
+      "dra-luisa-polcaro-odontologia-piumhi",
+      "roseli-soares-terra-odontologia-piumhi",
+      "dra-keila-faria-odontologia-piumhi",
+      "philippe-andrade-nutricao-piumhi",
+      "luana-cassini-nutricao-piumhi",
+      "dayse-mara-rodrigues-nutricao-piumhi",
+      "deborah-faria-de-moura-psicologia-piumhi",
+      "luana-pessoa-costa-psicologia-piumhi",
+      "dr-paulo-dos-reis-jardim-ortopedia-piumhi",
+      "dr-messias-eustaquio-faria-alergologia-piumhi",
+      "dr-hiago-antunis-silva-neurologia-piumhi",
+      "dr-matheus-fonseca-cirurgia-geral-piumhi",
+      "dr-gustavo-sansoni-soares-ortopedia-piumhi",
+      "dr-marcelo-messias-lopes-pediatria-piumhi",
+      "dra-saygra-batista-sousa-pediatria-piumhi",
+      "dr-cesar-francisco-batista-pediatria-piumhi",
+      "dr-jose-vaz-lara-pediatria-piumhi",
+      "dr-edson-antonio-julio-pediatria-piumhi",
+      "dr-eduardo-belizario-xavier-pediatria-piumhi",
+      "dr-nelson-soares-de-melo-oftalmologia-piumhi",
+      "dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi",
+      "dr-joao-batista-soares-clinica-geral-piumhi",
+      "dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi",
+      "dr-ivo-de-andrade-generalista-piumhi",
+      "dr-itamar-lopes-da-cunha-anestesiologia-piumhi",
+      "dra-raiza-luna-peixoto-anestesiologia-piumhi",
+      "dr-kenio-da-costa-lopes-medicina-de-familia-piumhi",
+      "dr-heraldo-francisco-costa-ginecologia-piumhi",
+      "dra-mirian-sansoni-oftalmologia-piumhi",
+      "dr-rodrigo-terra-lasmar-ortopedia-piumhi",
+      "cristiane-rezende-oliveira-endodontia-piumhi",
+      "cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi",
+      "dr-roberto-de-oliveira-santos-oftalmologia-piumhi",
+      "dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi",
+      "dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi",
+      "maria-carolina-tome-moura-terapia-ocupacional-piumhi",
+      "katia-aparecida-soares-enfermagem-piumhi",
+      "dr-christopher-goncalves-clinica-medica-piumhi",
+      "dr-jose-teodoro-alves-neto-cardiologia-piumhi",
+      "dr-luis-augusto-rodrigues-cardiologia-piumhi",
+      "dr-arthur-costa-mota-oftalmologia-piumhi",
+      "dra-lucia-alves-da-silva-lara-ginecologia-piumhi",
+      "dr-decio-amaral-faria-ginecologia-piumhi",
+      "dr-gustavo-craide-ortopedia-piumhi",
+      "dr-joao-de-oliveira-terra-junior-ortopedia-piumhi",
+      "dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi",
+      "dr-antonio-carlos-de-faria-cirurgia-geral-piumhi",
+      "dr-adir-batista-medicina-do-trabalho-piumhi",
+      "dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi",
+      "dra-fernanda-helena-craide-dermatologia-piumhi",
+      "dra-julia-amelia-ricci-dermatologia-piumhi",
+      "dra-adriana-correa-diniz-dermatologia-piumhi",
+      "dr-vinicius-costa-mota-dermatologia-piumhi",
+      "talitha-cristina-da-silva-psicologia-piumhi",
+      "gabriela-araujo-fisioterapia-pelvica-piumhi",
+      "patricia-terra-odontologia-piumhi",
+      "dra-simone-mota-bonisson-endocrinologia-piumhi",
+      "rodrigo-soares-costa-radiologia-piumhi",
+      "livia-pereira-implantodontia-piumhi",
+      "daniela-melo-farmacia-piumhi",
+      "cintia-bonisson-psicanalise-piumhi",
+      "dr-marcio-alves-da-cruz-junior-neurologia-piumhi",
+      "dr-sergio-paulo-mota-soares-oftalmologia-piumhi",
+      "dra-larissa-vaz-ginecologia-piumhi",
+      "dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi",
+      "dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi",
+      "dr-humberto-franca-ferreira-radiologia-piumhi",
+      "dr-matheus-lopes-sansoni-cirurgia-piumhi",
+      "adriana-oliveira-psicologia-piumhi",
+      "dra-fernanda-mesquita-odontologia-piumhi",
+      "dr-andre-luiz-da-silva-clinica-geral-piumhi",
+      "dr-lancaster-de-souza-ortopedia-piumhi",
+      "dr-jose-orlando-da-silva-pereira-urologia-piumhi",
+      "dra-thayna-camargo-odontologia-piumhi"
+    ],
+    "organizations": [
+      "oraldents-piumhi",
+      "instituto-nomma-piumhi",
+      "centro-medico-odontologico-de-piumhi",
+      "rizo-centro-odontologico-piumhi",
+      "clinica-sao-rafael-unimed-piumhi",
+      "odant-medicina-diagnostica-piumhi",
+      "nucleo-atencao-saude-unimed-piumhi",
+      "fisiocenter-piumhi",
+      "clinica-mais-saude-gms-piumhi",
+      "recuperarte-fisioterapia-estetica-piumhi",
+      "life-mais-fisioterapia-pilates-piumhi",
+      "phd-piumhi-hospital-dia",
+      "clinica-priorizze-piumhi",
+      "michelle-freire-pilates-fisioterapia-piumhi",
+      "pulmocardio-fisioterapia-piumhi",
+      "clinica-ophtalmocenter-piumhi",
+      "clinica-do-coracao-piumhi",
+      "nucleo-dermatologico-cirurgico-piumhi",
+      "clinica-moviment-piumhi",
+      "sport-mais-academia-piumhi",
+      "rfitness-piumhi",
+      "oficina-do-corpo-piumhi",
+      "mergulho-natacao-piumhi",
+      "piumhi-tenis-clube-academia",
+      "academia-equilibrio-piumhi",
+      "drogaria-americana-piumhi",
+      "natus-farma-piumhi",
+      "farmelhor-centro-piumhi",
+      "drogamelo-piumhi",
+      "drogarias-ultrapopular-piumhi",
+      "poupa-minas-piumhi",
+      "farmalucas-piumhi",
+      "drogamais-piumhi",
+      "biomagistral-farmaceutica-piumhi",
+      "rosa-farma-manipulacao-piumhi",
+      "central-otica-piumhi",
+      "entrefarma-piumhi",
+      "drogaria-nossa-senhora-livramento-piumhi",
+      "barufarma-piumhi",
+      "solucao-farma-piumhi",
+      "certus-laboratorio-piumhi",
+      "laboratorio-bioanalise-piumhi",
+      "primelab-piumhi",
+      "santa-casa-piumhi",
+      "centro-reabilitacao-hidroterapia-piumhi",
+      "secretaria-municipal-saude-piumhi",
+      "psf-bossuet-costa-piumhi",
+      "psf-inho-firmino-piumhi",
+      "ubs-joao-guilherme-to-rural-piumhi",
+      "psf-joaquim-terra-dos-santos-piumhi",
+      "psf-jose-martins-de-faria-piumhi",
+      "ubs-arlindo-barbosa-neto-piumhi",
+      "ubs-mitermyer-alves-terra-piumhi",
+      "psf-sarah-vitoria-piumhi",
+      "psf-sudario-dos-santos-piumhi",
+      "ubs-totonha-tome-dona-tina-piumhi",
+      "caps-ii-piumhi",
+      "caps-ad-desafio-piumhi",
+      "servico-municipal-diagnostico-piumhi",
+      "ceo-socrates-alves-da-costa-piumhi",
+      "central-municipal-vacinacao-piumhi",
+      "farmacia-municipal-helvidio-menezes-piumhi",
+      "clinica-olhos-roberto-santos-piumhi",
+      "clinica-sao-judas-tadeu-piumhi",
+      "borboletando-piumhi",
+      "ws-medicos-piumhi",
+      "orthoclinicas-piumhi",
+      "clinapsi-piumhi"
+    ],
+    "articles": [
+      "radiologia-odontologica-diagnostico",
+      "fisioterapia-respiratoria-quando-buscar",
+      "cuidados-com-a-pele-dermatologia",
+      "vida-saudavel-pequenas-mudancas",
+      "respiracao-na-infancia-sinais",
+      "implantodontia-reabilitacao-oral",
+      "uso-consciente-de-medicamentos",
+      "vinculos-afetivos-saude-mental",
+      "terapia-regenerativa-lesoes",
+      "cirurgia-refrativa-enxergar-sem-oculos",
+      "prevencao-na-rotina"
+    ],
+    "magazines": [
+      "14a-edicao",
+      "13a-edicao",
+      "12a-edicao",
+      "11a-edicao",
+      "10a-edicao",
+      "9a-edicao",
+      "8a-edicao",
+      "6a-edicao",
+      "4a-edicao",
+      "2a-edicao",
+      "1a-edicao"
+    ],
+    "podcasts": [
+      "conexao-saude-marina-ferreira-2026-11",
+      "conexao-saude-dr-roberto-santos-2026-11",
+      "conexao-saude-valeria-arantes-2026-10",
+      "conexao-saude-luis-augusto-junio-de-melo-2026-09",
+      "biomagistral-farmacia-manipulacao",
+      "fisioterapia-pelvica-gabriela-araujo",
+      "estetica-regenerativa-patricia-terra",
+      "endocrinologia-simone-mota-bonisson",
+      "radiologia-odontologica",
+      "implantodontia-livia-pereira",
+      "blefaroplastia-mirian-sansoni",
+      "medicalizacao-da-vida-daniela-melo",
+      "vinculos-afetivos-cintia-bonisson",
+      "dermatologia-sem-filtro-gabriela-oliveira",
+      "fisioterapia-respiratoria-ivana-rezende",
+      "respiracao-na-infancia-nayara-garcia",
+      "vida-saudavel-na-pratica-daisy-faria",
+      "ortodontia-atraves-das-geracoes-lopes-soares",
+      "conexao-saude-elisa-ribeiro",
+      "neurologia-marcio-jr",
+      "oftalmologia-sergio-paulo",
+      "ginecologia-sem-tabu-larissa-vaz",
+      "emagrecer-manter-peso-natalia-faria",
+      "natacao-saude-inclusao-raquel-moraes",
+      "ortodontia-idade-certa-karla-soares",
+      "terapia-regenerativa-diego-mota-fernandes",
+      "cirurgia-refrativa-paulo-henrique-faria"
+    ]
+  },
+  "organizationsForProfessional": {
+    "dr-paulo-henrique-faria-silva-oftalmologia-piumhi": [
+      "clinica-ophtalmocenter-piumhi",
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-diego-mota-fernandes-ortopedia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-everton-arantes-melo-cardiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dra-gabriela-rezende-odontologia-piumhi": [
+      "instituto-nomma-piumhi"
+    ],
+    "giovanna-oliveira-beraldo-fisioterapia-piumhi": [
+      "borboletando-piumhi"
+    ],
+    "marisa-de-fatima-ferreira-fisioterapia-piumhi": [
+      "borboletando-piumhi"
+    ],
+    "kelly-cristina-do-prado-psicologia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "erika-costa-psicologia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "sandra-siris-faria-psicologia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "elisangela-lima-psicologia-piumhi": [
+      "clinapsi-piumhi"
+    ],
+    "dra-wanessa-terra-nutricao-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dra-graziele-paiz-clinica-medica-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "julia-augusta-oliveira-lopes-fonoaudiologia-piumhi": [
+      "borboletando-piumhi"
+    ],
+    "dr-andre-fares-dias-angiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dra-ludimila-souza-endocrinologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-jose-luiz-da-costa-neto-clinica-medica-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-bernardo-guimaraes-maia-anestesiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-silvio-cesar-mastologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-sergio-medeiros-urologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-rogerio-castro-reis-reumatologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "miriam-terra-garcia-lopes-psicologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-gabriel-gueba-ginecologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dra-laura-gomes-machado-pneumologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-luis-gustavo-belizario-xavier-radiologia-piumhi": [
+      "ws-medicos-piumhi"
+    ],
+    "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi": [
+      "pulmocardio-fisioterapia-piumhi"
+    ],
+    "dr-lucas-camargos-silva-felix-clinica-geral-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-gil-cesar-paiva-otorrinolaringologia-piumhi": [
+      "clinica-sao-rafael-unimed-piumhi"
+    ],
+    "dra-amanda-s-matos-generalista-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-arthur-santos-rezende-melo-generalista-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-saulo-rosa-ferreira-psiquiatria-piumhi": [
+      "centro-medico-odontologico-de-piumhi"
+    ],
+    "dra-ana-paula-soares-salviano-odontologia-piumhi": [
+      "orthoclinicas-piumhi"
+    ],
+    "dr-paulo-dos-reis-jardim-ortopedia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-messias-eustaquio-faria-alergologia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-hiago-antunis-silva-neurologia-piumhi": [
+      "clinica-mais-saude-gms-piumhi"
+    ],
+    "dr-matheus-fonseca-cirurgia-geral-piumhi": [
+      "santa-casa-piumhi"
+    ],
+    "dra-saygra-batista-sousa-pediatria-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-heraldo-francisco-costa-ginecologia-piumhi": [
+      "santa-casa-piumhi"
+    ],
+    "dra-mirian-sansoni-oftalmologia-piumhi": [
+      "clinica-sao-judas-tadeu-piumhi"
+    ],
+    "dr-rodrigo-terra-lasmar-ortopedia-piumhi": [
+      "santa-casa-piumhi"
+    ],
+    "dr-roberto-de-oliveira-santos-oftalmologia-piumhi": [
+      "clinica-olhos-roberto-santos-piumhi"
+    ],
+    "dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi": [
+      "clinica-sao-judas-tadeu-piumhi"
+    ],
+    "dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi": [
+      "santa-casa-piumhi"
+    ],
+    "maria-carolina-tome-moura-terapia-ocupacional-piumhi": [
+      "borboletando-piumhi"
+    ],
+    "katia-aparecida-soares-enfermagem-piumhi": [
+      "borboletando-piumhi"
+    ],
+    "dr-gustavo-craide-ortopedia-piumhi": [
+      "ws-medicos-piumhi"
+    ],
+    "dra-fernanda-helena-craide-dermatologia-piumhi": [
+      "ws-medicos-piumhi"
+    ],
+    "dra-julia-amelia-ricci-dermatologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-vinicius-costa-mota-dermatologia-piumhi": [
+      "clinica-sao-rafael-unimed-piumhi"
+    ],
+    "dra-simone-mota-bonisson-endocrinologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-humberto-franca-ferreira-radiologia-piumhi": [
+      "phd-piumhi-hospital-dia"
+    ],
+    "dr-matheus-lopes-sansoni-cirurgia-piumhi": [
+      "clinica-sao-judas-tadeu-piumhi"
+    ],
+    "dr-lancaster-de-souza-ortopedia-piumhi": [
+      "santa-casa-piumhi"
+    ],
+    "dr-jose-orlando-da-silva-pereira-urologia-piumhi": [
+      "santa-casa-piumhi"
+    ]
+  },
+  "professionalHighlights": [
+    "dr-paulo-henrique-faria-silva-oftalmologia-piumhi",
+    "dr-diego-mota-fernandes-ortopedia-piumhi",
+    "jaine-reis-psicologia-piumhi",
+    "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+    "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi",
+    "nayara-garcia-pediatria-pneumologia-infantil-piumhi",
+    "daisy-cristina-de-faria-nutricao-piumhi",
+    "reinaldo-lopes-soares-ortodontia-piumhi",
+    "victor-lopes-soares-ortodontia-piumhi",
+    "karla-soares-lopes-teixeira-ortodontia-piumhi",
+    "dra-raiza-luna-peixoto-anestesiologia-piumhi",
+    "dra-mirian-sansoni-oftalmologia-piumhi",
+    "gabriela-araujo-fisioterapia-pelvica-piumhi",
+    "patricia-terra-odontologia-piumhi",
+    "dra-simone-mota-bonisson-endocrinologia-piumhi",
+    "rodrigo-soares-costa-radiologia-piumhi",
+    "livia-pereira-implantodontia-piumhi",
+    "daniela-melo-farmacia-piumhi",
+    "cintia-bonisson-psicanalise-piumhi",
+    "dr-marcio-alves-da-cruz-junior-neurologia-piumhi",
+    "dr-sergio-paulo-mota-soares-oftalmologia-piumhi",
+    "dra-larissa-vaz-ginecologia-piumhi"
+  ],
+  "articleProfiles": {
+    "fisioterapia-respiratoria-quando-buscar": "ivana-mara-de-oliveira-rezende-fisioterapia-piumhi",
+    "cuidados-com-a-pele-dermatologia": "dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi",
+    "vida-saudavel-pequenas-mudancas": "daisy-cristina-de-faria-nutricao-piumhi",
+    "respiracao-na-infancia-sinais": "nayara-garcia-pediatria-pneumologia-infantil-piumhi",
+    "terapia-regenerativa-lesoes": "dr-diego-mota-fernandes-ortopedia-piumhi",
+    "cirurgia-refrativa-enxergar-sem-oculos": "dr-paulo-henrique-faria-silva-oftalmologia-piumhi"
+  }
+}

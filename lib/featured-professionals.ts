@@ -1,5 +1,7 @@
 /** Curadoria explícita e independente dos Profissionais em Destaque. */
-export const featuredProfessionalSlugs = new Set<string>([
+import { sourceEditorialHighlights } from "./source";
+
+export const featuredProfessionalSlugs = sourceEditorialHighlights ?? new Set<string>([
   "gabriela-araujo-fisioterapia-pelvica-piumhi",
   "patricia-terra-odontologia-piumhi",
   "dra-simone-mota-bonisson-endocrinologia-piumhi",
