@@ -41,7 +41,7 @@ export default function AdvertisePage() {
             <p className="eyebrow">Anuncie no Guia Saúde</p>
             <h1>Mostre sua marca para quem busca saúde em Piumhi.</h1>
             <p>Divulgue seu perfil, clínica, empresa, serviço ou marca no portal, nas matérias, no Podcast Conexão Saúde e na Revista Guia Saúde.</p>
-            <div className="commercial-actions"><a href={whatsapp} target="_blank" rel="noreferrer">Solicitar uma proposta <ArrowRight size={16} /></a><a href="#formatos">Ver formatos disponíveis <ArrowRight size={16} /></a></div>
+            <div className="commercial-actions"><a href={whatsapp} target="_blank" rel="noreferrer">Solicitar uma proposta <ArrowRight size={16} /></a><a href="#planos">Conhecer os planos <ArrowRight size={16} /></a></div>
           </div>
           <div className="commercial-media-kit" aria-label="Exemplos de canais do Guia Saúde">
             <span className="commercial-media-kit-label">Exemplos do ecossistema</span>
@@ -63,6 +63,20 @@ export default function AdvertisePage() {
       </div></section>
 
       <section className="shell commercial-value"><div className="commercial-section-heading"><p className="eyebrow">O Guia Saúde</p><h2>Um ecossistema regional de saúde e informação.</h2><p>Sua marca aparece durante a busca por profissionais, serviços e informações de saúde na cidade.</p></div><div className="commercial-fact-grid"><article><strong>{podcasts.length}</strong><span>episódios do Podcast Conexão Saúde</span></article><article><strong>{articles.length}</strong><span>matérias publicadas</span></article><article><strong>{magazineEditions.filter((edition) => edition.pdfUrl || edition.flipbook).length}</strong><span>edições digitalizadas da Revista Guia Saúde</span></article><article><strong>{publicProfessionals.length}</strong><span>perfis publicados no portal</span></article></div></section>
+
+      <section id="planos" className="shell commercial-plans" aria-labelledby="commercial-plans-title">
+        <div className="commercial-section-heading"><p className="eyebrow">Presença digital</p><h2 id="commercial-plans-title">Escolha a presença que faz sentido para você.</h2><p>Conheça as modalidades propostas para profissionais. Benefícios, valores e disponibilidade serão confirmados na proposta comercial.</p></div>
+        <div className="commercial-plan-grid">
+          {[
+            ["Gratuito", "Informações essenciais", ["Nome e especialidade", "Endereço e contato básico", "Presença na busca orgânica"]],
+            ["Essencial", "Perfil personalizado", ["Benefícios do gratuito", "Apresentação e galeria", "Canais de contato e redes sociais"]],
+            ["Destaque", "Visibilidade publicitária", ["Benefícios do Essencial", "Espaços patrocinados identificados", "Relatórios conforme disponibilidade"]],
+            ["Premium", "Presença multicanal", ["Benefícios do Destaque", "Divulgação em canais selecionados", "Condições comerciais na revista"]],
+          ].map(([name, subtitle, benefits]) => <article key={String(name)}><h3>{name}</h3><p>{subtitle}</p><ul>{(benefits as string[]).map(benefit => <li key={benefit}>{benefit}</li>)}</ul><a href="#proposta">Consultar condições <ArrowRight size={15} /></a></article>)}
+        </div>
+        <div className="commercial-business-plan"><div><h3>Planos para empresas e patrocinadores</h3><p>Clínicas, hospitais, laboratórios, farmácias e marcas podem solicitar propostas institucionais e campanhas combinadas no portal, revista, podcast, Instagram e aplicativos, conforme disponibilidade.</p></div><a href="#proposta">Solicitar proposta <ArrowRight size={15} /></a></div>
+        <div className="commercial-business-plan"><div><h3>Programa Profissionais Fundadores</h3><p>Registre seu interesse em condições especiais de lançamento. A inscrição não implica contratação nem garante disponibilidade.</p></div><a href="#proposta">Registrar interesse <ArrowRight size={15} /></a></div>
+      </section>
 
       <section className="commercial-showcase"><div className="shell"><div className="commercial-section-heading"><p className="eyebrow">Veja como sua marca pode aparecer</p><h2>Formatos integrados ao conteúdo do Guia Saúde.</h2></div><div className="commercial-examples"><article><BadgeCheck size={23} /><div><small>Perfil em destaque</small><h3>Presença clara na busca</h3><p>O perfil aparece em posição de maior visibilidade, sempre identificado como destaque.</p><span>Indicado para profissionais, clínicas e serviços cadastrados.</span></div></article><article><LayoutTemplate size={23} /><div><small>Banner no portal</small><h3>Campanha em posição selecionada</h3><p>Arte identificada como publicidade em áreas relacionadas ao Guia.</p><span>Pode apresentar campanha, serviço, evento ou marca.</span></div></article><article><Newspaper size={23} /><div><small>Conteúdo patrocinado</small><h3>Informação identificada com transparência</h3><p>Matérias e entrevistas em parceria recebem identificação editorial adequada.</p><span>Indicado para projetos e campanhas educativas.</span></div></article></div></div></section>
 
