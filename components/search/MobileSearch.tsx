@@ -77,6 +77,11 @@ const shortcuts: { label: string; href: string; Icon: Icon }[] = [
 export function MobileSearch(props: MobileSearchProps) {
   const { q, typeParam, type, isLanding, professionals, organizations, visibleCount } = props;
   const sheet = useRef<HTMLDetailsElement>(null);
+  const filterToggle = useRef<HTMLElement>(null);
+  const closeFilters = () => {
+    if (sheet.current) sheet.current.open = false;
+    filterToggle.current?.focus();
+  };
   const categoryLabel = props.categoryChoices.find((item) => item.key === props.category)?.label ?? props.category;
   const active: { key: string; label: string }[] = [
     props.profession ? { key: "profissao", label: props.profession } : null,
@@ -108,11 +113,11 @@ export function MobileSearch(props: MobileSearchProps) {
     </form>
 
       <div className="ms-chips">
-        <details className="ms-filter" ref={sheet}>
-          <summary><SlidersHorizontal size={16} /> Filtros{active.length ? ` · ${active.length}` : ""}</summary>
-          <div className="ms-filter-backdrop" onClick={() => { if (sheet.current) sheet.current.open = false; }} />
+        <details className="ms-filter" ref={sheet} onKeyDown={(event) => { if (event.key === "Escape" && sheet.current?.open) { event.preventDefault(); closeFilters(); } }}>
+          <summary ref={filterToggle}><SlidersHorizontal size={16} /> Filtros{active.length ? ` · ${active.length}` : ""}</summary>
+          <div className="ms-filter-backdrop" onClick={closeFilters} />
           <form className="ms-filter-panel" action="/buscar">
-            <header><div><h2>Filtros</h2><p>Encontre o cuidado que você precisa.</p></div><button type="button" aria-label="Fechar filtros" onClick={() => { if (sheet.current) sheet.current.open = false; }}><X size={18} /></button></header>
+            <header><div><h2>Filtros</h2><p>Encontre o cuidado que você precisa.</p></div><button type="button" aria-label="Fechar filtros" onClick={closeFilters}><X size={18} /></button></header>
             <input type="hidden" name="cidade" value="piumhi" />
             {typeParam ? <input type="hidden" name="tipo" value={typeParam} /> : null}
             <div className="ms-filter-fields"><label>Busca<input name="q" defaultValue={q} placeholder="Nome ou especialidade" /></label>
