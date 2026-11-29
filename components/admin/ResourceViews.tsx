@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowUp, Download, ExternalLink, Plus, Save, Search } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { EDITORIAL_STATUS, SLUG_PATTERN, downloadText, formatDate, formatDateTime, formatMoney, searchTerm, toCsv, type EditorialStatus } from "@/lib/admin/format";
@@ -346,6 +346,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
   const confirm = useConfirm();
   const prefill = useMemo(() => (id ? {} : prefillValues(resource, new URLSearchParams(params.toString()))), [id, resource, params]);
   const [tab, setTab] = useState("data");
+  const sectionPrefix = useId();
   const [values, setValues] = useState<Record<string, unknown> | null>(null);
   const [baseline, setBaseline] = useState("");
   const [loadedKey, setLoadedKey] = useState("");
@@ -484,6 +485,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
     }
   }
 
+  const dirty = JSON.stringify(values) !== baseline;
   const publishAllowed = can(resource.publishPermission ?? resource.permission);
   const transitions = resource.workflow && row && editable ? TRANSITIONS.filter((item) => item.from.includes(status) && (!item.publish || publishAllowed)) : [];
 
@@ -498,9 +500,13 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
       {!editable ? <p className="ga-note">Você pode consultar, mas não editar este módulo.</p> : null}
       {row ? <Tabs label="Seções do registro" active={tab} onChange={setTab} tabs={[{ key: "data", label: "Dados" }, { key: "history", label: "Histórico" }]} /> : null}
       {tab === "history" && row ? <HistoryPanel table={resource.table} id={String(row.id)} slug={row.slug as string | undefined} /> : (
-        <form className="ga-form" onSubmit={(event) => { event.preventDefault(); void save(); }} noValidate>
-          {sections.map((section) => (
-            <Card key={section} title={sections.length > 1 ? section : undefined}>
+        <form className="ga-form" onSubmit={(event) => { event.preventDefault(); if (!saving && editable) void save(); }} noValidate>
+          {sections.length > 1 ? <nav className="ga-editor-sections" aria-label="Seções do formulário">
+            {sections.map((section, index) => <a key={section} href={`#${sectionPrefix}-${index}`}>{section}</a>)}
+          </nav> : null}
+          {sections.map((section, index) => (
+            <div key={section} id={`${sectionPrefix}-${index}`} className="ga-editor-section">
+            <Card title={sections.length > 1 ? section : undefined}>
               <div className="ga-form-grid">
                 {resource.fields.filter((field) => (field.section ?? "Dados") === section).map((field) => (
                   <FieldInput key={field.key} field={field} value={values[field.key]} values={values} error={errors[field.key]}
@@ -509,6 +515,7 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
                 ))}
               </div>
             </Card>
+            </div>
           ))}
           {row ? (
             <Card title="Informações do registro">
@@ -522,9 +529,10 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
           {editable ? (
             <div className="ga-actionbar">
               <div className="ga-actionbar-status">
+                <span className="ga-editor-save-state" role="status">{saving ? "Salvando…" : dirty ? "Alterações não salvas" : row ? "Sem alterações pendentes" : "Novo registro"}</span>
                 {transitions.map((item) => (
                   <Button key={item.label} size="sm" variant={item.tone === "danger" ? "danger" : item.tone === "primary" ? "primary" : "secondary"}
-                    onClick={() => transition(item.to, item.confirm)}>{item.label}</Button>
+                    disabled={saving} onClick={() => transition(item.to, item.confirm)}>{item.label}</Button>
                 ))}
               </div>
               <Button type="submit" variant="primary" loading={saving}><Save size={16} aria-hidden="true" />{row ? "Salvar alterações" : "Salvar rascunho"}</Button>
