@@ -94,3 +94,13 @@ O pacote do app traz todos os perfis, mas os dados de cada perfil (contatos, Wha
 - Perfis novos ainda precisam de nova versão do app para ganhar página própria. Matérias continuam dentro do pacote.
 - Podcast: a lista vem de `/app-data/podcasts.json`; episódios novos do YouTube entram a cada deploy da Vercel (ver [sem-github-actions.md](sem-github-actions.md)).
 - Revista: as páginas são lidas do site (ver "Revista no aplicativo").
+
+## Chave pública do Supabase nos aplicativos
+
+Os aplicativos embutem, no momento do build, a chave **pública** (publishable) do Supabase, usada no login e na área restrita. Ela **não fica no código-fonte**.
+
+- **Build local:** copie `.env.example` para `.env.local` (fora do Git) e preencha `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` com a chave `sb_publishable_…` (Supabase → Settings → API Keys).
+- **Workflows do GitHub** (Android e iOS, disparo manual): cadastre a mesma chave em *Settings → Secrets and variables → Actions → Variables*, com o nome `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. É uma variável, não um segredo, porque a chave é pública.
+- O build **falha** se a chave estiver ausente ou se alguém colocar por engano uma chave privilegiada (`sb_secret_…` ou `service_role`). Quem faz essa verificação é `scripts/check-public-env.mjs`.
+
+**Atualização pendente das lojas.** As versões já instaladas levam a chave antiga, que não está mais registrada. O conteúdo público continua funcionando, mas o login dentro do app só volta numa nova versão gerada com a chave atual. Gere e publique as novas versões **depois** de concluída a integração da etapa 10, com autorização.

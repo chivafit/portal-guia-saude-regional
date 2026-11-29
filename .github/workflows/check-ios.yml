@@ -29,6 +29,9 @@ jobs:
         run: npm ci
 
       - name: Gerar e sincronizar o portal
+        env:
+          # Chave PÚBLICA do Supabase (publishable). Cadastre em Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: npm run build:app
 
       - name: Compilar para o simulador

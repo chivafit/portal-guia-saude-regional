@@ -32,4 +32,7 @@ jobs:
 
       - name: Executar gate de release
         # Simula o deploy da Vercel (inclui /aplicativo/ e /anuncie/ de site-publico).
+        env:
+          # Chave PÚBLICA do Supabase (publishable). Cadastre em Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: APPLY_PUBLIC_SITE=1 npm run validate:release
