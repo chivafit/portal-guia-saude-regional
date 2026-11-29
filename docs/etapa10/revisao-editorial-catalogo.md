@@ -26,7 +26,9 @@ A comparação cobre os campos que existem no banco. Os campos do site que ainda
 
 Os 267 registros estão todos em `draft`, nenhum está arquivado e todos têm cidade. Não há registro fora do manifesto nem registro de QA.
 
-## Correções que dependem de aprovação
+## Correções (aprovadas em 2026-11-29)
+
+O responsável aprovou as correções 1 a 4 e a publicação dos 150 profissionais. A migration `20261130103000` implementa as correções e não foi aplicada.
 
 Os detalhes estão em `correcoes-cadastrais.md`.
 

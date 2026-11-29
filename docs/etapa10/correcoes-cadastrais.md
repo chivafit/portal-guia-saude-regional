@@ -1,4 +1,6 @@
-# Etapa 10 — Correções cadastrais para aprovação
+# Etapa 10 — Correções cadastrais
+
+**Itens 1 a 4 aprovados pelo responsável em 2026-11-29.** Estão implementados em `supabase/migrations/20261130103000_catalog_corrections.sql`, com rollback e o teste `npm run test:catalog-corrections`. A migration **ainda não foi aplicada** em produção.
 
 Levantamento de 2026-11-29, feito só com leitura: a fonte estática (o que o portal exibe hoje) comparada com o banco de produção.
 
@@ -20,13 +22,14 @@ Revisado em 2026-11-29 com comparação campo a campo. A revisão anterior propu
 - No banco, `public_data.imageUrl` é **idêntico** à imagem do catálogo e ao `/app-data/podcasts.json` nos 27 episódios. Não há divergência nesse campo.
 - A coluna pública `cover_url` repete a mesma imagem. A capa horizontal de 18 episódios **não está no banco**.
 
-**Proposta**
-- Gravar só a coluna `cover_url` com a capa horizontal do site.
-- Manter `imageUrl` como está, para não alterar o catálogo nem o app.
+**Proposta aprovada, com um ajuste técnico**
+- A capa horizontal vai para a chave nova `coverUrl` da projeção pública, e não para a coluna `cover_url`.
+- O motivo: o gatilho `authz.public_json_sync` copia `cover_url` para `imageUrl` em toda alteração de podcast. Gravar a capa na coluna mudaria a imagem do catálogo e do app.
+- O resultado é o aprovado: a capa fica no banco, e `imageUrl` e `cover_url` ficam como estão.
 
 Os outros 9 episódios não mudam: 5 miniaturas do YouTube e 3 capas próprias já coincidem, e `neurologia-marcio-jr` não tem imagem nem no site.
 
-| # | Episódio | `cover_url` atual (banco) | `cover_url` proposto (capa do site) |
+| # | Episódio | Imagem atual no banco (`imageUrl` e `cover_url`, sem mudança) | `coverUrl` novo (capa do site) |
 |---|---|---|---|
 | 1 | `fisioterapia-pelvica-gabriela-araujo` | `/professionals/gabriela-araujo-fisioterapia-pelvica-piumhi.jpg` | `/podcast/gabriela-araujo-fisioterapia-pelvica-horizontal.png` |
 | 2 | `estetica-regenerativa-patricia-terra` | `/professionals/patricia-terra-odontologia-piumhi.jpg` | `/podcast/patricia-terra-estetica-regenerativa-horizontal.png` |

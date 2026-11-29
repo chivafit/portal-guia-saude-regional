@@ -21,7 +21,7 @@ Todas obrigatórias:
 1. **Backup:** backup real e restauração isolada concluídos pelo Codex (647 verificações e 96 objetos conferidos).
 2. **Homologação final** do Codex sobre a cópia real: Auth, PostgREST, RBAC, e as migrations `20261130101000` e `20261130102000` aplicadas e revertidas na cópia.
 3. **Histórico de migrations** alinhado: as versões do Git batem com as do banco.
-4. **Correções cadastrais** de `correcoes-cadastrais.md` aprovadas e aplicadas antes, ou excluídas explicitamente deste lote.
+4. **Correções cadastrais** aprovadas em 2026-11-29 e aplicadas antes (`20261130103000`).
 5. **Backup de véspera:** um backup lógico novo, feito no mesmo dia da janela, com checksum registrado.
 6. **Autorização escrita** do responsável, citando este documento e o lote.
 
@@ -42,6 +42,8 @@ A lista exata de slugs é a do manifesto `catalogo-publico-inicial.json` (Codex)
 ## Execução de cada lote
 
 O passo crítico é o efeito colateral dos gatilhos. A atualização de `published` dispara `authz.public_json_sync`, que **reescreve** partes de `public_profile` e `public_record` a partir das colunas (por exemplo, `summary` vem de `bio`). Se uma coluna divergir do JSON, o dado público muda **ao publicar**. Por isso cada lote compara o `public_data` antes e depois, dentro da mesma transação, e desfaz tudo se houver qualquer diferença.
+
+**Exceção prevista no lote 3 (podcasts):** em `neurologia-marcio-jr`, o gatilho grava `imageUrl = ""` no lugar da chave ausente, porque o episódio não tem imagem. É a única diferença aceita. O lote confere as outras 26 linhas pelo hash e essa linha campo a campo.
 
 Consulta de leitura em produção, feita em 2026-11-29: **0 divergências** entre colunas e JSON público nos 150 profissionais e nos 68 estabelecimentos. Hoje, portanto, o gatilho não alteraria nada. A conferência continua obrigatória, porque as correções cadastrais e as edições no painel podem mudar isso até a janela.
 
