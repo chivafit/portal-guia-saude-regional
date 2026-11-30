@@ -121,7 +121,7 @@ O funil exige acesso de gestão comercial e depende da liberação do CRM. Se ap
 
 - **Planos comerciais:** crie o plano (nome, público, preço mensal e anual). Ele começa como **Rascunho**; mude a situação para **Ativo** quando for vender e para **Arquivado** quando sair de linha (contratos antigos não mudam). Plano gratuito: deixe o preço vazio.
 - **Benefícios:** no plano, clique em **Adicionar benefício**. Cada benefício tem nome, quantidade (ex.: 10 fotos) e pode ser desativado sem apagar.
-- **Promoções:** desconto em % ou em R$, campanha com período, ou **Parceiro fundador** com limite de contratos (ex.: os 20 primeiros).
+- **Promoções:** desconto em % ou em R$, campanha com período, ou **Parceiro fundador** com limite de contratos (ex.: os 30 primeiros, como em Profissionais Fundadores).
 - **Anunciantes:** nome, responsável, contatos e vínculos. No cadastro, a lista **Contratos** mostra tudo o que o anunciante contratou e tem o botão **Novo contrato**.
 - **Contratos:** anunciante, plano, promoção, ciclo (mensal, anual ou avulso), **valor acordado** (já com desconto), início e término. Situação **Vigente** entra no MRR. Contratos não são apagados: use **Encerrado** ou **Cancelado**.
   - **Lançar pagamento:** dentro do contrato; vencimento e valor já vêm preenchidos.
@@ -135,7 +135,7 @@ O funil exige acesso de gestão comercial e depende da liberação do CRM. Se ap
   - **Comercial:** contratado. Um destaque editorial não pode virar comercial.
 - **Indicadores:** contagens reais com exportação CSV.
 
-Os valores de referência (Plus R$ 59,90, Premium R$ 119,90, Premium 360 R$ 249,90, Empresarial R$ 149,90, Empresarial Premium R$ 299,90; Essencial gratuito) **não estão cadastrados**: cadastre-os quando a decisão comercial for tomada.
+Os planos aprovados **estão cadastrados** desde 30/11/2026 (`supabase/seeds/catalogo-comercial-aprovado.sql`): Gratuito; Essencial R$ 49,90/mês (R$ 499,00/ano); Destaque R$ 99,90/mês (R$ 999,00/ano); Premium R$ 199,90/mês (R$ 1.999,00/ano); Empresa Essencial R$ 149,90; Empresa Destaque R$ 299,90; Empresa Premium R$ 499,90; Patrocínio institucional a partir de R$ 990,00/mês, sob proposta. A promoção **Profissionais Fundadores** (Destaque por R$ 69,90/mês durante 12 meses, 30 vagas) também está ativa. Não altere nomes de planos: a proposta localiza o plano pelo nome. Detalhes em `docs/operacao/manual-operacional.md`, seção 0.
 
 ## 12. Solicitações
 
