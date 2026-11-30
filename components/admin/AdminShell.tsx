@@ -190,7 +190,7 @@ function AccountMenu({ state }: { state: AuthState }) {
   const initials = name.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
   return (
     <div className="ga-account" ref={ref}>
-      <button ref={buttonRef} type="button" className="ga-account-button" aria-controls={open ? menuId : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button ref={buttonRef} type="button" className="ga-account-button" aria-label="Minha conta" aria-controls={open ? menuId : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <span className="ga-avatar" aria-hidden="true">{initials || "GS"}</span>
         <span className="ga-account-name" title={name}>{state.access.full_name || "Minha conta"}</span>
       </button>

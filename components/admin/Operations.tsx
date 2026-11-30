@@ -354,8 +354,8 @@ export function CalendarPanel({ table, path, titleKey, select }: { table: "pharm
     </div>}>
       {error ? <ErrorState message={error} /> : null}
       {overlaps.length ? <div className="ga-error" role="alert"><AlertTriangle size={16} aria-hidden="true" /><span>Sobreposição de plantões da mesma farmácia: {overlaps.join(" · ")}</span></div> : null}
-      <div className={`ga-calendar${loading ? " is-stale" : ""}`} role="grid" aria-label={`Calendário de ${label}`}>
-        {WEEKDAYS.map((day) => <div key={day} className="ga-cal-head" role="columnheader">{day}</div>)}
+      <div className={`ga-calendar${loading ? " is-stale" : ""}`} role="group" aria-label={`Calendário de ${label}`}>
+        {WEEKDAYS.map((day) => <div key={day} className="ga-cal-head">{day}</div>)}
         {days.map((day) => {
           const key = dayKey(day);
           const items = (data ?? []).filter((row) => {
@@ -364,8 +364,8 @@ export function CalendarPanel({ table, path, titleKey, select }: { table: "pharm
             return start <= key && key <= end;
           });
           return (
-            <div key={key} role="gridcell" className={`ga-cal-day${day.getUTCMonth() !== cursor.month ? " is-out" : ""}`}>
-              <span className="ga-cal-num">{day.getUTCDate()}</span>
+            <div key={key} className={`ga-cal-day${day.getUTCMonth() !== cursor.month ? " is-out" : ""}`}>
+              <time className="ga-cal-num" dateTime={key}>{day.getUTCDate()}</time>
               {items.slice(0, 3).map((row) => <Link key={String(row.id)} href={`${path}?id=${row.id}`} className="ga-cal-item">{String(getPath(row, titleKey) ?? "")}</Link>)}
               {items.length > 3 ? <small>+{items.length - 3}</small> : null}
             </div>
