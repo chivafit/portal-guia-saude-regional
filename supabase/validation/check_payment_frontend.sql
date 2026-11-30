@@ -4,8 +4,30 @@ begin read only;
 
 do $$
 declare
+  draft_rpc regprocedure := to_regprocedure('public.crm_create_contract_draft(uuid,date,uuid)');
   payment_rpc regprocedure := to_regprocedure('public.commercial_create_payment(uuid,jsonb)');
 begin
+  if exists (
+    select version from (values ('20261130110000'), ('20261130111000')) as expected(version)
+    except select version from supabase_migrations.schema_migrations
+  ) or to_regclass('public.crm_opportunities') is null
+    or to_regclass('public.crm_proposals') is null
+    or to_regclass('public.crm_acceptances') is null
+    or to_regclass('authz.founder_places') is null
+    or draft_rpc is null
+    or not has_function_privilege('authenticated', draft_rpc, 'EXECUTE')
+    or has_function_privilege('anon', draft_rpc, 'EXECUTE')
+    or exists (
+      select 1 from pg_policy where polname = 'crm_paused'
+        and polrelid = to_regclass('public.crm_opportunities')
+    )
+    or not exists (
+      select 1 from pg_trigger where tgname = 'crm_founder_contract'
+        and tgrelid = to_regclass('public.commercial_contracts') and tgenabled = 'O'
+    ) then
+    raise exception 'A cadeia comercial e a proteção das 30 vagas Fundadores precisam estar ativas.';
+  end if;
+
   if not exists (
     select 1 from supabase_migrations.schema_migrations where version = '20261130112000'
   ) then

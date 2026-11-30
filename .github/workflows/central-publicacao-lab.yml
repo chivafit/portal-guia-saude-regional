@@ -1,0 +1,85 @@
+name: Central de Publicação (laboratório)
+
+on:
+  push:
+    branches:
+      - codex/central-publicacao-hospedada
+    paths:
+      - '.github/workflows/central-publicacao-lab.yml'
+  workflow_dispatch:
+    inputs:
+      send_preview:
+        description: Enviar ao Cloudflare de laboratório
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: central-publicacao-lab
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Gerar artefato público de laboratório
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Gerar e conferir export sem acessar o banco oficial
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+        run: |
+          npx --no-install next build --webpack
+          node --import tsx scripts/export-app-data.ts
+          rm -rf out/{admin,api,atualizar-fotos,confirmar-email,login,minha-conta,recuperar-senha,redefinir-senha,aceitar-convite,configurar-mfa,CNAME}
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > out/_headers
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          test -s out/index.html
+          test -s out/sitemap.xml
+          node -e 'for (const name of ["profiles", "podcasts", "podcast-youtube"]) JSON.parse(require("node:fs").readFileSync("out/app-data/"+name+".json"))'
+          (cd out && find . -path '*/.*' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum) > checksums.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-lab-${{ github.sha }}
+          path: |
+            out/
+            checksums.sha256
+          retention-days: 1
+          if-no-files-found: error
+
+  preview:
+    name: Enviar exclusivamente ao projeto de laboratório
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.send_preview && github.repository == 'chivafit/portal-guia-saude-regional' && github.ref == 'refs/heads/codex/central-publicacao-hospedada' }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment: cloudflare-central-lab
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: central-lab-${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verificar os bytes aprovados
+        run: (cd out && sha256sum --check --quiet ../checksums.sha256)
+      - name: Enviar prévia isolada
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CENTRAL_LAB_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CENTRAL_LAB_PAGES_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+          CENTRAL_LAB_PAGES_PROJECT: ${{ vars.CENTRAL_LAB_PAGES_PROJECT }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CENTRAL_LAB_PAGES_PROJECT" =~ ^guia-saude-central-lab(-[a-z0-9]+)?$ ]]
+          npx --yes wrangler@4.92.0 pages deploy out --project-name "$CENTRAL_LAB_PAGES_PROJECT" --branch central-hospedada

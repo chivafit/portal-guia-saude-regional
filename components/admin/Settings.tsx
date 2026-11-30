@@ -209,7 +209,7 @@ export function PermissionsScreen() {
     <>
       <PageHeader eyebrow="Configurações" title="Permissões" description="Matriz em vigor no banco de dados. Mudanças na matriz são feitas por migration revisada, nunca pela interface." />
       {error ? <ErrorState message={error} /> : loading || !data ? <Skeleton /> : (
-        <div className="ga-table-wrap"><table className="ga-table is-matrix">
+        <div className="ga-table-wrap" tabIndex={0} role="region" aria-label="Matriz de permissões"><table className="ga-table is-matrix">
           <thead><tr><th scope="col">Permissão</th>{data.roles.map((role) => <th key={String(role.key)} scope="col">{String(role.label)}</th>)}</tr></thead>
           <tbody>{data.permissions.map((permission) => (
             <tr key={String(permission.key)}>

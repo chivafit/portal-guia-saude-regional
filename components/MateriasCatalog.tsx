@@ -28,11 +28,6 @@ export function MateriasCatalog({articles,latestEpisode}:{articles:EditorialArti
    <span className={`cn-feature-art${feature.image?"":" is-empty"}`} style={feature.image?{backgroundImage:`url(${feature.image})`}:undefined}>{feature.image?null:<BookOpen size={40} aria-hidden="true"/>}<span className="cn-pill">{feature.category}</span></span>
    <span className="cn-feature-body"><strong className="cn-feature-title">{feature.title}</strong><span className="cn-meta">{byline(feature)}</span></span>
   </Link>:<div className="ms-empty"><strong>Nenhum conteúdo neste tema</strong><p>Escolha outro tema.</p></div>}
-  {latestEpisode?<Link href={`/podcast?episodio=${encodeURIComponent(latestEpisode.slug)}`} className="cn-listen">
-   <span className="cn-listen-icon" aria-hidden="true"><PodcastCover episode={latestEpisode}/></span>
-   <span className="cn-listen-copy"><small>Episódio novo · Conexão Saúde</small><strong>{latestEpisode.topic}</strong></span>
-   <span className="cn-listen-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
-  </Link>:null}
   <div className="cn-topics" role="tablist" aria-label="Temas">{usedTopics.map(t=><button type="button" role="tab" aria-selected={topic===t} key={t} className={topic===t?"active":""} onClick={()=>{setTopic(t);setCount(8)}}>{t}</button>)}</div>
   {recent.length?<><div className="cn-section-head"><h2>{topic==="Mais recentes"?"Mais recentes":topic}</h2></div>
   <div className="cn-list">{recent.map(a=><Link href={`/materias/${a.slug}`} className="cn-card" key={a.slug}>
@@ -41,5 +36,10 @@ export function MateriasCatalog({articles,latestEpisode}:{articles:EditorialArti
    <ArrowRight size={18} aria-hidden="true"/>
   </Link>)}</div></>:null}
   {catalog.length>count+1?<button type="button" className="ms-more" onClick={()=>setCount(c=>c+6)}>Ver mais matérias</button>:null}
+  {latestEpisode?<Link href={`/podcast?episodio=${encodeURIComponent(latestEpisode.slug)}`} className="cn-listen">
+   <span className="cn-listen-icon" aria-hidden="true"><PodcastCover episode={latestEpisode}/></span>
+   <span className="cn-listen-copy"><small>Episódio novo · Conexão Saúde</small><strong>{latestEpisode.topic}</strong></span>
+   <span className="cn-listen-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
+  </Link>:null}
  </div></main>
 }

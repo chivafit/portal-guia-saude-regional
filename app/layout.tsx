@@ -9,6 +9,7 @@ import { GuiaSaudeLogoGradients } from "@/components/GuiaSaudeLogo";
 import { GlobalSiteFooter } from "@/components/GlobalSiteFooter";
 import { defaultDescription, siteName, siteUrl } from "@/lib/seo";
 /* Portal foundation and merged canonical interface. */
+import "./ds/tokens.css";
 import "./globals.css";
 import "./portal-canonical.css";
 
