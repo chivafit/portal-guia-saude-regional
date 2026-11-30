@@ -1,0 +1,107 @@
+{
+ "modelos_9_larguras": {
+  "carregamentos": 306,
+  "status_nao_200": [
+   [
+    "/atualizar-fotos/",
+    404
+   ]
+  ],
+  "overflow": 0,
+  "erros_console": 0,
+  "requisicoes_falhas": [
+   "404 /atualizar-fotos/"
+  ],
+  "alvos_menor_24px_390": 83,
+  "rotas_com_alvo_pequeno_390": 11,
+  "h1_diferente_de_1": [
+   "/",
+   "/buscar/"
+  ]
+ },
+ "sitemap_252_390_1440": {
+  "carregamentos": 504,
+  "status_nao_200": [],
+  "overflow": 0,
+  "erros_console": 0,
+  "requisicoes_falhas": [],
+  "alvos_menor_24px_390": 416,
+  "rotas_com_alvo_pequeno_390": 162,
+  "h1_diferente_de_1": [
+   "/"
+  ]
+ },
+ "admin_30_3_larguras": {
+  "carregamentos": 90,
+  "status_nao_200": [],
+  "overflow": 0,
+  "erros_console": 0,
+  "requisicoes_falhas": [],
+  "alvos_menor_24px_390": 0,
+  "rotas_com_alvo_pequeno_390": 0,
+  "h1_diferente_de_1": []
+ },
+ "axe_main_local": {
+  "paginas_larguras": 66,
+  "violacoes": {
+   "color-contrast": {
+    "nos": 64,
+    "paginas": [
+     "/@1440",
+     "/cidades/piumhi/@1440",
+     "/cidades/piumhi/@390",
+     "/favoritos/@390",
+     "/materias/@390",
+     "/materias/prevencao-na-rotina/@390",
+     "/podcast/@390",
+     "/revista/@1440",
+     "/revista/@390",
+     "/sobre/@1440",
+     "/sobre/@390"
+    ]
+   },
+   "aria-prohibited-attr": {
+    "nos": 2,
+    "paginas": [
+     "/revista/13a-edicao/@1440",
+     "/revista/13a-edicao/@390"
+    ]
+   }
+  },
+  "focaveis_em_aria_hidden": 0
+ },
+ "axe_site_servido": {
+  "paginas_larguras": 66,
+  "violacoes": {
+   "color-contrast": {
+    "nos": 64,
+    "paginas": [
+     "/@1440",
+     "/cidades/piumhi/@1440",
+     "/cidades/piumhi/@390",
+     "/favoritos/@390",
+     "/materias/@390",
+     "/materias/prevencao-na-rotina/@390",
+     "/podcast/@390",
+     "/revista/@1440",
+     "/revista/@390",
+     "/sobre/@1440",
+     "/sobre/@390"
+    ]
+   },
+   "aria-prohibited-attr": {
+    "nos": 2,
+    "paginas": [
+     "/revista/13a-edicao/@1440",
+     "/revista/13a-edicao/@390"
+    ]
+   }
+  },
+  "focaveis_em_aria_hidden": 0
+ },
+ "axe_admin": {
+  "paginas_larguras": 30,
+  "violacoes": {},
+  "focaveis_em_aria_hidden": 0
+ }
+}

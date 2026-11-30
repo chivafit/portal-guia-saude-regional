@@ -1,0 +1,33 @@
+/*
+ * Correção impeditiva de acessibilidade (WCAG 1.4.3) da página da cidade.
+ * A regra "Sem degradês decorativos" (portal-canonical.css) removeu o fundo escuro dos
+ * cartões de matéria e podcast, mas o texto continuou branco: contraste 1,06:1 (ilegível).
+ * Aqui os dois cartões passam a seguir o padrão plano do redesign: superfície clara e
+ * texto em tinta. Escopo restrito a estes cartões; nenhuma outra página carrega este arquivo.
+ */
+html body .city-content-editorial-card.city-editorial-article,
+html body .city-editorial-podcast {
+  background-color: var(--gs-surface) !important;
+  border: 1px solid var(--gs-divider) !important;
+  color: var(--gs-ink) !important;
+}
+html body :is(.city-content-editorial-card.city-editorial-article, .city-editorial-podcast) :is(strong, h3) {
+  color: var(--gs-ink) !important;
+}
+html body :is(.city-content-editorial-card.city-editorial-article, .city-editorial-podcast) p {
+  color: var(--gs-ink-muted) !important;
+}
+html body :is(.city-content-editorial-card.city-editorial-article, .city-editorial-podcast) :is(a, em, span) {
+  color: var(--gs-link) !important;
+}
+
+/* Textos auxiliares da página da cidade: de 3,7–4,1:1 para 5,8:1 (--gs-ink-muted sobre --gs-page). */
+html body .city-care-intro-head > p:nth-child(3),
+html body #materias > div:first-child > p:nth-child(3) {
+  color: var(--gs-ink-muted) !important;
+}
+/* Rótulo do bloco final, sobre o azul-marinho: de 2,2:1 para 7,8:1. */
+/* :not(#gs) duplicado supera a regra genérica de rótulos em portal-canonical.css, que usa :not(#gs). */
+html body .city-final-cta .eyebrow:not(#gs):not(#gs) {
+  color: var(--gs-brand-light) !important;
+}

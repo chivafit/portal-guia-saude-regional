@@ -210,8 +210,19 @@ export function HighlightsScreen() {
   async function setEditorial(row: Row, featured: boolean) {
     if (!(await confirm({ title: featured ? "Ativar destaque editorial?" : "Remover destaque editorial?", message: "Destaque editorial é escolha da equipe, sem relação comercial.", confirmLabel: "Confirmar" }))) return;
     const table = row.kind === "professional" ? "professionals" : "organizations";
-    const { error: updateError } = await getSupabase().from(table).update(featured ? { featured: true, featured_kind: "editorial" } : { featured: false, featured_kind: null }).eq("id", row.id);
-    if (updateError) toast("error", errorMessage(updateError)); else { toast("success", "Destaque editorial atualizado (salvo no banco)."); reload(); candidates.reload(); }
+    const state = featured ? { featured: true, featured_kind: "editorial" } : { featured: false, featured_kind: null };
+    const update = getSupabase().from(table).update(state).eq("id", row.id);
+    const eligible = featured ? update.is("featured_kind", null) : update.eq("featured_kind", "editorial");
+    const { data: saved, error: updateError } = await eligible.select("id, featured, featured_kind").maybeSingle();
+    if (updateError) {
+      toast("error", errorMessage(updateError));
+    } else if (!saved || saved.id !== row.id || saved.featured !== state.featured || saved.featured_kind !== state.featured_kind) {
+      toast("error", "O destaque não foi alterado. Confira o estado atual antes de tentar novamente.");
+    } else {
+      toast("success", featured ? "Destaque editorial ativado." : "Destaque editorial removido.");
+    }
+    reload();
+    candidates.reload();
   }
 
   const actions = (row: Row) => {
@@ -343,8 +354,8 @@ export function CalendarPanel({ table, path, titleKey, select }: { table: "pharm
     </div>}>
       {error ? <ErrorState message={error} /> : null}
       {overlaps.length ? <div className="ga-error" role="alert"><AlertTriangle size={16} aria-hidden="true" /><span>Sobreposição de plantões da mesma farmácia: {overlaps.join(" · ")}</span></div> : null}
-      <div className={`ga-calendar${loading ? " is-stale" : ""}`} role="grid" aria-label={`Calendário de ${label}`}>
-        {WEEKDAYS.map((day) => <div key={day} className="ga-cal-head" role="columnheader">{day}</div>)}
+      <div className={`ga-calendar${loading ? " is-stale" : ""}`} role="group" aria-label={`Calendário de ${label}`}>
+        {WEEKDAYS.map((day) => <div key={day} className="ga-cal-head">{day}</div>)}
         {days.map((day) => {
           const key = dayKey(day);
           const items = (data ?? []).filter((row) => {
@@ -353,8 +364,8 @@ export function CalendarPanel({ table, path, titleKey, select }: { table: "pharm
             return start <= key && key <= end;
           });
           return (
-            <div key={key} role="gridcell" className={`ga-cal-day${day.getUTCMonth() !== cursor.month ? " is-out" : ""}`}>
-              <span className="ga-cal-num">{day.getUTCDate()}</span>
+            <div key={key} className={`ga-cal-day${day.getUTCMonth() !== cursor.month ? " is-out" : ""}`}>
+              <time className="ga-cal-num" dateTime={key}>{day.getUTCDate()}</time>
               {items.slice(0, 3).map((row) => <Link key={String(row.id)} href={`${path}?id=${row.id}`} className="ga-cal-item">{String(getPath(row, titleKey) ?? "")}</Link>)}
               {items.length > 3 ? <small>+{items.length - 3}</small> : null}
             </div>

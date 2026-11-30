@@ -1,0 +1,42 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-29T22:08:19Z"
+ },
+ "title": "Guia Saúde",
+ "namespace": "GuiaSaude",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "guia-saude-simbolo.svg"
+   ],
+   "files": {
+    "guia-saude-simbolo.svg": {
+     "name": "guia-saude-simbolo.svg",
+     "blob": "8649c5d3a729b6fba3282d37a1df3607",
+     "size": 1388,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Iara",
+  "at": "2026-11-30T12:50:55Z",
+  "via": "Claude (chat)",
+  "note": "Fundido com a Proposta 0.1: paleta A (Azul Guia), cores de estado, campos, mensagens, modal, estados vazio/carregamento, tabela, cartão de estabelecimento e layout"
+ }
+}

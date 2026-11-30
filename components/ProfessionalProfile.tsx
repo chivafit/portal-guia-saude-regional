@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BadgeCheck, Building2, MapPin, MessageCircle, Mic2, Navigation, Phone, Play, Stethoscope } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, Building2, CreditCard, MapPin, MessageCircle, Mic2, Navigation, Phone } from "lucide-react";
 import { ProfessionalImage } from "@/components/ProfessionalImage";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProfileShareButton } from "@/components/ProfileShareButton";
 import type { ProfileView } from "@/lib/profile-view";
+import s from "./ProfessionalProfile.module.css";
 
 // Usa o "www" direto: o domínio sem www responde com redirecionamento 308 sem CORS, o que bloquearia a leitura no app.
 const LIVE_DATA_URL = "https://www.guiasaude.app.br/app-data/profiles.json";
@@ -88,95 +89,111 @@ export function ProfessionalProfile({ initial, builtAt }: { initial: ProfileView
 
   const p = live;
   const favorite = { slug: p.slug, name: p.name, profession: p.profession, specialty: p.specialty, city: p.city, organization: p.organization, imageUrl: p.imageUrl };
-  const neighborhood = neighborhoodFrom(p.locations[0]?.address ?? "");
-  const eyebrow = [p.professionLabel, p.specialty].filter(Boolean).filter((value, index, list) => list.indexOf(value) === index).join(" · ");
+  const firstLocation = p.locations[0];
+  const neighborhood = neighborhoodFrom(firstLocation?.address ?? "");
+  const registration = p.registration.split("·")[0].trim();
   const hasContact = Boolean(p.primaryWhats || p.primaryPhone || p.primaryMapHref);
-  const primaryAction = p.primaryWhats
-    ? <a className="pf-btn pf-btn-primary" href={p.primaryWhats} target="_blank" rel="noreferrer"><MessageCircle size={19} />WhatsApp</a>
-    : p.primaryPhone ? <a className="pf-btn pf-btn-primary" href={`tel:+${p.primaryPhone}`}><Phone size={19} />Ligar</a> : null;
-  const routeAction = p.primaryMapHref ? <a className="pf-btn pf-btn-dark" href={p.primaryMapHref} target="_blank" rel="noopener noreferrer"><Navigation size={19} />Como chegar</a> : null;
+  const phoneLabel = p.primaryPhoneLabel || "Ligar";
 
-  return <main className={`profile-page-clean pf-page${hasContact ? " has-actionbar" : ""}`}>
-    <div className="pf-hero" aria-hidden="true" />
-    <div className="pf-wrap">
-      <div className="pf-topbar">
-        <Link className="pf-icon-btn" href={backHref} aria-label="Voltar para a busca"><ArrowLeft size={20} /></Link>
-        <span className="pf-topbar-title" aria-hidden="true">Detalhes</span>
-        <div className="pf-topbar-actions"><FavoriteButton compact professional={favorite} /><ProfileShareButton name={p.name} url={p.canonicalUrl} /></div>
+  return <main className={`profile-page-clean pf-page ${s.page}`}>
+    <div className={s.wrap}>
+      <div className={s.topbar}>
+        <Link className={s.iconBtn} href={backHref} aria-label="Voltar para a busca"><ArrowLeft size={20} aria-hidden="true" /></Link>
+        <nav className={s.crumbs} aria-label="Trilha"><Link href="/">Início</Link><span aria-hidden="true">/</span><Link href={backHref}>Profissionais</Link>{p.specialty ? <><span aria-hidden="true">/</span><Link href={`/buscar?cidade=piumhi&tipo=professionals&especialidade=${encodeURIComponent(p.specialty)}`}>{p.specialty}</Link></> : null}<span aria-hidden="true">/</span><span>{p.name}</span></nav>
+        <div className={s.topActions}><span className={s.round}><FavoriteButton compact professional={favorite} /></span><span className={s.round}><ProfileShareButton name={p.name} url={p.canonicalUrl} /></span></div>
       </div>
 
-      <div className="pf-grid">
-        <div className="pf-main">
-          <section className="pf-hero-card">
-            <div className={`pf-photo${p.hasRealPhoto ? "" : " is-initials"}`} aria-hidden="true">
-              {p.hasRealPhoto && p.imageUrl ? <ProfessionalImage src={p.imageUrl} sizes="100vw" eager fetchPriority="high" /> : <span>{p.initials}</span>}
+      <div className={s.grid}>
+        <div className={s.main}>
+          <section className={`${s.card} ${s.identity}`}>
+            <div className={s.photo} aria-hidden="true">
+              {p.hasRealPhoto && p.imageUrl ? <ProfessionalImage src={p.imageUrl} sizes="152px" eager fetchPriority="high" /> : <span>{p.initials}</span>}
             </div>
-            <div className="pf-hero-info">
-              <span className="pf-pill">{p.specialty || eyebrow}</span>
-              <h1 className="pf-name">{p.name}</h1>
-              <p className="pf-head-meta"><MapPin size={16} aria-hidden="true" />{neighborhood ? `${neighborhood}, ${p.city}` : `${p.city}, MG`}</p>
+            <div className={s.idText}>
+              <div className={s.kicker}>
+                <span>{p.specialty || p.professionLabel}</span>
+                {registration ? <span className={s.reg}><BadgeCheck size={14} aria-hidden="true" />{registration}{p.verified ? " conferido" : ""}</span> : null}
+              </div>
+              <h1 className={s.name}>{p.name}</h1>
+              <div className={s.pills}>
+                <span><MapPin size={14} aria-hidden="true" />{neighborhood ? `${neighborhood}, ${p.city}` : `${p.city}, MG`}</span>
+                {firstLocation?.name ? <span><Building2 size={14} aria-hidden="true" />{firstLocation.name}</span> : null}
+                {p.podcast ? <span><Mic2 size={14} aria-hidden="true" />Convidado do Podcast Conexão Saúde</span> : null}
+              </div>
             </div>
           </section>
 
-          <ul className="pf-stats" aria-label="Dados do profissional">
-            {p.registration ? <li><span className="pf-stat-ic" aria-hidden="true"><BadgeCheck size={20} /></span><strong>{p.registration.split("·")[0].trim()}</strong><small>{p.verified ? "Registro conferido" : "Registro"}</small></li> : null}
-            {p.services.length ? <li><span className="pf-stat-ic" aria-hidden="true"><Stethoscope size={20} /></span><strong>{p.services.length}</strong><small>{p.services.length === 1 ? "Área" : "Áreas"}</small></li> : null}
-            <li><span className="pf-stat-ic" aria-hidden="true"><MapPin size={20} /></span><strong>{neighborhood || p.city}</strong><small>Bairro</small></li>
-            {p.podcast ? <li><span className="pf-stat-ic" aria-hidden="true"><Mic2 size={20} /></span><strong>Podcast</strong><small>Convidado</small></li> : p.locations.length ? <li><span className="pf-stat-ic" aria-hidden="true"><Building2 size={20} /></span><strong>{p.locations.length}</strong><small>{p.locations.length === 1 ? "Local" : "Locais"}</small></li> : null}
-          </ul>
+          {/* Contato logo abaixo da identidade no celular; no computador vai para a coluna. */}
+          <ContactCard className={s.contactMobile} p={p} neighborhood={neighborhood} hasContact={hasContact} phoneLabel={phoneLabel} />
 
-          {p.summary ? <section className="pf-card pf-identity"><h2>Sobre</h2><p className="pf-summary">{p.summary}</p></section> : null}
+          {p.summary ? <section className={s.card}><h2 className={s.h2}>Sobre</h2><p className={s.text}>{p.summary}</p></section> : null}
 
-          {p.services.length ? <section className="pf-card" id="atuacao">
-            <h2>Áreas de atuação</h2>
-            <div className="pf-tags">{p.services.map((service) => <span key={service}>{service}</span>)}</div>
+          {p.services.length ? <section className={s.card} id="atuacao">
+            <h2 className={s.h2}>Áreas de atuação</h2>
+            <div className={s.tags}>{p.services.map((service) => <span key={service}>{service}</span>)}</div>
           </section> : null}
 
-          {p.education || p.audience.length || p.insuranceInfo ? <section className="pf-card" id="sobre">
-            <h2>Sobre o atendimento</h2>
-            {p.education ? <div className="pf-about"><h3>Formação e experiência</h3><p>{p.education}</p></div> : null}
-            {p.audience.length ? <div className="pf-about"><h3>Público atendido</h3><div className="pf-tags">{p.audience.map((item) => <span key={item}>{item}</span>)}</div></div> : null}
-            {p.insuranceInfo ? <div className="pf-about"><h3>Convênios e formas de atendimento</h3><p>{p.insuranceInfo}</p></div> : null}
+          {p.education || p.audience.length ? <section className={s.card} id="sobre">
+            <h2 className={s.h2}>Sobre o atendimento</h2>
+            {p.education ? <div className={s.about}><h3>Formação e experiência</h3><p className={s.text}>{p.education}</p></div> : null}
+            {p.audience.length ? <div className={s.about}><h3>Público atendido</h3><div className={s.tags}>{p.audience.map((item) => <span key={item}>{item}</span>)}</div></div> : null}
           </section> : null}
 
-          {p.locations.length ? <section className="pf-card" id="onde-atende">
-            <h2>{p.locations.length > 1 ? "Locais de atendimento" : "Local de atendimento"}</h2>
-            {p.locations.map((location) => <div className="pf-location" key={`${location.name}-${location.address}`}>
-              <span className="pf-location-icon" aria-hidden="true"><Building2 size={22} /></span>
+          {p.locations.length > 1 ? <section className={s.card} id="onde-atende">
+            <h2 className={s.h2}>Locais de atendimento</h2>
+            {p.locations.map((location) => <div className={s.location} key={`${location.name}-${location.address}`}>
+              <span className={s.locIcon} aria-hidden="true"><Building2 size={20} /></span>
               <div>
                 <strong>{location.organizationSlug ? <Link href={`/empresas/${location.organizationSlug}`}>{location.name}</Link> : location.name}</strong>
                 <span>{location.address ? `${location.address} · ` : ""}{p.city}, MG</span>
-                <div className="pf-location-links">
-                  {location.phone ? <a href={`tel:+${location.phone}`}><Phone size={15} />{location.phoneLabel || "Ligar"}</a> : null}
-                  {location.whatsappHref ? <a href={location.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={15} />WhatsApp</a> : null}
-                  {location.mapHref ? <a href={location.mapHref} target="_blank" rel="noopener noreferrer">Ver no mapa<ArrowUpRight size={15} /></a> : null}
+                <div className={s.locLinks}>
+                  {location.phone ? <a href={`tel:+${location.phone}`}><Phone size={15} aria-hidden="true" />{location.phoneLabel || "Ligar"}</a> : null}
+                  {location.whatsappHref ? <a href={location.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" />WhatsApp</a> : null}
+                  {location.mapHref ? <a href={location.mapHref} target="_blank" rel="noopener noreferrer">Ver no mapa<ArrowUpRight size={15} aria-hidden="true" /></a> : null}
                 </div>
               </div>
             </div>)}
           </section> : null}
 
-          {p.podcast ? <a className="pf-podcast" href={p.podcast.episodeUrl || "/podcast"} target={p.podcast.episodeUrl ? "_blank" : undefined} rel={p.podcast.episodeUrl ? "noreferrer" : undefined}>
-            <span className="pf-podcast-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
-            <span><small>No Conexão Saúde</small><strong>{p.podcast.topic}</strong></span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+          {p.podcast ? <a className={s.podcast} href={p.podcast.episodeUrl || "/podcast"} target={p.podcast.episodeUrl ? "_blank" : undefined} rel={p.podcast.episodeUrl ? "noreferrer" : undefined}>
+            <span className={s.podcastIcon} aria-hidden="true"><Mic2 size={20} /></span>
+            <span><small>Podcast Conexão Saúde</small><strong>{p.podcast.topic}</strong></span>
+            <span className={s.podcastCta}>Ouvir episódio<ArrowUpRight size={15} aria-hidden="true" /></span>
           </a> : null}
 
-          <p className="pf-source">Informações reunidas a partir de fontes públicas e canais profissionais. <Link href="/sobre#como-verificamos">Como verificamos</Link>{p.confirmedAt ? ` · Confirmadas em ${p.confirmedAt}.` : ""}</p>
-          <section className="pf-update">
-            <div><h2>Atualize este perfil</h2><p>É este profissional ou representa o perfil? Solicite a atualização das informações.</p></div>
+          <p className={s.source}>Informações reunidas a partir de fontes públicas e canais profissionais. <Link href="/sobre#como-verificamos">Como verificamos</Link>{p.confirmedAt ? ` · Confirmadas em ${p.confirmedAt}.` : ""}</p>
+          <section className={s.update}>
+            <div><h2 className={s.h2}>Atualize este perfil</h2><p className={s.text}>É este profissional ou representa o perfil? Solicite a atualização das informações.</p></div>
             <Link href={`/inclusao?tipo=professional&perfil=${encodeURIComponent(p.slug)}&acao=atualizacao`}>Solicitar atualização</Link>
           </section>
         </div>
 
-        <aside className="pf-rail" aria-label="Contato">
-          <div className="pf-card pf-contact">
-            <h2>{hasContact ? "Fale com o consultório" : "Contato"}</h2>
-            {hasContact ? <div className="pf-contact-actions">{primaryAction}{p.primaryWhats && p.primaryPhone ? <a className="pf-btn pf-btn-outline" href={`tel:+${p.primaryPhone}`}><Phone size={18} />{p.primaryPhoneLabel}</a> : null}{routeAction}</div> : <p className="pf-empty">Este perfil ainda não tem telefone público confirmado. Salve o perfil ou procure o local de atendimento.</p>}
-          </div>
+        <aside className={s.rail} aria-label="Contato">
+          <ContactCard p={p} neighborhood={neighborhood} hasContact={hasContact} phoneLabel={phoneLabel} />
         </aside>
       </div>
     </div>
 
-    {hasContact ? <div className="pf-actionbar">{primaryAction ?? routeAction}{p.primaryWhats && p.primaryPhone ? <a className="pf-round" href={`tel:+${p.primaryPhone}`} aria-label="Ligar"><Phone size={20} /></a> : null}{primaryAction && p.primaryMapHref ? <a className="pf-round" href={p.primaryMapHref} target="_blank" rel="noopener noreferrer" aria-label="Como chegar"><Navigation size={20} /></a> : null}</div> : null}
+    {p.primaryWhats || p.primaryPhone ? <div className={s.actionbar}>
+      {p.primaryPhone ? <a className={`${s.btn} ${s.primary}`} href={`tel:+${p.primaryPhone}`}><Phone size={18} aria-hidden="true" />Ligar</a> : null}
+      {p.primaryWhats ? <a className={`${s.btn} ${p.primaryPhone ? s.dark : s.primary}`} href={p.primaryWhats} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" />WhatsApp</a> : null}
+    </div> : null}
   </main>;
+}
+
+function ContactCard({ p, neighborhood, hasContact, phoneLabel, className }: { p: ProfileView; neighborhood: string; hasContact: boolean; phoneLabel: string; className?: string }) {
+  const location = p.locations[0];
+  return <section className={`${s.card} ${s.contact} ${className ?? ""}`}>
+    <h2 className={s.h2}>{hasContact ? "Fale com o consultório" : "Contato"}</h2>
+    {hasContact ? <div className={s.actions}>
+      {p.primaryPhone ? <a className={`${s.btn} ${s.primary}`} href={`tel:+${p.primaryPhone}`}><Phone size={18} aria-hidden="true" />{phoneLabel === "Ligar" ? "Ligar" : `Ligar ${phoneLabel}`}</a> : null}
+      {p.primaryWhats ? <a className={`${s.btn} ${p.primaryPhone ? s.dark : s.primary}`} href={p.primaryWhats} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" />Chamar no WhatsApp</a> : null}
+      {p.primaryMapHref ? <a className={`${s.btn} ${s.soft}`} href={p.primaryMapHref} target="_blank" rel="noopener noreferrer"><Navigation size={18} aria-hidden="true" />Como chegar</a> : null}
+    </div> : <p className={s.text}>Este perfil ainda não tem telefone público confirmado. Salve o perfil ou procure o local de atendimento.</p>}
+    {location?.address || p.insuranceInfo ? <dl className={s.facts}>
+      {location?.address ? <div><MapPin size={18} aria-hidden="true" /><div><dt>Endereço</dt><dd>{location.address}{neighborhood && !location.address.includes(neighborhood) ? ` · ${neighborhood}` : ""} · {p.city}</dd></div></div> : null}
+      {p.insuranceInfo ? <div><CreditCard size={18} aria-hidden="true" /><div><dt>Convênios e formas de atendimento</dt><dd>{p.insuranceInfo}</dd></div></div> : null}
+    </dl> : null}
+    <p className={s.note}>Informações conferidas em fontes públicas. Ao ligar, diga que encontrou no Guia Saúde.</p>
+  </section>;
 }

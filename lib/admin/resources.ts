@@ -536,6 +536,7 @@ export const RESOURCES: Record<string, Resource> = {
     key: "commercial_payments", path: "/admin/pagamentos/", title: "Pagamentos", singular: "pagamento",
     table: "commercial_payments", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
     select: "id, contract_id, due_date, amount, status, paid_at, method, reference, contract:commercial_contracts(title, advertiser:advertisers(name)), updated_at",
+    editSelect: "id,contract_id,due_date,amount,status,paid_at,method,reference,notes,updated_at,bank_reference_scope,bank_reference_id",
     titleField: "contract.title", searchColumns: ["reference", "notes"],
     columns: [
       { key: "contract.advertiser.name", label: "Anunciante" }, { key: "due_date", label: "Vencimento", kind: "date", sortable: true },
@@ -553,6 +554,9 @@ export const RESOURCES: Record<string, Resource> = {
       { key: "paid_at", label: "Data do pagamento", type: "date", help: "Obrigatória quando a situação é Pago." },
       { key: "method", label: "Forma de pagamento", type: "select", options: PAYMENT_METHOD },
       { key: "reference", label: "Referência", type: "text", maxLength: 200, help: "Nº do comprovante, nota fiscal ou boleto." },
+      { key: "bank_reference_scope", label: "Escopo da referência bancária", type: "text", maxLength: 100, help: "Código cadastrado do emissor e da conta recebedora. Não informe dados bancários." },
+      { key: "bank_reference_id", label: "Identificador bancário verificado", type: "text", maxLength: 200, help: "Preencha apenas quando verificado no comprovante." },
+      { key: "duplicate_justification", editPermission: "finance.manage", label: "Justificativa da baixa semelhante", type: "textarea", maxLength: 500, wide: true, help: "Preencha após confirmar que uma baixa semelhante é legítima. Não inclua dados pessoais." },
       { key: "notes", label: "Observações", type: "textarea", maxLength: 2000, wide: true },
     ],
   },
