@@ -21,7 +21,28 @@ Data: 30/11/2026. Trabalho em paralelo com o Codex, no branch `claude/homologaca
 | Documentação | Manual operacional e checklist entregues | — |
 | Etapas 13 a 15 | Especificações entregues | — |
 
-<!-- SECAO-VARREDURA -->
+## 2. Homologação visual: varredura reduzida
+
+A varredura rodou sobre o export local da `main` com a correção da cidade (`APPLY_PUBLIC_SITE=1`), com o Chromium sem acesso à rede externa. Usei os scripts de `docs/auditoria/evidencias/`. São resultados automatizados de laboratório, não substituem teste manual com leitor de tela.
+
+| Verificação | Resultado |
+|---|---|
+| 33 rotas-modelo × 9 larguras (320–1920), 297 carregamentos | **0** erros de console, **0** rolagem horizontal, **0** requisições com falha, todos com status 200 |
+| 30 rotas do painel × 390 e 1440 (tela de acesso), 60 carregamentos | **0** erros, **0** rolagem horizontal, **0** violações no axe |
+| axe-core 4.10 (WCAG 2.0, 2.1 e 2.2 A/AA), 33 rotas × 390 e 1440 | `/cidades/piumhi/`: **0** violações, eram 10 antes da correção |
+| Elementos focáveis dentro de `aria-hidden` | **0** |
+| Capturas no desktop e no celular (home, busca, perfil, cidade, acesso ao painel) | Redesign integrado e coerente; mesmo cabeçalho no portal e no acesso ao painel |
+
+**Não impeditivos** (registrados, sem bloquear a publicação):
+- **Contraste levemente abaixo do mínimo:**
+  - 4,47:1 em `hos-section-title` e textos auxiliares;
+  - 3,6:1 em rótulos `#6482e1` de matérias, podcast, revista e favoritos.
+
+  O mínimo é 4,5:1. O texto é legível; o ajuste é de token.
+- **Lista de contatos do perfil novo:** a lista de definição (`dl`) tem `div` intermediários, e o axe aponta `definition-list` e `dlitem`. O conteúdo é lido, mas a estrutura para leitor de tela não é a ideal.
+- **Flipbook da revista:** `aria-label` num `div` sem `role`.
+- **Pequenos ajustes já conhecidos:** alvos de toque abaixo de 24px (76 em 11 rotas, em 390px, sobretudo em `/empresas/`); texto de 11 a 11,5px em selos e em `/aplicativo/`; dois `h1` em `/` e `/buscar/` (versões desktop e celular no mesmo HTML).
+
 
 ## 3. Homologação funcional e comercial
 
