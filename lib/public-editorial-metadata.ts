@@ -1,4 +1,4 @@
-import snapshot from "./data/public-editorial-metadata.json";
+import snapshot from "./data/public-editorial-metadata.json" with { type: "json" };
 
 type Position = { slug: string; position: number | null };
 type Update = { slug: string; date: string | null };
