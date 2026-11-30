@@ -102,7 +102,7 @@ try {
   assert.deepEqual(report.searches_without_results, [{ label: "pediatra piumhi", total: 2 }]);
   assert.deepEqual(report.contacts_by_channel.map((r) => r.label).sort(), ["phone", "whatsapp"]);
   assert.equal(report.vitals[0].label, "LCP");
-  assert.equal(Number(report.vitals[0].p75), 2400);
+  assert.equal(Number(report.vitals[0].p75), 2600); // faixas: 1800 e 2600; o p75 de 2 amostras é a maior
   await assert.rejects(db.query("select public.admin_analytics(current_date, current_date - 1)"), { code: "22023" });
 
   // Relatório do titular: só o próprio cadastro.
@@ -117,6 +117,29 @@ try {
   assert.deepEqual((await one("select public.my_metrics(current_date - 30, current_date) m")).m, []);
   await as("authenticated", OTHER_USER, "");
   await assert.rejects(db.query("select public.my_metrics(current_date - 30, current_date)"), { code: "42501" });
+
+  // p75 do período vem da distribuição somada, não da média dos p75 diários
+  // (exemplo da revisão: metade das amostras em 100 ms e metade em 5.000 ms → p75 = 5.000 ms).
+  await db.query("reset role");
+  await db.query("delete from analytics_events where kind = 'vital'");
+  await db.query(`insert into analytics_events (day, kind, page_type, metric, value)
+    select current_date - 1, 'vital', 'home', 'INP', 100 from generate_series(1, 10)
+    union all select current_date - 2, 'vital', 'professional', 'INP', 5000 from generate_series(1, 10)`);
+  await as("authenticated", STAFF, "commercial.read_metrics");
+  await db.query("select public.analytics_rollup()");
+  const { admin_analytics: mixed } = await one("select public.admin_analytics(current_date - 7, current_date)");
+  const inp = mixed.vitals.find((v) => v.label === "INP");
+  assert.equal(Number(inp.p75), 5000);
+  assert.equal(inp.samples, 20);
+
+  // Recalcular um período antigo não apaga agregados que não podem ser refeitos.
+  await db.query("reset role");
+  await db.query("insert into analytics_daily (day, kind, page_type, events) values (current_date - 200, 'view', 'home', 42)");
+  await as("authenticated", STAFF, "commercial.read_metrics");
+  const { analytics_rollup: old } = await one("select public.analytics_rollup(current_date - 300, current_date - 100)");
+  assert.equal(old.rows, 0);
+  await db.query("reset role");
+  assert.equal((await one("select events from analytics_daily where day = current_date - 200")).events, 42);
 
   // Retenção: eventos com mais de 90 dias somem na agregação.
   await db.query("reset role");

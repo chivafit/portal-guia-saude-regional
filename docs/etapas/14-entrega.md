@@ -25,7 +25,8 @@ A medição respeita os sinais "não rastrear" do navegador (Do Not Track e Glob
    - aplica um limite de 120 eventos por minuto, calculado em memória com um resumo do IP que muda a cada hora e nunca é gravado.
 2. A função grava pela `analytics_ingest`, que só a chave de serviço pode chamar.
 3. **Atualizar números** (em Indicadores, ou pela publicação) roda `analytics_rollup`. Ela:
-   - consolida os eventos por dia em `analytics_daily`;
+   - consolida os eventos por dia em `analytics_daily`. Os Web Vitals ficam como distribuição em faixas (50 ms até 2 s; 100 ms até 6 s; 500 ms acima; CLS em centésimos). Assim, o p75 de qualquer período é calculado sobre todas as amostras somadas, com erro de no máximo uma faixa;
+   - só recalcula os últimos 90 dias. Os agregados mais antigos não podem ser refeitos e ficam preservados;
    - apaga eventos brutos com mais de 90 dias;
    - apaga agregados com mais de 5 anos.
 4. Leitura, sempre agregada:

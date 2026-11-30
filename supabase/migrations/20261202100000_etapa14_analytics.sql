@@ -36,7 +36,9 @@ create table if not exists public.analytics_daily (
   metric text not null default '',
   source text not null default 'web',
   events integer not null check (events >= 0),
-  value_p75 numeric,
+  -- Distribuição dos Web Vitals do dia em faixas ({"faixa": quantidade}); somável entre dias,
+  -- para calcular o p75 de qualquer período sem guardar os eventos brutos.
+  value_hist jsonb,
   primary key (day, kind, page_type, slug, channel, term, zero_results, metric, source)
 );
 create index if not exists analytics_daily_slug_idx on public.analytics_daily (slug, day) where slug <> '';
@@ -53,6 +55,18 @@ returns text language sql immutable set search_path = '' as $$
     when p is null then null
     when (select count(*) from regexp_matches(p, '[0-9]', 'g')) >= 5 then null
     else nullif(left(btrim(regexp_replace(lower(p), '\s+', ' ', 'g')), 80), '')
+  end
+$$;
+
+-- Faixa do Web Vital: CLS em centésimos; tempos em 50 ms até 2 s, 100 ms até 6 s, 500 ms acima.
+-- O p75 calculado pelas faixas erra no máximo a largura da faixa.
+create or replace function authz.analytics_bucket(p_metric text, p_value numeric)
+returns numeric language sql immutable set search_path = '' as $$
+  select case
+    when p_metric = 'CLS' then floor(p_value * 100) / 100
+    when p_value < 2000 then floor(p_value / 50) * 50
+    when p_value < 6000 then floor(p_value / 100) * 100
+    else floor(p_value / 500) * 500
   end
 $$;
 
@@ -108,15 +122,26 @@ begin
   if d_from > d_to or d_to - d_from > 366 then
     raise exception 'Período inválido' using errcode = '22023';
   end if;
+  -- Só recalcula dias que ainda têm eventos brutos (90 dias): os agregados mais antigos
+  -- não podem ser refeitos e ficam preservados.
+  d_from := greatest(d_from, today - 90);
+  if d_from > d_to then
+    return jsonb_build_object('from', d_from, 'to', d_to, 'rows', 0, 'purged_events', 0, 'note', 'período fora da janela de 90 dias');
+  end if;
   delete from public.analytics_daily where day between d_from and d_to;
-  insert into public.analytics_daily (day, kind, page_type, slug, channel, term, zero_results, metric, source, events, value_p75)
-  select day, kind, page_type, coalesce(slug, ''), coalesce(channel, ''), coalesce(term, ''),
-         coalesce(kind = 'search' and results = 0, false), coalesce(metric, ''), source,
-         count(*)::integer,
-         case when kind = 'vital' then percentile_cont(0.75) within group (order by value) end
-  from public.analytics_events
-  where day between d_from and d_to
-  group by 1, 2, 3, 4, 5, 6, 7, 8, 9;
+  insert into public.analytics_daily (day, kind, page_type, slug, channel, term, zero_results, metric, source, events, value_hist)
+  select day, kind, page_type, slug, channel, term, zero_results, metric, source, sum(cnt)::integer,
+         case when kind = 'vital' then jsonb_object_agg(bucket::text, cnt) end
+  from (
+    select day, kind, page_type, coalesce(slug, '') as slug, coalesce(channel, '') as channel, coalesce(term, '') as term,
+           coalesce(kind = 'search' and results = 0, false) as zero_results, coalesce(metric, '') as metric, source,
+           case when kind = 'vital' then authz.analytics_bucket(metric, value) else 0 end as bucket,
+           count(*) as cnt
+    from public.analytics_events
+    where day between d_from and d_to
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  ) b
+  group by day, kind, page_type, slug, channel, term, zero_results, metric, source;
   get diagnostics n = row_count;
   delete from public.analytics_events where day < today - 90;
   get diagnostics purged = row_count;
@@ -165,8 +190,19 @@ begin
       'leads', coalesce((select sum(events)::integer from d where kind = 'lead'), 0),
       'app_opens', coalesce((select sum(events)::integer from d where kind = 'app_open'), 0),
       'vitals', coalesce((select jsonb_agg(x order by x.label) from (
-          select metric as label, round(sum(value_p75 * events) / nullif(sum(events), 0), 3) as p75, sum(events)::integer as samples
-          from d where kind = 'vital' group by 1) x), '[]')
+          -- p75 do período a partir das faixas somadas de todos os dias, páginas e origens.
+          select metric as label, sum(n)::integer as samples,
+                 min(bucket) filter (where cumulative >= 0.75 * total) as p75
+          from (
+            select metric, bucket, n,
+                   sum(n) over (partition by metric order by bucket) as cumulative,
+                   sum(n) over (partition by metric) as total
+            from (
+              select d.metric, h.key::numeric as bucket, sum(h.value::integer) as n
+              from d, jsonb_each_text(d.value_hist) h
+              where d.kind = 'vital' group by 1, 2
+            ) per_bucket
+          ) dist group by metric) x), '[]')
     ));
 end $$;
 
