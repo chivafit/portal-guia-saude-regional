@@ -43,12 +43,14 @@ export async function buildJob(request, storage, env, catalogExists) {
     return current
   })
   if (!job) return reply(409)
+  let upstreamStatus
   try {
     const dispatched = await fetch(hook, { method: 'POST', body: '', redirect: 'error', signal: AbortSignal.timeout(8000) })
+    upstreamStatus = dispatched.status
     if (dispatched.ok) return reply(202, { ...job, state: 'queued' })
   } catch {
     // A timeout can occur after the platform accepts the request. Retain the reservation
     // to prevent a second build from reading a different catalog.
   }
-  return reply(502, { ...job, state: 'dispatch_unconfirmed' })
+  return reply(502, { ...job, state: 'dispatch_unconfirmed', upstreamStatus })
 }
