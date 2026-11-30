@@ -4,7 +4,8 @@
   "outputDirectory": "out",
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": false,
+      "codex/central-publicacao-hospedada": false
     }
   },
   "headers": [
