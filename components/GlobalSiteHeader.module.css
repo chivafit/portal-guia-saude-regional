@@ -1,0 +1,4 @@
+/* "Anuncie" no cabeçalho: link de texto, não botão principal (o portal é para o paciente). */
+.advertise { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--gs-brand); font-size: 14px; font-weight: 600; text-decoration: none; }
+.advertise:hover { color: var(--gs-brand-hover); text-decoration: underline; }
+.advertise:focus-visible { outline: 2px solid var(--gs-focus); outline-offset: 2px; border-radius: 6px; }

@@ -1,0 +1,12 @@
+BEGIN;
+DROP TRIGGER public_json_sync ON public.professionals;
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_profile, name, slug, registration, phone, bio ON public.professionals FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+DROP TRIGGER public_json_sync ON public.organizations;
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_record, name, slug, category, phone, address, whatsapp, website, hours, summary, services ON public.organizations FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+DROP TRIGGER public_json_sync ON public.articles;
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_article, title, slug, excerpt, author, author_role, category ON public.articles FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+DROP TRIGGER public_json_sync ON public.magazines;
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_edition, title, slug, description, year ON public.magazines FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+DROP TRIGGER public_json_sync ON public.podcasts;
+CREATE TRIGGER public_json_sync BEFORE INSERT OR UPDATE OF public_episode, slug, guest, description, title, duration, media_url, cover_url, published_on ON public.podcasts FOR EACH ROW EXECUTE FUNCTION authz.public_json_sync();
+COMMIT;

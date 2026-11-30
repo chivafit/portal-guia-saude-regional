@@ -210,8 +210,19 @@ export function HighlightsScreen() {
   async function setEditorial(row: Row, featured: boolean) {
     if (!(await confirm({ title: featured ? "Ativar destaque editorial?" : "Remover destaque editorial?", message: "Destaque editorial é escolha da equipe, sem relação comercial.", confirmLabel: "Confirmar" }))) return;
     const table = row.kind === "professional" ? "professionals" : "organizations";
-    const { error: updateError } = await getSupabase().from(table).update(featured ? { featured: true, featured_kind: "editorial" } : { featured: false, featured_kind: null }).eq("id", row.id);
-    if (updateError) toast("error", errorMessage(updateError)); else { toast("success", "Destaque editorial atualizado (salvo no banco)."); reload(); candidates.reload(); }
+    const state = featured ? { featured: true, featured_kind: "editorial" } : { featured: false, featured_kind: null };
+    const update = getSupabase().from(table).update(state).eq("id", row.id);
+    const eligible = featured ? update.is("featured_kind", null) : update.eq("featured_kind", "editorial");
+    const { data: saved, error: updateError } = await eligible.select("id, featured, featured_kind").maybeSingle();
+    if (updateError) {
+      toast("error", errorMessage(updateError));
+    } else if (!saved || saved.id !== row.id || saved.featured !== state.featured || saved.featured_kind !== state.featured_kind) {
+      toast("error", "O destaque não foi alterado. Confira o estado atual antes de tentar novamente.");
+    } else {
+      toast("success", featured ? "Destaque editorial ativado." : "Destaque editorial removido.");
+    }
+    reload();
+    candidates.reload();
   }
 
   const actions = (row: Row) => {

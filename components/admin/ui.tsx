@@ -14,6 +14,9 @@ export function errorMessage(error: unknown): string {
   if (value.code === "42501" || /row-level security|permission denied|Sem permissão/i.test(message)) {
     return /Sem permissão|Não é possível|restrit/i.test(message) ? message : "Você não tem permissão para esta ação.";
   }
+  if (value.code === "23505" && /commercial_payments_bank_reference/.test(message)) {
+    return "A referência bancária já foi registrada neste escopo. Confira a baixa existente.";
+  }
   if (value.code === "23505") return /reservado|endereço/i.test(message) ? message : "Já existe um registro com este valor (por exemplo, o mesmo endereço/slug).";
   if (value.code === "23503") return "Este registro está vinculado a outros e não pode ser removido.";
   if (value.code === "23514" || value.code === "22023" || value.code === "P0002" || value.code === "P0001") return message;

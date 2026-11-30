@@ -1,11 +1,12 @@
 "use client";
 
-import { DoctorCard } from "@/components/doctor/DoctorCard";
+import { ProfessionalResultCard } from "@/components/search/ProfessionalResultCard";
+import { OrganizationResultCard } from "@/components/search/OrganizationResultCard";
 import { SuggestInput } from "@/components/search/SuggestInput";
 import type { Suggestion } from "@/lib/search-suggestions";
 import Link from "next/link";
 import { useRef, type ComponentType } from "react";
-import { ArrowLeft, ArrowRight, Building2, ChevronDown, Dumbbell, Eye, FlaskConical, HeartPulse, Hospital, Landmark, MapPin, Navigation, Phone, Pill, Search, SlidersHorizontal, Smile, Sparkles, Stethoscope, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ChevronDown, Dumbbell, Eye, FlaskConical, HeartPulse, Hospital, Landmark, Pill, Search, SlidersHorizontal, Smile, Sparkles, Stethoscope, X } from "lucide-react";
 import { isFeaturedOrganization } from "@/lib/search";
 import { categoryForOrganization } from "@/lib/service-taxonomy";
 import type { Organization, Professional } from "@/lib/data";
@@ -50,7 +51,7 @@ export type MobileSearchProps = {
 };
 
 /** Ícone da categoria da clínica ou serviço (componentes fixos, sem criar componentes na renderização). */
-export function OrganizationIcon({ item, size = 24 }: { item: Organization; size?: number }) {
+export function OrganizationIcon({ item, size = 24 }: { item: Pick<Organization, "categoryKey" | "category">; size?: number }) {
   const key = categoryForOrganization(item)?.key ?? "";
   switch (key) {
     case "odontologia": return <Smile size={size} />;
@@ -77,6 +78,11 @@ const shortcuts: { label: string; href: string; Icon: Icon }[] = [
 export function MobileSearch(props: MobileSearchProps) {
   const { q, typeParam, type, isLanding, professionals, organizations, visibleCount } = props;
   const sheet = useRef<HTMLDetailsElement>(null);
+  const filterToggle = useRef<HTMLElement>(null);
+  const closeFilters = () => {
+    if (sheet.current) sheet.current.open = false;
+    filterToggle.current?.focus();
+  };
   const categoryLabel = props.categoryChoices.find((item) => item.key === props.category)?.label ?? props.category;
   const active: { key: string; label: string }[] = [
     props.profession ? { key: "profissao", label: props.profession } : null,
@@ -108,11 +114,11 @@ export function MobileSearch(props: MobileSearchProps) {
     </form>
 
       <div className="ms-chips">
-        <details className="ms-filter" ref={sheet}>
-          <summary><SlidersHorizontal size={16} /> Filtros{active.length ? ` · ${active.length}` : ""}</summary>
-          <div className="ms-filter-backdrop" onClick={() => { if (sheet.current) sheet.current.open = false; }} />
+        <details className="ms-filter" ref={sheet} onKeyDown={(event) => { if (event.key === "Escape" && sheet.current?.open) { event.preventDefault(); closeFilters(); } }}>
+          <summary ref={filterToggle}><SlidersHorizontal size={16} /> Filtros{active.length ? ` · ${active.length}` : ""}</summary>
+          <div className="ms-filter-backdrop" onClick={closeFilters} />
           <form className="ms-filter-panel" action="/buscar">
-            <header><div><h2>Filtros</h2><p>Encontre o cuidado que você precisa.</p></div><button type="button" aria-label="Fechar filtros" onClick={() => { if (sheet.current) sheet.current.open = false; }}><X size={18} /></button></header>
+            <header><div><h2>Filtros</h2><p>Encontre o cuidado que você precisa.</p></div><button type="button" aria-label="Fechar filtros" onClick={closeFilters}><X size={18} /></button></header>
             <input type="hidden" name="cidade" value="piumhi" />
             {typeParam ? <input type="hidden" name="tipo" value={typeParam} /> : null}
             <div className="ms-filter-fields"><label>Busca<input name="q" defaultValue={q} placeholder="Nome ou especialidade" /></label>
@@ -156,8 +162,8 @@ export function MobileSearch(props: MobileSearchProps) {
           const contact = props.contactFor(item);
           const featured = props.isFeatured(item.slug);
           const neighborhood = props.neighborhoodOf(item.organization);
-          const meta = [props.registrationOf(item.registration), neighborhood ? `${neighborhood}, Piumhi` : "Piumhi"].filter(Boolean).join(" · ");
-          return <DoctorCard key={item.slug} item={item} meta={meta} contact={contact} featured={featured} eager={index < 2} />;
+          const meta = [props.registrationOf(item.registration), neighborhood || "Piumhi"].filter(Boolean);
+          return <ProfessionalResultCard key={item.slug} slug={item.slug} name={item.name} kicker={item.specialty || item.profession} featured={featured} imageUrl={item.imageUrl} profession={item.profession} meta={meta} contact={contact ?? null} eager={index < 2} favorite={{ slug: item.slug, name: item.name, profession: item.profession, specialty: item.specialty, city: item.city, organization: item.organization ?? "", imageUrl: item.imageUrl }} />;
         })}
       </div> : null}
 
@@ -177,15 +183,5 @@ export function OrganizationCard({ item, address }: { item: Organization; addres
   const phone = (item.phone ?? "").replace(/\D/g, "");
   const neighborhood = item.neighborhood || (address.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "");
   const directions = item.mapUrl || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name}, ${address}, Piumhi - MG`)}` : "");
-  return <article className={`ms-org${isFeaturedOrganization(item.slug) ? " is-featured" : ""}`}>
-    <div className="ms-org-head">
-      <span className="ms-org-icon" aria-hidden="true">{item.logoUrl && !item.logoUrl.startsWith("/placeholders/") ? <img src={item.logoUrl} alt="" /> : <OrganizationIcon item={item} />}</span>
-      <div>{isFeaturedOrganization(item.slug) ? <span className="org-featured-label">★ Destaque</span> : null}<span className="ms-eyebrow">{item.category}</span><h3><Link href={`/empresas/${item.slug}`}>{item.name}</Link></h3></div>
-    </div>
-    {neighborhood || item.hours ? <p className="ms-org-meta">{neighborhood ? <span><MapPin size={15} />{neighborhood}</span> : null}{item.hours ? <span>{item.hours}</span> : null}</p> : null}
-    <div className="ms-org-actions">
-      {phone.length >= 10 ? <a className="ms-btn ms-btn-primary" href={`tel:+55${phone}`}><Phone size={17} />Ligar</a> : directions ? <a className="ms-btn ms-btn-primary" href={directions} target="_blank" rel="noreferrer"><Navigation size={17} />Como chegar</a> : null}
-      <Link className="ms-btn ms-btn-outline" href={`/empresas/${item.slug}`}>Detalhes</Link>
-    </div>
-  </article>;
+  return <OrganizationResultCard slug={item.slug} name={item.name} category={item.category} featured={isFeaturedOrganization(item.slug)} logoUrl={item.logoUrl || undefined} meta={[neighborhood, item.hours ?? ""].filter(Boolean)} phone={phone.length >= 10 ? phone : undefined} directions={directions || undefined} />;
 }

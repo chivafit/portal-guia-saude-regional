@@ -40,7 +40,7 @@ export function resolveServiceCategory(value?: string): ServiceCategory | undefi
   );
 }
 
-export function categoryForOrganization(organization: Organization): ServiceCategory | undefined {
+export function categoryForOrganization(organization: Pick<Organization, "categoryKey" | "category">): ServiceCategory | undefined {
   return serviceTaxonomy.find((category) => category.key === organization.categoryKey) ?? resolveServiceCategory(organization.category);
 }
 
