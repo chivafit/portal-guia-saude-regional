@@ -51,7 +51,7 @@ O Codex já executou os testes com gravação de dados num Supabase isolado (GoT
 
 ### 3.1 Configuração comercial proposta (prioritária)
 
-**Arquivos**, para revisão e aplicação coordenada pelo Codex. **Não aplicados:**
+**Entregue em PR separado, [PR #207](https://github.com/chivafit/portal-guia-saude-regional/pull/207)**, para revisão e aplicação coordenada pelo Codex. **Não aplicado.** Arquivos:
 - `supabase/seeds/catalogo-comercial-aprovado.sql`
 - `supabase/seeds/catalogo-comercial-aprovado.rollback.sql`
 - teste: `node supabase/seeds/teste-catalogo-comercial.mjs`

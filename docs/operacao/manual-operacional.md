@@ -10,7 +10,7 @@ Detalhe de cada tela: `docs/admin/manual-painel.md`. **Atenção:** a seção 11
 
 Hoje o banco de produção tem **0 planos e 0 promoções**. Sem eles, os contratos ficam sem plano vinculado e não é possível fechar um Fundadores.
 
-**Caminho recomendado:** a configuração pronta em `supabase/seeds/catalogo-comercial-aprovado.sql`, aplicada pelo Codex numa única operação, depois da sua autorização. Ela foi testada em ambiente isolado e confere as próprias contas antes de gravar. O passo a passo abaixo é o equivalente manual, pelo painel.
+**Caminho recomendado:** a configuração pronta em `supabase/seeds/catalogo-comercial-aprovado.sql` ([PR #207](https://github.com/chivafit/portal-guia-saude-regional/pull/207)), aplicada pelo Codex numa única operação, depois da sua autorização. Ela foi testada em ambiente isolado e confere as próprias contas antes de gravar. O passo a passo abaixo é o equivalente manual, pelo painel.
 
 1. **Comercial → Planos → Novo plano.** O nome precisa ser **exatamente igual** ao da tabela, porque a proposta usa o nome para achar o plano:
 
