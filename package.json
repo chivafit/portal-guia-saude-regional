@@ -37,9 +37,10 @@
     "storage:inventory": "node --env-file-if-exists=.env.local --import tsx scripts/storage/media-inventory.ts",
     "storage:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/storage/migrate-media.ts",
     "storage:references": "node --env-file-if-exists=.env.local --import tsx scripts/storage/build-media-references.ts",
-    "test:auth": "node --import tsx --test tests/auth/*.test.ts tests/admin/*.test.ts",
+    "test:auth": "node --import tsx --test tests/auth/*.test.ts tests/admin/*.test.ts tests/analytics/*.test.ts",
     "test:catalog-corrections": "node --import tsx scripts/etapa10-catalog-corrections.ts",
-    "test:etapa13": "node scripts/test-etapa13-area-titular.mjs"
+    "test:etapa13": "node scripts/test-etapa13-area-titular.mjs",
+    "test:etapa14": "node scripts/test-etapa14-analytics.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",

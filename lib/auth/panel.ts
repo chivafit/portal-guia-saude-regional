@@ -121,3 +121,26 @@ export function paymentLabel(payment: MyPayment, today: string): string {
   if (payment.status === "paid" && Number(payment.refunded) > 0) return "Pago (estorno parcial)";
   return PAYMENT_STATUS[payment.status] ?? payment.status;
 }
+
+/* ----------------------------------------------- relatório (etapa 14) */
+
+export type MetricRow = {
+  month: string; name: string; page_type: string; slug: string;
+  views: number | null; phone: number | null; whatsapp: number | null; map: number | null; other_contacts: number | null;
+};
+
+const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+export const monthLabel = (value: string) => {
+  const [year, month] = value.split("-");
+  return `${MONTHS[Number(month) - 1] ?? month}/${year}`;
+};
+const n = (value: number | null) => value ?? 0;
+
+/** CSV simples (separador ";", como o Excel em português espera). */
+export function metricsCsv(rows: MetricRow[]): string {
+  const head = ["Mês", "Cadastro", "Visualizações", "Telefone", "WhatsApp", "Mapa", "Outros contatos"];
+  const quote = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
+  return [head, ...rows.map((row) => [monthLabel(row.month), row.name, n(row.views), n(row.phone), n(row.whatsapp), n(row.map), n(row.other_contacts)])]
+    .map((line) => line.map(quote).join(";")).join("\r\n");
+}
+

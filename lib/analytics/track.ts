@@ -55,7 +55,7 @@ export function countsView(pathname: string): boolean {
   return !/^\/(admin|painel|minha-conta|login|recuperar-senha|redefinir-senha|confirmar-email|aceitar-convite|configurar-mfa|atualizar-fotos)(\/|$)/.test(pathname);
 }
 
-let queue: AnalyticsEvent[] = [];
+const queue: AnalyticsEvent[] = [];
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function flush() {

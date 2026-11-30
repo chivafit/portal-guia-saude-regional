@@ -13,6 +13,7 @@ import {
 } from "@/lib/auth/panel";
 import { AuthShell, LoadingBlock, Notice, RequireAccess, SubmitButton, type AuthState } from "./AuthKit";
 import { PlanSection } from "./PanelPlan";
+import { ReportSection } from "./PanelReport";
 
 type RequestRow = { id: string; target_type: string; status: string; created_at: string; review_note: string | null; attachments: unknown[] };
 
@@ -21,6 +22,7 @@ const NAV = [
   { href: "/painel/perfil/", label: "Meu perfil" },
   { href: "/painel/fotos/", label: "Fotos" },
   { href: "/painel/plano/", label: "Meu plano" },
+  { href: "/painel/relatorio/", label: "Relatório" },
 ];
 
 function PanelNav({ current }: { current: string }) {
@@ -167,7 +169,7 @@ function Overview({ state, targets }: { state: AuthState; targets: Target[] }) {
           <li><Link href="/painel/plano/"><CreditCard size={20} aria-hidden="true" /><strong>Meu plano</strong><small>{hasAdvertiser ? "Contrato, benefícios e pagamentos" : "Plano e benefícios do seu cadastro"}</small></Link></li>
           <li><a href="#historico-title"><ClipboardList size={20} aria-hidden="true" /><strong>Solicitações</strong><small>{pending ? `${pending} em análise` : "Nenhuma em análise"}</small></a></li>
         </ul>
-        <p className="gs-auth-small">Indicadores de visualização e cliques estarão disponíveis na próxima etapa.</p>
+        <p className="gs-auth-small">Veja quantas vezes seu perfil foi visto e contatado em <Link href="/painel/relatorio/">Relatório</Link>.</p>
       </section>
       <GapsList targets={targets} />
       <RequestHistory requests={requests} />
@@ -314,4 +316,7 @@ export function PanelPhotosScreen() {
 }
 export function PanelPlanScreen() {
   return <PanelPage current="/painel/plano/" title="Meu plano">{(state) => <PlanSection state={state} />}</PanelPage>;
+}
+export function PanelReportScreen() {
+  return <PanelPage current="/painel/relatorio/" title="Relatório de desempenho">{() => <ReportSection />}</PanelPage>;
 }

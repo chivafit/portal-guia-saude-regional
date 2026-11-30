@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Download, ExternalLink, Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { REQUEST_STATUS, downloadText, formatDate, formatDateTime, toCsv, EDITORIAL_STATUS, type EditorialStatus } from "@/lib/admin/format";
 import { useAdmin } from "./AdminShell";
+import { AnalyticsReport } from "./AnalyticsReport";
 import { actionLabel } from "./ResourceViews";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, RequestBadge, Skeleton, Stat, StatusBadge, Tabs, must, useQuery } from "./ui";
 
@@ -209,7 +210,8 @@ export function ReportsScreen() {
   return (
     <>
       <PageHeader eyebrow="Comercial" title="Indicadores operacionais"
-        description="Contagens reais do banco. Indicadores de visitas e cliques serão adicionados quando houver coleta de dados — nenhum número é estimado." />
+        description="Contagens reais do banco e uso do portal medido sem cookies. Nenhum número é estimado." />
+      <AnalyticsReport />
       <div className="ga-grid-2">
         {data.professionals_by_city ? <ReportTable title="Profissionais por cidade" name="profissionais-por-cidade" rows={data.professionals_by_city as ReportRow[]} /> : null}
         {data.professionals_by_profession ? <ReportTable title="Profissionais por profissão" name="profissionais-por-profissao" rows={data.professionals_by_profession as ReportRow[]} /> : null}
@@ -238,7 +240,6 @@ export function ReportsScreen() {
           </Card>
         ) : null}
       </div>
-      <p className="ga-note"><ExternalLink size={14} aria-hidden="true" /> Estrutura preparada para indicadores de visitas e cliques (etapa de métricas), sem dados simulados.</p>
     </>
   );
 }
