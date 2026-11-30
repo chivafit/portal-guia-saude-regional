@@ -536,7 +536,7 @@ export const RESOURCES: Record<string, Resource> = {
     key: "commercial_payments", path: "/admin/pagamentos/", title: "Pagamentos", singular: "pagamento",
     table: "commercial_payments", permission: "commercial.manage", readPermission: "commercial.manage", csvPermission: "commercial.manage",
     select: "id, contract_id, due_date, amount, status, paid_at, method, reference, contract:commercial_contracts(title, advertiser:advertisers(name)), updated_at",
-    editSelect: "id, contract_id, due_date, amount, status, paid_at, method, reference, notes, created_at, updated_at, updated_by",
+    editSelect: "id,contract_id,due_date,amount,status,paid_at,method,reference,notes,updated_at,bank_reference_scope,bank_reference_id",
     titleField: "contract.title", searchColumns: ["reference", "notes"],
     columns: [
       { key: "contract.advertiser.name", label: "Anunciante" }, { key: "due_date", label: "Vencimento", kind: "date", sortable: true },

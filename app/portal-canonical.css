@@ -9069,88 +9069,19 @@ html body .gss-aside {
   html body .pf-contact-actions .pf-btn { min-height: 46px; }
 }
 
-/* Directory and editorial surfaces share focus, rhythm and restrained elevation. */
-html body :is(.cs-page,.native-specialties-screen,.cn-page,.hos-podcast-page,.native-magazine-screen) :focus-visible {
-  outline: 2px solid #2448bd;
-  outline-offset: 4px;
+.ga-app .finance-controls .ga-form {
+  display: grid;
+  gap: 8px;
 }
-html body .cs-page .cs-categories a:not(#gs):not(#p):not(#z) {
-  border: 1px solid #dbe3ef !important;
-  box-shadow: none !important;
-  border-radius: 18px !important;
+.ga-app .finance-controls .ga-form label {
+  color: #263b58;
+  font-weight: 620;
 }
-html body .native-specialties-list a:not(#gs):not(#p):not(#z) {
-  border-radius: 14px !important;
-}
-html body .native-specialties-list small:not(#gs) {
-  color: #43536b !important;
-}
-html body .cn-page .cn-listen:not(#gs):not(#p):not(#z) {
-  margin-top: 24px !important;
-}
-html body .cn-page .cn-meta:not(#gs) {
-  color: #43536b !important;
-}
-html body .native-magazine-feature-copy strong:not(#gs):not(#p):not(#z) {
-  font-size: clamp(1.45rem, 2.4vw, 2.15rem) !important;
-  text-wrap: balance;
-}
-html body .hos-podcast-page .hos-podcast-row:not(#gs):not(#p):not(#z) {
-  box-shadow: none !important;
-}
-@media (min-width: 768px) {
-  html body .native-specialties-screen .native-specialties-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-
-/* Administrative surfaces: quieter chrome, clearer labels, consistent records. */
-.ga-app {
-  --ga-bg: #f5f7fb;
-  --ga-muted: #45556d;
-  --ga-line: #dbe3ee;
-  --ga-navy: #172a46;
-}
-body:has(.ga-app) { background: #f5f7fb; }
-.ga-app .ga-sidebar { box-shadow: 1px 0 0 var(--ga-line); }
-.ga-app .ga-nav a.is-active { box-shadow: inset 3px 0 0 #3459d6; }
-.ga-app .ga-nav a.is-active svg { color: #2846b4; }
-.ga-app .ga-page-head h1 { font-weight: 680; text-wrap: balance; }
-.ga-app .ga-page-head p { max-width: 70ch; }
-.ga-app .ga-stat { border-color: var(--ga-line); box-shadow: none; }
-.ga-app .ga-stat-value, .ga-app .ga-table { font-variant-numeric: tabular-nums; }
-.ga-app .ga-table thead th { background: #f1f5fa; color: #374863; }
-.ga-app .ga-table tbody tr:focus-within { background: #edf2ff; }
-.ga-app .ga-table td { overflow-wrap: anywhere; }
-.ga-app :is(input, select, textarea):focus-visible { outline: 2px solid #3459d6; }
-@media (max-width: 767px) {
-  .ga-app :is(.ga-page-head,.ga-card-head) { gap: 12px; }
-  .ga-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size: 16px; }
-  .ga-app .ga-table th, .ga-app .ga-table td { padding-inline: 10px; }
-}
-/* Contrast corrections verified against the visible text in the WCAG sweep. */
-.ga-app .ga-badge:not([class*=" is-"]) { color: #344661; background: #eef1f6; }
-.ga-app .ga-badge.is-primary { color: #fff; }
-.ga-app .ga-badge.is-muted { color: #445571; }
-.ga-app .ga-cal-day.is-out .ga-cal-num { color: #52627a; }
-html body .official-discovery :is(.official-section-title > p,.official-category-grid small):not(#gs):not(#p):not(#z) {
-  color: #3f5068 !important;
-}
-html body main:is(.cn-page,.hos-podcast-page,.native-magazine-screen) .hos-section-title :is(span,p):not(#gs):not(#p):not(#z),
-html body .hos-podcast-page .hos-podcast-row p:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
-}
-@media (min-width: 768px) {
-  html body .native-magazine-screen .native-magazine-feature-copy p:not(#gs):not(#p):not(#z) {
-    color: #fff !important;
-    opacity: 1 !important;
-  }
-}
-html body .official-featured .official-professional-copy > em:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
-  opacity: 1 !important;
-}
-html body .official-business > div > p:not(#gs):not(#p):not(#z) {
-  color: #43536b !important;
+.ga-app .finance-controls .ga-form :is(input,select,textarea) {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b8c5d6;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 10px;
 }
