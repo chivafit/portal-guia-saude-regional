@@ -438,8 +438,15 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
       if (resource.key === "commercial_payments" && row && !values.duplicate_justification) delete payload.duplicate_justification;
       let savedId = id;
       if (row) {
-        const { error: updateError } = await supabase.from(resource.table).update(payload).eq("id", id);
-        if (updateError) throw updateError;
+        const update = supabase.from(resource.table).update(payload).eq("id", id);
+        if (resource.key === "commercial_contracts" && (payload.status === "ended" || payload.status === "cancelled")) {
+          const { data: saved, error: updateError } = await update.select("status").single();
+          if (updateError) throw updateError;
+          if (saved?.status !== payload.status) throw new Error("O encerramento do contrato não foi confirmado pelo banco.");
+        } else {
+          const { error: updateError } = await update;
+          if (updateError) throw updateError;
+        }
       } else {
         // Campos somente leitura pré-preenchidos (ex.: contrato de origem de uma renovação).
         const fixed = Object.fromEntries(resource.fields.filter((field) => field.type === "readonly" && prefill[field.key] !== undefined).map((field) => [field.key, prefill[field.key]]));
@@ -519,6 +526,13 @@ export function ResourceEditor({ resource, id }: { resource: Resource; id: strin
         </>} />
       {!editable ? <p className="ga-note">Você pode consultar, mas não editar este módulo.</p> : null}
       {row ? <Tabs label="Seções do registro" active={tab} onChange={setTab} tabs={[{ key: "data", label: "Dados" }, { key: "history", label: "Histórico" }]} /> : null}
+        {resource.key === "commercial_contracts" && (row?.status === "ended" || row?.status === "cancelled") ? (
+          <section className="ga-card" aria-label="Revisão de benefícios públicos">
+            <p><Badge tone="warn">Pendência operacional</Badge> Revise os benefícios públicos deste contrato.</p>
+            <p>Confira se existe outro contrato vigente que mantenha cada benefício. Retire os destaques e encerre as veiculações sem cobertura. Confira a retirada no portal após a publicação.</p>
+            <p><Link href="/admin/destaques/">Revisar destaques</Link>{" · "}<Link href="/admin/veiculacoes/">Revisar veiculações</Link></p>
+          </section>
+        ) : null}
       {tab === "history" && row ? <HistoryPanel table={resource.table} id={String(row.id)} slug={row.slug as string | undefined} /> : (
         <form className="ga-form" onSubmit={(event) => { event.preventDefault(); if (!saving && editable) void save(); }} noValidate>
           {sections.length > 1 ? <nav className="ga-editor-sections" aria-label="Seções do formulário">
