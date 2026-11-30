@@ -9108,3 +9108,20 @@ html body .gss-aside {
   html body .pf-hero-info { min-width: 0; overflow-wrap: anywhere; }
   html body .pf-contact-actions .pf-btn { min-height: 46px; }
 }
+
+.ga-app .finance-controls .ga-form {
+  display: grid;
+  gap: 8px;
+}
+.ga-app .finance-controls .ga-form label {
+  color: #263b58;
+  font-weight: 620;
+}
+.ga-app .finance-controls .ga-form :is(input,select,textarea) {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b8c5d6;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 10px;
+}
