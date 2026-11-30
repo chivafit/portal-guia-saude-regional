@@ -21,7 +21,8 @@ test("robots.txt bloqueia e sitemap não lista as rotas privadas", { skip: !buil
   const robots = await readFile("out/robots.txt", "utf8");
   const sitemap = await readFile("out/sitemap.xml", "utf8");
   for (const route of PRIVATE) {
-    assert.match(robots, new RegExp(`Disallow: /${route}`), route);
+    // /painel bloqueia também /painel/perfil/ etc. (o robots.txt bloqueia por prefixo).
+    assert.match(robots, new RegExp(`Disallow: /${route.split("/")[0]}\\b`), route);
     assert.doesNotMatch(sitemap, new RegExp(`/${route}/</loc>`), route);
   }
 });

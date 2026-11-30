@@ -1,8 +1,8 @@
 // Etapa 13: regras de exibição da área do titular.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildChanges, checkPhoto, dateBR, paymentLabel, profileGaps, submissionPath, targetsOf, type MyPayment } from "../../lib/auth/panel.ts";
-import { emptyAccess } from "../../lib/auth/access.ts";
+import { buildChanges, checkPhoto, dateBR, paymentLabel, profileGaps, submissionPath, targetsOf, type MyPayment } from "../../lib/auth/panel";
+import { emptyAccess } from "../../lib/auth/access";
 
 test("pedido leva só os campos preenchidos e respeita os limites", () => {
   const changes = buildChanges({ phone: "  (37) 3371-0000 ", hours: "", summary: "x".repeat(2000) });
