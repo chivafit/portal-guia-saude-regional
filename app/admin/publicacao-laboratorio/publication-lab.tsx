@@ -22,7 +22,7 @@ export function PublicationLab() {
           Authorization: `Bearer ${data.session.access_token}`,
           ...(action === "freeze" && reviewed ? { "x-catalog-sha256": reviewed.sha256 } : {}),
         },
-        signal: AbortSignal.timeout(15_000),
+        signal: AbortSignal.timeout(30_000),
       });
       if (!response.ok) {
         setMessage(response.status === 409 ? "A versão mudou. Confira o estado do laboratório." : "Operação indisponível ou sem permissão.");
@@ -34,7 +34,9 @@ export function PublicationLab() {
         setMessage("Catálogo conferido. Confirme o envio para homologação.");
       } else if (action === "freeze") {
         setReviewed(undefined);
-        setMessage(`Catálogo congelado no laboratório. SHA-256 ${result.sha256}.`);
+        setMessage(result.jobId
+          ? `Build de laboratório enfileirado. Trabalho ${result.jobId}. SHA-256 ${result.sha256}.`
+          : `Catálogo congelado no laboratório. SHA-256 ${result.sha256}.`);
       } else {
         setMessage(`Versão confirmada pelo executor: ${result.revision}.`);
       }

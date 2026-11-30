@@ -25,7 +25,7 @@ async function readCatalog(request) {
   return bytes
 }
 
-async function authenticated(request, secret) {
+export async function authenticated(request, secret) {
   if (!/^[a-f0-9]{64}$/.test(secret ?? '')) return false
   const supplied = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.get('authorization') ?? '')?.[1]
   if (!supplied) return false

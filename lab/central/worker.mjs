@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers'
+import { buildJob } from './build-job.mjs'
 import { catalogPath, transferCatalog } from './catalog-transfer.mjs'
 import artifacts from './artifacts.json' with { type: 'json' }
 import { digest, lifetimeSeconds, verifyOperation } from './protocol.mjs'
@@ -10,6 +11,7 @@ function reply(status, data) {
 export default {
   fetch(request, env) {
     const path = new URL(request.url).pathname
+    if (path === '/build-job') return env.CENTRAL.get(env.CENTRAL.idFromName('build-job')).fetch(request)
     const catalog = catalogPath.exec(path)
     if (catalog) return env.CENTRAL.get(env.CENTRAL.idFromName('catalog:' + catalog[1])).fetch(request)
     if (!((path === '/operation' && request.method === 'POST') ||
@@ -26,7 +28,18 @@ export class CentralLab extends DurableObject {
   }
 
   async fetch(request) {
-    const catalog = catalogPath.exec(new URL(request.url).pathname)
+    const path = new URL(request.url).pathname
+    if (path === '/build-job') {
+      return buildJob(request, this.ctx.storage, this.env, async sha256 => {
+        const target = this.env.CENTRAL.get(this.env.CENTRAL.idFromName('catalog:' + sha256))
+        const response = await target.fetch(new URL('/catalog/' + sha256, request.url), {
+          headers: { authorization: 'Bearer ' + this.env.CENTRAL_CATALOG_READ_SECRET },
+        })
+        await response.body?.cancel()
+        return response.ok
+      })
+    }
+    const catalog = catalogPath.exec(path)
     if (catalog) return transferCatalog(request, this.ctx.storage, this.env, catalog[1])
     if (request.method === 'GET') {
       const revision = this.activeRevision()

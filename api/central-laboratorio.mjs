@@ -56,7 +56,16 @@ export default {
           method: 'PUT', body: snapshot, headers: { authorization: 'Bearer ' + uploadSecret },
           redirect: 'error', signal: AbortSignal.timeout(8000),
         })
-        return archive.status === 204 ? reply(200, { sha256, counts }) : reply(502)
+        if (archive.status !== 204) return reply(502)
+        if (process.env.CENTRAL_LAB_AUTOMATIC_BUILD !== '1') return reply(200, { sha256, counts })
+        const build = await fetch(new URL('/build-job', executor), {
+          method: 'POST', headers: { authorization: 'Bearer ' + uploadSecret, 'x-catalog-sha256': sha256 },
+          redirect: 'error', signal: AbortSignal.timeout(12000),
+        })
+        if (build.status === 409) return reply(409)
+        if (build.status !== 202) return reply(502)
+        const job = await build.json()
+        return reply(202, { sha256, counts, jobId: job.id })
       }
       const result = await fetch(executor, { method: 'POST', headers, body, redirect: 'error', signal: AbortSignal.timeout(8000) })
       if (result.status === 409) return reply(409)
