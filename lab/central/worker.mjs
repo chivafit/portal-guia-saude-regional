@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers'
+import { catalogPath, transferCatalog } from './catalog-transfer.mjs'
 import artifacts from './artifacts.json' with { type: 'json' }
 import { digest, lifetimeSeconds, verifyOperation } from './protocol.mjs'
 
@@ -9,6 +10,8 @@ function reply(status, data) {
 export default {
   fetch(request, env) {
     const path = new URL(request.url).pathname
+    const catalog = catalogPath.exec(path)
+    if (catalog) return env.CENTRAL.get(env.CENTRAL.idFromName('catalog:' + catalog[1])).fetch(request)
     if (!((path === '/operation' && request.method === 'POST') ||
           (path === '/' && request.method === 'GET'))) return reply(404, {})
     return env.CENTRAL.get(env.CENTRAL.idFromName('publicacao-sintetica')).fetch(request)
@@ -23,6 +26,8 @@ export class CentralLab extends DurableObject {
   }
 
   async fetch(request) {
+    const catalog = catalogPath.exec(new URL(request.url).pathname)
+    if (catalog) return transferCatalog(request, this.ctx.storage, this.env, catalog[1])
     if (request.method === 'GET') {
       const revision = this.activeRevision()
       const artifact = artifacts[revision]
