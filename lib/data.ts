@@ -796,7 +796,7 @@ const staticOrganizations: Organization[] = [...piumhiImportedOrganizations.filt
     mapUrl: org.mapUrl ?? mapSearchUrl(org),
   }))
   .sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
-export const organizations = applyOrganizationDates(sourceOrganizations ?? staticOrganizations);
+export const organizations = applyOrganizationDates(sourceOrganizations ?? staticOrganizations, undefined, sourceOrganizations !== null);
 
 export { cityNames as cities, cityDetails } from "./cities";
 export const professions = ["Médico", "Dentista", "Psicólogo", "Fisioterapeuta", "Nutricionista", "Fonoaudiólogo", "Enfermeiro", "Farmacêutico", "Educador físico", "Terapeuta Ocupacional", "Psicanalista", "Tecnólogo em radiologia"];
@@ -1015,7 +1015,7 @@ const staticArticles: Article[] = [
     ],
   },
 ];
-export const articles = applyEditorialOrder(sourceArticles ?? staticArticles, "articles");
+export const articles = applyEditorialOrder(sourceArticles ?? staticArticles, "articles", undefined, sourceArticles !== null);
 
 // Episódios reais do podcast Conexão Saúde (Revista Guia Saúde / Rede Megga),
 // coletados do Instagram @saudeguia (25/07/2026). Terças, 19h, ao vivo na Rede
@@ -1256,4 +1256,4 @@ const staticMagazineEditions: MagazineEdition[] = [
   },
 ];
 
-export const magazineEditions = applyEditorialOrder(sourceMagazines ?? staticMagazineEditions, "magazines");
+export const magazineEditions = applyEditorialOrder(sourceMagazines ?? staticMagazineEditions, "magazines", undefined, sourceMagazines !== null);
