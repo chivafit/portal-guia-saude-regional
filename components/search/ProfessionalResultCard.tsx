@@ -23,6 +23,7 @@ export function ProfessionalResultCard({
   contact,
   favorite,
   eager,
+  href,
 }: {
   slug: string;
   name: string;
@@ -35,8 +36,10 @@ export function ProfessionalResultCard({
   contact: ResultContact | null;
   favorite: FavoriteProfessional;
   eager?: boolean;
+  /** Endereço do perfil quando ele não está no pacote do app (etapa 15). */
+  href?: string;
 }) {
-  const profileHref = `/profissionais/${slug}`;
+  const profileHref = href ?? `/profissionais/${slug}`;
   const isWhatsapp = contact?.label === "WhatsApp";
   return (
     <article className={styles.card} data-analytics-slug={slug} data-analytics-type="professional">

@@ -8,6 +8,7 @@ import { OrganizationCard, OrganizationIcon } from "@/components/search/MobileSe
 import { filterOrganizations } from "@/lib/search";
 import { categoryForOrganization, resolveServiceCategory } from "@/lib/service-taxonomy";
 import type { Organization } from "@/lib/data";
+import { useLiveCatalog } from "@/lib/use-live-catalog";
 
 type Category = { key: string; label: string; count: number };
 
@@ -17,7 +18,10 @@ function publicAddress(address?: string) {
 
 /** Clínicas e serviços no layout do design de referência. O filtro roda no navegador
  *  porque o site é estático (o servidor não recebe ?categoria= nem ?q=). */
-export function ServicesDirectory({ organizations, categories }: { organizations: Organization[]; categories: Category[] }) {
+export function ServicesDirectory({ organizations: bundled, categories }: { organizations: Organization[]; categories: Category[] }) {
+  // Etapa 15: no app, usa os estabelecimentos publicados no site quando são mais novos que o pacote.
+  const live = useLiveCatalog();
+  const organizations = live?.organizations ?? bundled;
   const sheet = useRef<HTMLDetailsElement>(null);
   const params = useSearchParams();
   const q = params.get("q") ?? "";

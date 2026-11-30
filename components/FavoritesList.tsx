@@ -14,6 +14,8 @@ export function FavoritesList() {
     const update = () => setFavorites(readFavorites());
     update();
     window.addEventListener(favoritesChangedEvent, update);
+    // Etapa 15: com login, junta os favoritos deste aparelho com os da conta.
+    void import("@/lib/favorites-sync").then(({ syncFavorites }) => syncFavorites());
     return () => window.removeEventListener(favoritesChangedEvent, update);
   }, []);
 
@@ -37,7 +39,7 @@ export function FavoritesList() {
         <div className={`favorite-card-avatar${item.imageUrl ? " has-photo" : ""}`} aria-hidden="true">{item.imageUrl ? <ProfessionalImage src={item.imageUrl} sizes="68px" /> : <span>{initials}</span>}</div>
         <div className="favorite-card-copy"><small>{item.profession}</small><h2>{item.name}</h2><div className="favorite-card-meta"><span><Stethoscope size={12} /> {item.specialty}</span><span><MapPin size={12} /> {item.city}</span></div>{item.organization ? <p>{item.organization}</p> : null}</div>
         <div className="favorite-card-save"><FavoriteButton professional={item} compact /></div>
-        <Link className="favorite-card-open" href={`/profissionais/${item.slug}`} aria-label={`Ver perfil de ${item.name}`}><ArrowUpRight size={15} /></Link>
+        <Link className="favorite-card-open" href={item.href ?? `/profissionais/${item.slug}`} aria-label={`Ver perfil de ${item.name}`}><ArrowUpRight size={15} /></Link>
       </article>;
     })}
   </section>;
