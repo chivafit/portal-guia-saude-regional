@@ -16,7 +16,7 @@ export default function FavoritesPage() {
         <HealthOSSectionHeader
           eyebrow="Sua lista"
           title="Favoritos"
-          description="Seus profissionais salvos ficam disponíveis neste aparelho para acesso rápido."
+          description="Seus profissionais salvos ficam neste aparelho. Se você entrar na sua conta, a lista acompanha você em todos os aparelhos."
         />
         <FavoritesList />
       </section>

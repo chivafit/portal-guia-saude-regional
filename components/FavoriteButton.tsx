@@ -37,6 +37,8 @@ export function FavoriteButton({ professional, compact = false }: { professional
         ? favorites.filter((item) => item.slug !== professional.slug)
         : [professional, ...favorites.filter((item) => item.slug !== professional.slug)]);
       setSaved(!isSaved);
+      // Com login, replica na conta (carrega o cliente só se houver sessão neste aparelho).
+      void import("@/lib/favorites-sync").then(({ pushFavorite }) => pushFavorite(professional, !isSaved));
       tactile(isSaved ? 8 : 14);
       setMessage(isSaved ? "Removido dos favoritos" : "Salvo nos favoritos");
       if (messageTimer.current) window.clearTimeout(messageTimer.current);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Navigation, Phone } from "lucide-react";
 import styles from "./ProfessionalResultCard.module.css";
 
@@ -13,6 +14,7 @@ export function OrganizationResultCard({
   meta,
   phone,
   directions,
+  siteHref,
 }: {
   slug: string;
   name: string;
@@ -22,8 +24,13 @@ export function OrganizationResultCard({
   meta: string[];
   phone?: string;
   directions?: string;
+  /** Etapa 15: estabelecimento publicado depois do build do app; abre a página no site. */
+  siteHref?: string;
 }) {
-  const href = `/empresas/${slug}`;
+  const href = siteHref ?? `/empresas/${slug}`;
+  const detailLink = (children: ReactNode, className?: string) => siteHref
+    ? <a className={className} href={siteHref} target="_blank" rel="noopener">{children}</a>
+    : <Link className={className} href={href}>{children}</Link>;
   // Logotipo só quando o estabelecimento autorizou; os placeholders genéricos viram iniciais.
   const realLogo = logoUrl && !logoUrl.startsWith("/placeholders/") ? logoUrl : undefined;
   const initials = name.split(/\s+/).filter((part) => part.length > 2).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
@@ -38,14 +45,14 @@ export function OrganizationResultCard({
           <span>{category}</span>
           {featured ? <span className={styles.badge}>Destaque</span> : null}
         </div>
-        <h3 className={styles.name}><Link href={href}>{name}</Link></h3>
+        <h3 className={styles.name}>{detailLink(name)}</h3>
         {meta.length ? <p className={styles.meta}>{meta.join(" · ")}</p> : null}
       </div>
       <div className={styles.actions}>
         {phone ? (
           <a className={`${styles.action} ${styles.primary}`} href={`tel:+55${phone}`} aria-label={`Ligar: ${name}`}><Phone size={18} aria-hidden="true" />Ligar</a>
         ) : (
-          <Link className={`${styles.action} ${styles.soft}`} href={href}>Ver detalhes</Link>
+          detailLink("Ver detalhes", `${styles.action} ${styles.soft}`)
         )}
         {directions ? (
           <a className={styles.iconAction} href={directions} target="_blank" rel="noreferrer" aria-label={`Como chegar: ${name}`}><Navigation size={18} aria-hidden="true" /></a>

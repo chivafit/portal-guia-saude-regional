@@ -9,6 +9,8 @@ export type FavoriteProfessional = {
   city: string;
   organization: string;
   imageUrl?: string;
+  /** Endereço do perfil quando ele não está no pacote do app (etapa 15). */
+  href?: string;
 };
 
 export function readFavorites(): FavoriteProfessional[] {

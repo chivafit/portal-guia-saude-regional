@@ -18,6 +18,22 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Etapa 15: links do guia abrem no app (App Links verificados por /.well-known/assetlinks.json). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="www.guiasaude.app.br" />
+                <data android:host="guiasaude.app.br" />
+                <data android:pathPrefix="/profissionais/" />
+                <data android:pathPrefix="/empresas/" />
+                <data android:pathPrefix="/materias/" />
+                <data android:pathPrefix="/podcast/" />
+                <data android:pathPrefix="/revista/" />
+                <data android:pathPrefix="/buscar" />
+                <data android:pathPrefix="/cidades/" />
+            </intent-filter>
         </activity>
 
         <provider

@@ -10,7 +10,7 @@
     "predev": "npm run optimize:professional-images",
     "dev": "next dev",
     "build": "npm run build:pages",
-    "build:pages": "node --env-file-if-exists=.env.local scripts/check-public-env.mjs && node scripts/generate-favicon.mjs && node scripts/sync-youtube-podcasts.mjs --build && npm run lint && npm run optimize:professional-images && npm run validate:css && npm run validate:directory && npm run validate:search && npm run validate:audit && npm run validate:podcast && npm run test:auth && next build && node --import tsx scripts/export-app-data.ts && node scripts/postbuild-seo.mjs && node --import tsx scripts/validate-public-directory.ts --check-sitemap && node scripts/strip-admin-routes.mjs && node scripts/apply-public-site.mjs && npm run validate:seo && node --test tests/*.test.mjs",
+    "build:pages": "node --env-file-if-exists=.env.local scripts/check-public-env.mjs && node scripts/generate-favicon.mjs && node scripts/sync-youtube-podcasts.mjs --build && npm run lint && npm run optimize:professional-images && npm run validate:css && npm run validate:directory && npm run validate:search && npm run validate:audit && npm run validate:podcast && npm run test:auth && next build && node --import tsx scripts/export-app-data.ts && node scripts/postbuild-seo.mjs && node --import tsx scripts/validate-public-directory.ts --check-sitemap && node scripts/strip-admin-routes.mjs && node scripts/apply-public-site.mjs && node scripts/write-app-links.mjs && npm run validate:seo && node --test tests/*.test.mjs",
     "build:app": "npm run build:pages && node scripts/strip-app-magazine.mjs && npx cap sync",
     "app:sync": "npx cap sync",
     "app:android": "npm run build:app && npx cap open android",
@@ -37,13 +37,15 @@
     "storage:inventory": "node --env-file-if-exists=.env.local --import tsx scripts/storage/media-inventory.ts",
     "storage:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/storage/migrate-media.ts",
     "storage:references": "node --env-file-if-exists=.env.local --import tsx scripts/storage/build-media-references.ts",
-    "test:auth": "node --import tsx --test tests/auth/*.test.ts tests/admin/*.test.ts tests/analytics/*.test.ts",
+    "test:auth": "node --import tsx --test tests/auth/*.test.ts tests/admin/*.test.ts tests/analytics/*.test.ts tests/app/*.test.ts",
     "test:catalog-corrections": "node --import tsx scripts/etapa10-catalog-corrections.ts",
     "test:etapa13": "node scripts/test-etapa13-area-titular.mjs",
-    "test:etapa14": "node scripts/test-etapa14-analytics.mjs"
+    "test:etapa14": "node scripts/test-etapa14-analytics.mjs",
+    "test:etapa15": "node scripts/test-etapa15-favoritos.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
     "@capacitor/share": "^8.0.3",

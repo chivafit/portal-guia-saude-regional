@@ -55,6 +55,15 @@ export function AppBootstrap() {
         document.documentElement.dataset.platform = Capacitor.getPlatform();
         document.documentElement.classList.add("native-app");
 
+        // Etapa 15: link do site aberto no app (App Links / Universal Links).
+        void Promise.all([import("@capacitor/app"), import("@/lib/deep-link")]).then(([{ App }, { deepLinkTarget }]) => {
+          if (!active) return;
+          App.addListener("appUrlOpen", ({ url }) => {
+            const target = deepLinkTarget(url);
+            if (target) router.push(target);
+          }).catch(() => { /* app sem o plugin (versão antiga): links seguem abrindo no navegador */ });
+        }).catch(() => {});
+
         const motionTargets = document.querySelectorAll<HTMLElement>([
           ".health-os-home .health-os-intro",
           ".health-os-home .health-os-search",

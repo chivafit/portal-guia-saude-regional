@@ -72,7 +72,8 @@ function neighborhoodFrom(address: string) {
 
 /** Perfil no layout do design de referência: topo em degradê, cartão de identidade,
  *  seções em cartões e barra fixa de contato no celular; duas colunas no computador. */
-export function ProfessionalProfile({ initial, builtAt }: { initial: ProfileView; builtAt: string }) {
+/** `favoriteHref`: endereço salvo nos favoritos quando o perfil não está no pacote do app (etapa 15). */
+export function ProfessionalProfile({ initial, builtAt, favoriteHref }: { initial: ProfileView; builtAt: string; favoriteHref?: string }) {
   const live = useLiveProfile(initial, builtAt);
   const backHref = `/buscar?cidade=${encodeURIComponent(initial.city)}`;
   if ("withdrawn" in live) return <main className="profile-page-clean pf-page">
@@ -88,7 +89,7 @@ export function ProfessionalProfile({ initial, builtAt }: { initial: ProfileView
   </main>;
 
   const p = live;
-  const favorite = { slug: p.slug, name: p.name, profession: p.profession, specialty: p.specialty, city: p.city, organization: p.organization, imageUrl: p.imageUrl };
+  const favorite = { slug: p.slug, name: p.name, profession: p.profession, specialty: p.specialty, city: p.city, organization: p.organization, imageUrl: p.imageUrl, ...(favoriteHref ? { href: favoriteHref } : {}) };
   const firstLocation = p.locations[0];
   const neighborhood = neighborhoodFrom(firstLocation?.address ?? "");
   const registration = p.registration.split("·")[0].trim();

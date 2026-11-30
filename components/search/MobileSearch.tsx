@@ -179,9 +179,9 @@ export function MobileSearch(props: MobileSearchProps) {
 }
 
 /** Cartão de clínica ou serviço, usado na busca e em Clínicas e serviços. */
-export function OrganizationCard({ item, address }: { item: Organization; address: string }) {
+export function OrganizationCard({ item, address, siteHref }: { item: Organization; address: string; siteHref?: string }) {
   const phone = (item.phone ?? "").replace(/\D/g, "");
   const neighborhood = item.neighborhood || (address.split(",").map((part) => part.trim()).filter(Boolean).at(-1) ?? "");
   const directions = item.mapUrl || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name}, ${address}, Piumhi - MG`)}` : "");
-  return <OrganizationResultCard slug={item.slug} name={item.name} category={item.category} featured={isFeaturedOrganization(item.slug)} logoUrl={item.logoUrl || undefined} meta={[neighborhood, item.hours ?? ""].filter(Boolean)} phone={phone.length >= 10 ? phone : undefined} directions={directions || undefined} />;
+  return <OrganizationResultCard slug={item.slug} name={item.name} category={item.category} featured={isFeaturedOrganization(item.slug)} logoUrl={item.logoUrl || undefined} meta={[neighborhood, item.hours ?? ""].filter(Boolean)} phone={phone.length >= 10 ? phone : undefined} directions={directions || undefined} siteHref={siteHref} />;
 }
