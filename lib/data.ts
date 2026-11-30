@@ -3,7 +3,7 @@ import { sourceArticles, sourceMagazines, sourceOrganizations, sourcePodcasts, s
 import { resolveProfessionalImage } from "./avatars";
 import { directoryAuditOrganizations } from "./data/directory-audit-organizations";
 import { rehabilitationOrganizations } from "./data/rehabilitation-organizations";
-import youtubeEpisodes from "./data/podcast-youtube.json";
+import youtubeEpisodes from "./data/podcast-youtube.json" with { type: "json" };
 
 export type ProfessionalLocation = {
   name: string;

@@ -1,6 +1,6 @@
 // Imagem do profissional: a foto real quando existe; sem foto, as iniciais do nome
 // num fundo com a cor da área de atuação (gerado como SVG, sem arquivo extra).
-import photoOverrides from "./data/professional-photo-overrides.json";
+import photoOverrides from "./data/professional-photo-overrides.json" with { type: "json" };
 
 const PLACEHOLDER = "/placeholders/professional-photo.svg";
 /** Marca as imagens geradas aqui, para reconhecê-las e gerar de novo quando o nome mudar. */

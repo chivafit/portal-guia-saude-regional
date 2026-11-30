@@ -1,6 +1,6 @@
 // The checked-in snapshot is empty. Only an explicit local shadow build fills it.
-import snapshot from "./snapshot.json";
-import catalog from "./catalog-order.json";
+import snapshot from "./snapshot.json" with { type: "json" };
+import catalog from "./catalog-order.json" with { type: "json" };
 import { orderPublicRows } from "./order";
 import {
   articleFromPublic, magazineFromPublic, organizationFromPublic, podcastFromPublic, professionalFromPublic,
