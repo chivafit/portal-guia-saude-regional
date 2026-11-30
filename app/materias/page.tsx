@@ -7,5 +7,8 @@ export const metadata = pageMetadata("Matérias","Matérias, entrevistas e orien
 
 export default function MateriasPage(){
  const episode=podcastCatalogEpisodes().find((item)=>item.episodeUrl||item.audioUrl);
- return <MateriasCatalog articles={articles.map((article)=>({...article,image:articleImage(article)}))} latestEpisode={episode?{slug:episode.slug,topic:episode.topic,guest:episode.guest,role:episode.role,guestPhoto:episode.guestPhoto,guestArea:episode.guestArea}:undefined}/>;
+ return <MateriasCatalog articles={articles.map((article) => ({
+   slug: article.slug, category: article.category, title: article.title, excerpt: article.excerpt,
+   author: article.author, readingTime: article.readingTime, image: articleImage(article),
+ }))} latestEpisode={episode?{slug:episode.slug,topic:episode.topic,guest:episode.guest,role:episode.role,guestPhoto:episode.guestPhoto,guestArea:episode.guestArea}:undefined}/>;
 }

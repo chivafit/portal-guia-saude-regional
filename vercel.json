@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:pages",
   "outputDirectory": "out",
+  "git": {
+    "deploymentEnabled": {
+      "main": false,
+      "codex/central-publicacao-hospedada": false
+    }
+  },
   "headers": [
     {
       "source": "/app-data/(.*)",

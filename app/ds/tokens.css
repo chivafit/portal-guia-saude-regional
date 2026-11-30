@@ -1,0 +1,49 @@
+/*
+ * Guia Saúde — fundação de tokens do design system (paleta A, Azul Guia).
+ * Fonte: design system "Guia Saúde" (docs/design/sistema/). Carregado antes das camadas antigas.
+ * Regra: código novo usa só estes tokens; as camadas antigas migram por componente
+ * (docs/auditoria/2026-11-29-diagnostico-integral.md, seção 5.2).
+ * Cortes de tela: 360, 768, 1024 e 1280px.
+ */
+:root {
+  /* Marca e ação */
+  --gs-brand: #2f50c8;          /* botão principal, busca, eyebrows, ícones. Branco em cima: 6,8:1 */
+  --gs-brand-hover: #2747b8;    /* hover/pressionado do principal */
+  --gs-brand-deep: #192d49;     /* marinho: títulos, botão escuro, chip selecionado */
+  --gs-brand-soft: #e8eeff;     /* quadrados de ícone, chips de área, selo Destaque */
+  --gs-brand-light: #b1c1f5;    /* texto secundário e foco sobre brand-deep */
+  --gs-logo-blue: #3459d6;      /* só logotipo e foco */
+  --gs-logo-mid: #6482e1;       /* só logotipo: proibido em texto */
+
+  /* Superfícies e texto */
+  --gs-page: #f6f8fc;
+  --gs-surface: #ffffff;
+  --gs-surface-muted: #eef2f7;
+  --gs-ink: #192d49;
+  --gs-ink-muted: #556275;      /* texto secundário: 6,2:1 em surface, 5,8:1 em page */
+  --gs-on-brand: #ffffff;
+  --gs-link: #2747b8;           /* links em texto corrido, sublinhados */
+
+  /* Bordas e foco */
+  --gs-divider: #d5dce6;        /* decorativo */
+  --gs-border-control: #6b778a; /* campos e botões de contorno: 4,5:1 */
+  --gs-focus: #3459d6;          /* anel de 2px com 2px de folga */
+
+  /* Estados (sempre com ícone e palavra) */
+  --gs-success: #17703a; --gs-success-bg: #e7f5ec;
+  --gs-warning: #8a5a00; --gs-warning-bg: #fdf3dc;
+  --gs-danger: #b42318;  --gs-danger-bg: #fdecea;
+  --gs-info: #2747b8;    --gs-info-bg: #e8eeff;
+
+  /* Profundidade */
+  --gs-elevation-1: 0 5px 16px rgba(25, 45, 73, .045);
+  --gs-elevation-2: 0 10px 28px rgba(25, 45, 73, .07);
+  --gs-elevation-3: 0 18px 48px rgba(25, 45, 73, .10);
+  --gs-elevation-modal: 0 8px 24px rgba(25, 45, 73, .12);
+  --gs-shadow-brand: 0 10px 24px rgba(47, 80, 200, .28);
+
+  /* Toque e layout */
+  --gs-target-min: 24px;
+  --gs-target-contact: 44px;
+  --gs-container: 1180px;
+}
