@@ -45,7 +45,7 @@ export async function buildJob(request, storage, env, catalogExists) {
   if (!job) return reply(409)
   let upstreamStatus
   try {
-    const dispatched = await fetch(hook, { method: 'POST', body: '', redirect: 'error', signal: AbortSignal.timeout(8000) })
+    const dispatched = await fetch(hook, { method: 'POST', body: '', redirect: 'manual', signal: AbortSignal.timeout(8000) })
     upstreamStatus = dispatched.status
     if (dispatched.ok) return reply(202, { ...job, state: 'queued' })
   } catch {
