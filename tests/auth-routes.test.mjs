@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-const PRIVATE = ["login", "recuperar-senha", "redefinir-senha", "confirmar-email", "minha-conta", "admin", "painel"];
+const PRIVATE = ["login", "recuperar-senha", "redefinir-senha", "confirmar-email", "minha-conta", "admin", "painel", "painel/perfil", "painel/fotos", "painel/plano"];
 const built = existsSync("out/index.html");
 
 test("páginas privadas existem e têm noindex", { skip: !built }, async () => {

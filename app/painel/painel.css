@@ -1,0 +1,40 @@
+/* Etapa 13 — área do titular. Usa os mesmos tokens da área logada (--auth-*). */
+.gs-panel-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.gs-panel-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--auth-line);border-radius:999px;
+  color:var(--auth-navy);font-size:.9375rem;font-weight:600;text-decoration:none}
+.gs-panel-nav a:hover{background:var(--auth-light)}
+.gs-panel-nav a[aria-current="page"]{border-color:var(--auth-blue);background:var(--auth-blue);color:#fff}
+.gs-panel-nav a:focus-visible,.gs-panel-cards a:focus-visible,.gs-panel-link:focus-visible,.gs-panel-table:focus-visible{outline:3px solid rgba(52,89,214,.35);outline-offset:2px}
+
+.gs-panel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.gs-panel-cards a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px;border:1px solid var(--auth-line);border-radius:14px;
+  background:var(--auth-bg);color:var(--auth-navy);text-decoration:none}
+.gs-panel-cards a:hover{border-color:var(--auth-blue)}
+.gs-panel-cards svg{color:var(--auth-blue)}
+.gs-panel-cards strong{font-size:1rem}
+.gs-panel-cards small{font-size:.875rem;line-height:1.45;color:var(--auth-muted)}
+
+.gs-panel-gaps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0 0 0 20px;font-size:.9375rem;color:var(--auth-navy)}
+.gs-panel-gaps.is-ok{padding-left:20px}
+
+.gs-panel-check{display:flex;align-items:flex-start;gap:10px;font-size:.9375rem;line-height:1.5;color:var(--auth-navy);cursor:pointer}
+.gs-panel-check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--auth-blue)}
+
+.gs-panel-plan{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--auth-line);border-radius:14px;background:var(--auth-bg)}
+.gs-panel-plan header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.gs-panel-plan header strong{font-size:1.0625rem;color:var(--auth-navy)}
+.gs-panel-founder{display:flex;align-items:center;gap:6px;margin:0;font-size:.9375rem;font-weight:600;color:#14532d}
+.gs-panel-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0}
+.gs-panel-dl div{display:flex;flex-direction:column;gap:2px}
+.gs-panel-dl dt{font-size:.8125rem;color:var(--auth-muted)}
+.gs-panel-dl dd{margin:0;font-size:.9375rem;font-weight:600;color:var(--auth-navy)}
+.gs-panel-request{display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--auth-line)}
+.gs-panel-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.gs-panel-table{overflow-x:auto;border:1px solid var(--auth-line);border-radius:12px}
+.gs-panel-table table{width:100%;border-collapse:collapse;font-size:.9375rem}
+.gs-panel-table th,.gs-panel-table td{padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--auth-line)}
+.gs-panel-table th{font-size:.8125rem;font-weight:600;color:var(--auth-muted)}
+.gs-panel-table tr:last-child td{border-bottom:0}
+.gs-panel-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--auth-blue);
+  font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
