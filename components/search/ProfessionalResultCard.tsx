@@ -39,7 +39,7 @@ export function ProfessionalResultCard({
   const profileHref = `/profissionais/${slug}`;
   const isWhatsapp = contact?.label === "WhatsApp";
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-analytics-slug={slug} data-analytics-type="professional">
       <div className={styles.inner}>
       <div className={styles.photo}>
         {imageUrl && !isGeneratedImage(imageUrl) ? <ProfessionalImage src={imageUrl} sizes="96px" eager={eager} /> : <span className={styles.initials} aria-hidden="true">{initialsFor(name)}</span>}

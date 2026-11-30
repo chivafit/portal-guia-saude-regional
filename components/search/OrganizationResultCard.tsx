@@ -28,7 +28,7 @@ export function OrganizationResultCard({
   const realLogo = logoUrl && !logoUrl.startsWith("/placeholders/") ? logoUrl : undefined;
   const initials = name.split(/\s+/).filter((part) => part.length > 2).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-analytics-slug={slug} data-analytics-type="organization">
       <div className={styles.inner}>
       <div className={`${styles.photo} ${styles.logo}`}>
         {realLogo ? <img src={realLogo} alt="" loading="lazy" /> : <span className={styles.initials} aria-hidden="true">{initials}</span>}
