@@ -8,6 +8,7 @@ import { RootSpecialties } from "@/components/RootSpecialties";
 import { FeaturedProfessionalsRotator } from "@/components/FeaturedProfessionalsRotator";
 import { publishedOrganizations, publishedProfessionals } from "@/lib/public-directory";
 import { pageMetadata } from "@/lib/seo";
+import "./cidade-contraste.css";
 import { categoryOptionsFor } from "@/lib/service-taxonomy";
 import { isPodcastProfessional } from "@/lib/podcast-guests";
 
