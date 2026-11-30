@@ -69,7 +69,9 @@ O manifesto e o service worker permitem instalar o Guia Saúde pela tela inicial
 
 ## Experiência no aplicativo
 
-O aplicativo oferece navegação inferior com acesso rápido ao início, busca, favoritos e conteúdos. Os favoritos são armazenados somente no aparelho, sem conta e sem envio da lista ao Guia Saúde. A política de privacidade pública descreve esse funcionamento.
+O aplicativo oferece navegação inferior com acesso rápido ao início, busca, favoritos e conteúdos.
+
+Os favoritos ficam no aparelho. Se a pessoa entrar com uma conta, a lista também é guardada na conta e aparece em todos os aparelhos dela (etapa 15). Sem login, nada é enviado. A política de privacidade precisa descrever esse funcionamento: ver `docs/etapas/14-15-ativacao-codex.md`.
 
 ## Antes de enviar às lojas
 
@@ -91,7 +93,8 @@ O pacote do app traz todos os perfis, mas os dados de cada perfil (contatos, Wha
 - No app (Capacitor), a página do perfil consulta esse arquivo e usa a versão online quando ela é mais nova que o pacote. O resultado fica em cache por 1 hora e o app funciona normalmente sem internet.
 - No site, nada muda: a página já é gerada a cada deploy.
 - Para corrigir um perfil: altere os dados em `lib/data`, faça o merge e aguarde o deploy da Vercel. Os aplicativos passam a mostrar a correção sem enviar nova versão às lojas.
-- Perfis novos ainda precisam de nova versão do app para ganhar página própria. Matérias continuam dentro do pacote.
+- Perfis e estabelecimentos novos (etapa 15): o build também publica `/app-data/catalog.json`. No app, a busca e a lista de clínicas e serviços usam esse catálogo quando ele é mais novo que o pacote. Um perfil que não veio no pacote abre em `/perfil/?s=<slug>` com os dados do site. Os retirados somem na próxima abertura com internet. Não é preciso nova versão na loja.
+- Matérias continuam dentro do pacote; uma matéria nova aparece no app na versão seguinte.
 - Podcast: a lista vem de `/app-data/podcasts.json`; episódios novos do YouTube entram a cada deploy da Vercel (ver [sem-github-actions.md](sem-github-actions.md)).
 - Revista: as páginas são lidas do site (ver "Revista no aplicativo").
 
@@ -104,3 +107,22 @@ Os aplicativos embutem, no momento do build, a chave **pública** (publishable) 
 - O build **falha** se a chave estiver ausente ou se alguém colocar por engano uma chave privilegiada (`sb_secret_…` ou `service_role`). Quem faz essa verificação é `scripts/check-public-env.mjs`.
 
 **Atualização pendente das lojas.** As versões já instaladas levam a chave antiga, que não está mais registrada. O conteúdo público continua funcionando, mas o login dentro do app só volta numa nova versão gerada com a chave atual. Gere e publique as novas versões **depois** de concluída a integração da etapa 10, com autorização.
+
+## Etapa 15: dados vivos, favoritos e links diretos
+
+| Recurso | Como funciona | O que falta para ativar |
+|---|---|---|
+| Catálogo vivo (`/app-data/catalog.json`) | Busca e serviços usam o catálogo do site quando ele é mais novo que o pacote. Funciona sem internet, com o pacote ou o cache de 1 hora | Nada, além da publicação do site |
+| Perfis novos (`/perfil/?s=`) | Página do app que mostra o perfil publicado depois do build | Nada, além da publicação do site |
+| Favoritos sincronizados (`user_favorites`) | Com login, junta aparelho e conta na primeira vez; depois a conta vale. Sem login, nada muda | Aplicar a migration `20261203100000_etapa15_favoritos.sql` |
+| Links do site que abrem no app | Android: `intent-filter` com `autoVerify`. iOS: `App.entitlements` (Associated Domains). O app abre o caminho certo pelo plugin `@capacitor/app` | `ANDROID_CERT_SHA256` e `APPLE_TEAM_ID` na Vercel (geram os arquivos em `/.well-known/`); capability Associated Domains na conta Apple |
+| Medição de uso no app | Mesmo coletor do site, com `source = app` e o evento `app_open` | Build do app com `NEXT_PUBLIC_ANALYTICS_URL` (depois da ativação da etapa 14) |
+
+Checklist de teste em aparelho real, antes de enviar às lojas:
+
+1. Abrir sem internet: início, busca, perfil e favoritos funcionam.
+2. Com internet: um perfil alterado no site aparece atualizado no app.
+3. Telefone, WhatsApp, mapa e compartilhar abrem os apps do aparelho.
+4. Entrar com uma conta de teste, salvar um favorito e conferir em outro aparelho.
+5. Abrir pelo navegador ou pelo WhatsApp um link `https://www.guiasaude.app.br/profissionais/<slug>/`: deve abrir no app (depois de publicados os arquivos `.well-known`).
+6. Revista: abrir uma edição e folhear.
