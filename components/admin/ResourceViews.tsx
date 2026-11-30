@@ -283,6 +283,15 @@ function buildPayload(resource: Resource, row: Row | null, values: Record<string
       payload[field.key] = value;
     }
   }
+  if (resource.table === "professionals" && Object.hasOwn(payload, "photo_url") &&
+      (payload.photo_url ?? null) !== (row?.photo_url ?? null)) {
+    const publicProfile = (payload.public_profile ?? row?.public_profile ?? {}) as Row;
+    payload.public_profile = {
+      ...publicProfile,
+      imageUrl: payload.photo_url ?? "",
+      hasRealPhoto: Boolean(payload.photo_url),
+    };
+  }
   return payload;
 }
 
