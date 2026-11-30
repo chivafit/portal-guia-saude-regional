@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
-import { lifetimeSeconds, verifyOperation } from './protocol.mjs'
+import artifacts from './artifacts.json' with { type: 'json' }
+import { digest, lifetimeSeconds, verifyOperation } from './protocol.mjs'
 
 function reply(status, data) {
   return Response.json(data, { status, headers: { 'cache-control': 'no-store' } })
@@ -7,13 +8,32 @@ function reply(status, data) {
 
 export default {
   fetch(request, env) {
-    if (new URL(request.url).pathname !== '/operation' || request.method !== 'POST') return reply(404, {})
+    const path = new URL(request.url).pathname
+    if (!((path === '/operation' && request.method === 'POST') ||
+          (path === '/' && request.method === 'GET'))) return reply(404, {})
     return env.CENTRAL.get(env.CENTRAL.idFromName('publicacao-sintetica')).fetch(request)
   },
 }
 
 export class CentralLab extends DurableObject {
+  activeRevision() {
+    const sql = this.ctx.storage.sql
+    sql.exec('CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY, revision TEXT NOT NULL)')
+    return sql.exec('SELECT revision FROM state WHERE id = 1').toArray()[0]?.revision ?? 'synthetic-v1'
+  }
+
   async fetch(request) {
+    if (request.method === 'GET') {
+      const revision = this.activeRevision()
+      const artifact = artifacts[revision]
+      if (!artifact || await digest(artifact.html) !== artifact.sha256) return reply(503, {})
+      return new Response(artifact.html, { headers: {
+        'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store',
+        'x-robots-tag': 'noindex, nofollow', 'x-central-revision': revision,
+        'x-central-sha256': artifact.sha256,
+      } })
+    }
+
     // The lab accepts only two fixed fixture revisions and has no deployment credentials.
     const reader = request.body?.getReader()
     const decoder = new TextDecoder()
@@ -47,16 +67,18 @@ export class CentralLab extends DurableObject {
       return reply(400, {})
     }
 
+    const artifact = artifacts[revision]
+    if (!artifact || await digest(artifact.html) !== artifact.sha256) return reply(422, {})
+
     const storage = this.ctx.storage
     const sql = storage.sql
     return storage.transactionSync(() => {
       sql.exec('CREATE TABLE IF NOT EXISTS operations (nonce TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)')
-      sql.exec('CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY, revision TEXT NOT NULL)')
       sql.exec('DELETE FROM operations WHERE expires_at <= ?', now)
       const inserted = sql.exec('INSERT OR IGNORE INTO operations VALUES (?, ?) RETURNING nonce', nonce, now + lifetimeSeconds).toArray()
       if (!inserted.length) return reply(409, { error: 'authorization_used' })
 
-      const active = sql.exec('SELECT revision FROM state WHERE id = 1').toArray()[0]?.revision ?? 'synthetic-v1'
+      const active = this.activeRevision()
       if (active !== expectedRevision) return reply(409, { error: 'revision_changed', active })
       sql.exec('INSERT INTO state VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET revision = excluded.revision', revision)
       return reply(200, { revision })
