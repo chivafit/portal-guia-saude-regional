@@ -5,6 +5,37 @@ import { readFavorites, writeFavorites, type FavoriteProfessional } from "./favo
 
 const SESSION_KEY = "guia-saude-auth";
 const SYNCED_KEY = "guia-saude:favorites:synced-user";
+// Alterações feitas no aparelho que ainda não chegaram à conta (sem internet, por exemplo).
+const PENDING_KEY = "guia-saude:favorites:pending";
+
+export type PendingChanges = Record<string, { saved: boolean; item: FavoriteProfessional }>;
+
+function readPending(): PendingChanges {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(PENDING_KEY) ?? "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as PendingChanges) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePending(pending: PendingChanges) {
+  try {
+    if (Object.keys(pending).length) localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    else localStorage.removeItem(PENDING_KEY);
+  } catch {
+    /* sem armazenamento: a alteração fica só no aparelho */
+  }
+}
+
+/** Aplica sobre a lista da conta as alterações do aparelho que ainda não foram enviadas. */
+export function applyPending(list: FavoriteProfessional[], pending: PendingChanges): FavoriteProfessional[] {
+  const removed = new Set(Object.entries(pending).filter(([, change]) => !change.saved).map(([slug]) => slug));
+  const added = Object.values(pending).filter((change) => change.saved).map((change) => change.item);
+  const kept = list.filter((item) => !removed.has(item.slug));
+  const keptSlugs = new Set(kept.map((item) => item.slug));
+  return [...added.filter((item) => !keptSlugs.has(item.slug)), ...kept];
+}
 
 const hasStoredSession = () => {
   try {
@@ -30,6 +61,25 @@ export function mergeFavorites(local: FavoriteProfessional[], remote: FavoritePr
 
 const toRow = (item: FavoriteProfessional) => ({ slug: item.slug, data: item });
 
+type Client = NonNullable<Awaited<ReturnType<typeof client>>>["supabase"];
+
+async function send(supabase: Client, item: FavoriteProfessional, saved: boolean): Promise<boolean> {
+  const { error } = saved
+    ? await supabase.from("user_favorites").upsert([toRow(item)], { onConflict: "user_id,slug", ignoreDuplicates: true })
+    : await supabase.from("user_favorites").delete().eq("slug", item.slug);
+  return !error;
+}
+
+/** Reenvia à conta as alterações pendentes; devolve as que ainda falharam. */
+async function replayPending(supabase: Client): Promise<PendingChanges> {
+  const pending = readPending();
+  for (const [slug, change] of Object.entries(pending)) {
+    if (await send(supabase, change.item, change.saved)) delete pending[slug];
+  }
+  writePending(pending);
+  return pending;
+}
+
 /**
  * Na abertura da lista. Na primeira vez neste aparelho com esta conta, junta as duas listas
  * (nada se perde) e envia à conta o que só estava no aparelho. Depois disso a conta vale:
@@ -40,6 +90,8 @@ export async function syncFavorites(): Promise<void> {
     const session = await client();
     if (!session) return;
     const { supabase, userId } = session;
+    // Primeiro o que ficou pendente no aparelho; só depois a lista da conta passa a valer.
+    const stillPending = await replayPending(supabase);
     const { data, error } = await supabase.from("user_favorites").select("slug, data").order("created_at", { ascending: false }).limit(200);
     if (error) return;
     const remote = (data ?? []).map((row) => ({ ...(row.data as FavoriteProfessional), slug: row.slug as string }))
@@ -54,25 +106,31 @@ export async function syncFavorites(): Promise<void> {
         const { error: upsertError } = await supabase.from("user_favorites").upsert(missing.map(toRow), { onConflict: "user_id,slug", ignoreDuplicates: true });
         if (upsertError) return;
       }
-      writeFavorites(mergeFavorites(local, remote));
+      writeFavorites(applyPending(mergeFavorites(local, remote), stillPending));
       try { localStorage.setItem(SYNCED_KEY, userId); } catch { /* sincroniza de novo na próxima vez */ }
-    } else if (JSON.stringify(remote.map((item) => item.slug)) !== JSON.stringify(local.map((item) => item.slug))) {
-      writeFavorites(remote);
+      return;
     }
+    const next = applyPending(remote, stillPending);
+    if (JSON.stringify(next.map((item) => item.slug)) !== JSON.stringify(local.map((item) => item.slug))) writeFavorites(next);
   } catch {
     /* sem internet ou sem sessão válida: segue só com o aparelho */
   }
 }
 
-/** Depois de salvar ou remover no aparelho, replica na conta (se houver login). */
+/** Depois de salvar ou remover no aparelho, replica na conta (se houver login). Se falhar, fica pendente. */
 export async function pushFavorite(item: FavoriteProfessional, saved: boolean): Promise<void> {
   try {
     const session = await client();
     if (!session) return;
-    const { supabase } = session;
-    if (saved) await supabase.from("user_favorites").upsert([toRow(item)], { onConflict: "user_id,slug", ignoreDuplicates: true });
-    else await supabase.from("user_favorites").delete().eq("slug", item.slug);
+    const pending = readPending();
+    pending[item.slug] = { saved, item };
+    writePending(pending);
+    if (await send(session.supabase, item, saved)) {
+      const after = readPending();
+      delete after[item.slug];
+      writePending(after);
+    }
   } catch {
-    /* a lista do aparelho já foi atualizada; a conta sincroniza na próxima abertura */
+    /* fica pendente; vai na próxima abertura da lista */
   }
 }

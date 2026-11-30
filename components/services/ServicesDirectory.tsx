@@ -9,6 +9,7 @@ import { filterOrganizations } from "@/lib/search";
 import { categoryForOrganization, resolveServiceCategory } from "@/lib/service-taxonomy";
 import type { Organization } from "@/lib/data";
 import { useLiveCatalog } from "@/lib/use-live-catalog";
+import { LIVE_BASE } from "@/lib/app-live";
 
 type Category = { key: string; label: string; count: number };
 
@@ -22,6 +23,9 @@ export function ServicesDirectory({ organizations: bundled, categories }: { orga
   // Etapa 15: no app, usa os estabelecimentos publicados no site quando são mais novos que o pacote.
   const live = useLiveCatalog();
   const organizations = live?.organizations ?? bundled;
+  // Estabelecimentos fora do pacote do app não têm página local: abrem no site.
+  const bundledSlugs = new Set(bundled.map((item) => item.slug));
+  const siteHref = (slug: string) => (live && !bundledSlugs.has(slug) ? `${LIVE_BASE}/empresas/${slug}/` : undefined);
   const sheet = useRef<HTMLDetailsElement>(null);
   const params = useSearchParams();
   const q = params.get("q") ?? "";
@@ -59,7 +63,7 @@ export function ServicesDirectory({ organizations: bundled, categories }: { orga
       {active || q ? <Link href="/empresas">Ver todos</Link> : null}
     </div>
 
-    {results.length ? <div className={filtered ? "ms-list" : "cs-list"}>{results.map((item) => <OrganizationCard key={item.slug} item={item} address={publicAddress(item.address)} />)}</div>
+    {results.length ? <div className={filtered ? "ms-list" : "cs-list"}>{results.map((item) => <OrganizationCard key={item.slug} item={item} address={publicAddress(item.address)} siteHref={siteHref(item.slug)} />)}</div>
       : <div className="ms-empty"><Search size={24} /><strong>Nenhum local encontrado</strong><p>Tente outro termo ou outra categoria.</p><Link href="/empresas">Ver todos os locais</Link></div>}
 
     <p className="cs-inclusion">Seu estabelecimento ainda não aparece no Guia Saúde? <Link href="/inclusao?tipo=organization">Solicitar inclusão</Link></p>

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { deepLinkTarget } from "../../lib/deep-link";
 import { isNewer, liveImage, validCatalog } from "../../lib/app-live";
-import { mergeFavorites } from "../../lib/favorites-sync";
+import { applyPending, mergeFavorites } from "../../lib/favorites-sync";
 import { appleAppSiteAssociation, assetLinks } from "../../scripts/lib/app-links.mjs";
 
 test("link do site vira caminho do app", () => {
@@ -35,6 +35,10 @@ test("favoritos: junção não perde nada e não duplica", () => {
   const c = { ...a, slug: "c", name: "C" };
   assert.deepEqual(mergeFavorites([a, b], [b, c]).map((x) => x.slug), ["a", "b", "c"]);
   assert.deepEqual(mergeFavorites([], [c]).map((x) => x.slug), ["c"]);
+  // Alterações feitas sem internet valem sobre a lista da conta até serem enviadas.
+  const pending = { c: { saved: true, item: c }, a: { saved: false, item: a } };
+  assert.deepEqual(applyPending([a, b], pending).map((x) => x.slug), ["c", "b"]);
+  assert.deepEqual(applyPending([a, b], {}).map((x) => x.slug), ["a", "b"]);
 });
 
 test("arquivos de verificação dos links do app", () => {

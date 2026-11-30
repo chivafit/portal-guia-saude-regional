@@ -17,7 +17,7 @@ const validProfiles = (data: unknown): data is LiveProfiles =>
 export function LiveProfilePage() {
   const params = useSearchParams();
   const slug = params.get("s") ?? "";
-  const [state, setState] = useState<{ view?: ProfileView; missing?: boolean }>({});
+  const [state, setState] = useState<{ view?: ProfileView; publishedAt?: string; missing?: boolean }>({});
 
   useEffect(() => {
     if (!SLUG.test(slug)) return;
@@ -29,7 +29,7 @@ export function LiveProfilePage() {
         if (!active) return;
         const target = data.redirects?.[slug];
         const view = data.profiles[target?.split("/").filter(Boolean)[1] ?? slug] ?? data.profiles[slug];
-        if (view) { found = true; setState({ view: { ...view, imageUrl: liveImage(view.imageUrl) } }); }
+        if (view) { found = true; setState({ view: { ...view, imageUrl: liveImage(view.imageUrl) }, publishedAt: data.generatedAt }); }
       });
       if (!active || found) return;
       // Sem internet e sem cache: tenta a página do perfil que veio no pacote do app.
@@ -39,7 +39,8 @@ export function LiveProfilePage() {
     return () => { active = false; };
   }, [slug]);
 
-  if (state.view) return <ProfessionalProfile initial={state.view} builtAt="" favoriteHref={`/perfil/?s=${slug}`} />;
+  // builtAt = data da publicação já usada: o cache antigo do perfil não pode sobrepor estes dados.
+  if (state.view) return <ProfessionalProfile initial={state.view} builtAt={state.publishedAt ?? ""} favoriteHref={`/perfil/?s=${slug}`} />;
   if (state.missing || !SLUG.test(slug)) return (
     <main className="not-found-page"><section className="shell">
       <h1>Perfil indisponível</h1>
