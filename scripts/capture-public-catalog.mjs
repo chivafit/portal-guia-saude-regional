@@ -2,16 +2,15 @@ import { randomUUID } from "node:crypto";
 import { rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const endpoint = new URL(process.env.CATALOG_REST_URL ?? "http://127.0.0.1:58776");
-const key = process.env.CATALOG_PUBLISHABLE_KEY ?? "";
-const output = resolve(process.argv[2] ?? "lib/source/snapshot.json");
 const collections = ["professionals", "organizations", "articles", "podcasts", "magazines", "specialties"];
 
-if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || !endpoint.port || endpoint.username || endpoint.password) {
-  throw new Error("Este ensaio aceita somente PostgREST local no endereço 127.0.0.1.");
+export async function captureCatalog(endpoint, key) {
+  const entries = await Promise.all(collections.map(async name => [name, await readCollection(endpoint, key, name)]));
+  if (entries.every(([, rows]) => rows.length === 0)) throw new Error("Catálogo vazio.");
+  return Object.fromEntries(entries);
 }
 
-async function readCollection(collection) {
+async function readCollection(endpoint, key, collection) {
   const url = new URL(endpoint);
   url.pathname = url.pathname.replace(/\/$/, "") + "/public_" + collection;
   url.searchParams.set("order", "slug.asc");
@@ -53,12 +52,20 @@ async function readCollection(collection) {
   return rows;
 }
 
-const entries = await Promise.all(collections.map(async (collection) => [collection, await readCollection(collection)]));
-const draft = `${output}.${randomUUID()}.tmp`;
-try {
-  await writeFile(draft, JSON.stringify(Object.fromEntries(entries)) + "\n", { flag: "wx", mode: 0o600 });
-  await rename(draft, output);
-} finally {
-  await rm(draft, { force: true });
+if (import.meta.url === new URL(process.argv[1], "file:").href) {
+  const endpoint = new URL(process.env.CATALOG_REST_URL ?? "http://127.0.0.1:58776");
+  const key = process.env.CATALOG_PUBLISHABLE_KEY ?? "";
+  const output = resolve(process.argv[2] ?? "lib/source/snapshot.json");
+  if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || !endpoint.port || endpoint.username || endpoint.password) {
+    throw new Error("Este ensaio aceita somente PostgREST local no endereço 127.0.0.1.");
+  }
+  const catalog = await captureCatalog(endpoint, key);
+  const draft = `${output}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(draft, JSON.stringify(catalog) + "\n", { flag: "wx", mode: 0o600 });
+    await rename(draft, output);
+  } finally {
+    await rm(draft, { force: true });
+  }
+  console.log(JSON.stringify(Object.fromEntries(Object.entries(catalog).map(([name, rows]) => [name, rows.length]))));
 }
-console.log(JSON.stringify(Object.fromEntries(entries.map(([collection, rows]) => [collection, rows.length]))));

@@ -1,0 +1,10 @@
+{
+  "synthetic-v1": {
+    "html": "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><title>Guia Saúde — laboratório</title><main><h1>Conteúdo de teste</h1><p>Versão inicial do laboratório.</p></main></html>\n",
+    "sha256": "2f05e9099c02b8328a5106c85c13f8722cfd33b03339c99792cea0f66f1a35a3"
+  },
+  "synthetic-v2": {
+    "html": "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><title>Guia Saúde — laboratório</title><main><h1>Conteúdo de teste</h1><p>Atualização publicada pelo painel de laboratório.</p></main></html>\n",
+    "sha256": "7ae4bae73062b8e8190d567ad71662f80f98abc8de85c92f62f9c4f18f18701b"
+  }
+}
