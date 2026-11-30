@@ -17,7 +17,10 @@ node scripts/install-reviewed-catalog.mjs
 npm run build:pages
 node --input-type=module <<'JS'
 import { writeFileSync } from "node:fs";
-const commit = process.env.VERCEL_GIT_COMMIT_SHA;
+const commit = process.env.CENTRAL_REVIEWED_CODE_SHA ?? process.env.VERCEL_GIT_COMMIT_SHA;
+if (process.env.VERCEL_GIT_COMMIT_SHA && process.env.VERCEL_GIT_COMMIT_SHA !== commit) {
+  throw new Error("O commit do build difere do commit revisado.");
+}
 const sha256 = process.env.CENTRAL_REVIEWED_CATALOG_SHA256;
 if (!/^[0-9a-f]{40}$/.test(commit ?? "") || !/^[0-9a-f]{64}$/.test(sha256 ?? "")) {
   throw new Error("O build não pôde identificar o commit e o catálogo revisado.");

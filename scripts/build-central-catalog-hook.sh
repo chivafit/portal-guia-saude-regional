@@ -10,7 +10,12 @@ fi
 job="$(node scripts/central-build-job.mjs pending)"
 read -r digest job_id <<< "$job"
 export CENTRAL_REVIEWED_CATALOG_SHA256="$digest" CENTRAL_REVIEWED_CATALOG_BUILD=1
-export CENTRAL_REVIEWED_CODE_SHA="${CF_PAGES_COMMIT_SHA:-}" VERCEL_ENV=preview
+revision="$(git rev-parse HEAD)"
+if [[ -n "${CF_PAGES_COMMIT_SHA:-}" && "$CF_PAGES_COMMIT_SHA" != "$revision" ]]; then
+  echo "A revisão informada pelo Pages não corresponde ao código compilado." >&2
+  exit 2
+fi
+export CENTRAL_REVIEWED_CODE_SHA="$revision" VERCEL_ENV=preview
 export ALLOW_MISSING_PUBLIC_ENV=1 APPLY_PUBLIC_SITE=1
 unset CENTRAL_REVIEWED_CATALOG_FILE SUPABASE_SERVICE_ROLE_KEY SUPABASE_SECRET_KEY
 
