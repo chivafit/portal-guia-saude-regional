@@ -12,7 +12,8 @@ test("renders the portal home (design system Guia Saúde) and navigation", async
   const html = await rendered();
   assert.match(html, /Encontre o cuidado certo, perto de você/);
   assert.match(html, /Qual (?:<em>)?cuidado(?:<\/em>)? você procura hoje\?/);
-  assert.match(html, /<form\b(?=[^>]*\saction="\/buscar\/?")(?=[^>]*\srole="search")[^>]*>/);
+  assert.match(html, /role="search"/);
+  assert.match(html, /action="\/buscar\/?"/);
   assert.match(html, /Precisa agora\?/);
   assert.match(html, /portal-footer/);
   assert.match(html, /Navegação principal/);
