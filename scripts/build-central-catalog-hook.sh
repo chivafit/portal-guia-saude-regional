@@ -11,6 +11,7 @@ job="$(node scripts/central-build-job.mjs pending)"
 read -r digest job_id <<< "$job"
 export CENTRAL_REVIEWED_CATALOG_SHA256="$digest" CENTRAL_REVIEWED_CATALOG_BUILD=1
 export CENTRAL_REVIEWED_CODE_SHA="${CF_PAGES_COMMIT_SHA:-}" VERCEL_ENV=preview
+export ALLOW_MISSING_PUBLIC_ENV=1 APPLY_PUBLIC_SITE=1
 unset CENTRAL_REVIEWED_CATALOG_FILE SUPABASE_SERVICE_ROLE_KEY SUPABASE_SECRET_KEY
 
 if bash scripts/build-reviewed-catalog.sh; then
