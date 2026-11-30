@@ -50,7 +50,7 @@ Situação em 30/11/2026, pela parte do Claude. A etapa 16 está suspensa.
 | #217 (Codex) | Vínculo Fundadores ao Destaque | Aplicado em produção (`20261130171206`) |
 | #221 | Etapa 13 | Teste isolado (2 anunciantes, vínculo revogado); 5 telas com axe 0; migration `20261201100000` aplicada; domínio conferido |
 | #223 | Etapa 14 | Teste isolado com retenção, idempotência e p75 pela distribuição; 16 eventos de ponta a ponta; 0 cookies; "não rastrear" respeitado; 2 apontamentos do Codex corrigidos |
-| #226 | Etapa 15 | Teste isolado de favoritos; 4 testes do app; `build:app` com 46 + 30 testes; APK compilado com `autoVerify`; simulação: perfil novo aparece e abre, retirado some, estabelecimento novo aparece |
+| #226 | Etapa 15 | Teste isolado de favoritos; 4 testes do app; `build:app` com 46 + 30 testes; APK compilado com `autoVerify`; simulação: perfil novo aparece e abre, retirado some, estabelecimento novo aparece e abre no site; 3 apontamentos do Codex corrigidos |
 
 ## Segurança, backup e recuperação
 
