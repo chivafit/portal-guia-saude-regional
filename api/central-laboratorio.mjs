@@ -1,4 +1,5 @@
-import { authorizeOperation } from '../lab/central/protocol.mjs'
+import { captureCatalog } from '../scripts/capture-public-catalog.mjs'
+import { authorizeOperation, digest } from '../lab/central/protocol.mjs'
 
 const executor = 'https://guia-saude-central-auth-lab.guia-sa-de-laborat-rio.workers.dev/operation'
 const fixtures = {
@@ -24,7 +25,8 @@ export default {
         !CENTRAL_SIGNING_SECRET || CENTRAL_SIGNING_SECRET.length < 43) return reply(503)
 
     const action = new URL(request.url).searchParams.get('action')
-    if (!Object.hasOwn(fixtures, action)) return reply(400)
+    const catalogAction = action === 'review' || action === 'freeze'
+    if (!catalogAction && !Object.hasOwn(fixtures, action)) return reply(400)
     const fixture = fixtures[action]
     try {
       const access = await fetch(NEXT_PUBLIC_SUPABASE_URL + '/rest/v1/rpc/my_access', {
@@ -37,9 +39,25 @@ export default {
       if (access.status === 401 || access.status === 403) return reply(access.status)
       if (!access.ok) return reply(502)
 
-      const body = JSON.stringify(fixture)
-      const headers = await authorizeOperation({ access: await access.json(), secret: CENTRAL_SIGNING_SECRET, body })
+      const operator = await access.json()
+      const body = JSON.stringify(fixture ?? { action })
+      const headers = await authorizeOperation({ access: operator, secret: CENTRAL_SIGNING_SECRET, body })
       if (!headers) return reply(403)
+      if (catalogAction) {
+        const catalog = await captureCatalog(new URL('/rest/v1', NEXT_PUBLIC_SUPABASE_URL), NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+        const snapshot = JSON.stringify(catalog) + '\n'
+        const sha256 = await digest(snapshot)
+        const counts = Object.fromEntries(Object.entries(catalog).map(([name, rows]) => [name, rows.length]))
+        if (action === 'review') return reply(200, { sha256, counts })
+        if (request.headers.get('x-catalog-sha256') !== sha256) return reply(409)
+        const uploadSecret = process.env.CENTRAL_CATALOG_WRITE_SECRET
+        if (!/^[a-f0-9]{64}$/.test(uploadSecret ?? '')) return reply(503)
+        const archive = await fetch(new URL('/catalog/' + sha256, executor), {
+          method: 'PUT', body: snapshot, headers: { authorization: 'Bearer ' + uploadSecret },
+          redirect: 'error', signal: AbortSignal.timeout(8000),
+        })
+        return archive.status === 204 ? reply(200, { sha256, counts }) : reply(502)
+      }
       const result = await fetch(executor, { method: 'POST', headers, body, redirect: 'error', signal: AbortSignal.timeout(8000) })
       if (result.status === 409) return reply(409)
       if (!result.ok || (await result.json()).revision !== fixture.revision) return reply(502)
