@@ -1,8 +1,7 @@
-# ProfessionalCard
+Card de resultado no diretório de profissionais.
 
-Resultado de busca de um profissional. Ordem fixa: **nome → especialidade e registro → onde atende → contato**.
+**O consumidor fornece:** foto (fundo neutro, recorte de busto; sem foto, iniciais em `brand-soft`), especialidade, selo Destaque se patrocinado, nome completo com título, registro (CRM/CRO/CRP), bairro, clínica, bio opcional de 2 linhas, e as ações disponíveis.
 
-- O consumidor fornece: nome, especialidade, registro (se houver), local principal com endereço, telefone e/ou WhatsApp, link do perfil e foto (só se autorizada).
-- Sem foto: iniciais em `action-soft` (97 dos 150 perfis estão assim hoje).
-- Sem contato público: esconda os botões de contato e deixe "Ver perfil" como ação principal. Nunca mostre um botão que não funciona.
-- Sem estrelas, notas ou "Agendar": o Guia Saúde não tem avaliações nem agenda.
+- Três colunas: foto 112px (`radius-lg`) · dados · ações empilhadas de 220px.
+- Ligar (primário) só aparece quando há telefone direto; senão, Ver perfil sobe para o topo.
+- No mobile vira card escuro horizontal ("Profissionais em destaque") — ainda não documentado aqui.
