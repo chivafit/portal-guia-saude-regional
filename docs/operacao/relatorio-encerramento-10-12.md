@@ -2,8 +2,9 @@
 
 Data: 30/11/2026. Trabalho em paralelo com o Codex, no branch `claude/homologacao-encerramento-10-12`.
 
-- **Base:** `main` em `4ea852c` (PR #206).
-- **Produção servida:** `7e5b700` (`codex/transicao-painel-estavel`, publicado pela linha de comando), que ainda **não** inclui o redesign nem o financeiro consolidado.
+- **Base de trabalho:** `main` em `4ea852c` (PR #206).
+- **Referência de produção:** `690a82b`, deployment `dpl_g2vXcViKCgDCfisE263ES7kKUSen`, com o redesign e o frontend comercial publicados pelo Codex. Confirmado na API da Vercel: é o deployment associado a `www.guiasaude.app.br`.
+- **Correção de contraste:** o `690a82b` ainda **não** a inclui.
 - **Banco:** 39 migrations, incluindo as cinco comerciais (`110000`–`114000`). Nada foi alterado no banco de produção: só consultas de leitura.
 
 **Classificação**
@@ -41,14 +42,64 @@ O Codex já executou os testes com gravação de dados num Supabase isolado (GoT
 | Cadastro de anunciantes | Formulário padrão; o funil exige o anunciante cadastrado antes do rascunho de contrato | Ok |
 | CRM e funil | 6 etapas; indicadores do dia (retornos atrasados e de hoje); histórico paginado | Ok |
 | Propostas | Revisão imutável, PDF pela impressão do navegador, aceite com evidência | Ok |
-| Planos e benefícios | Catálogo aprovado como referência na tela de Planos. **Produção tem 0 planos cadastrados** | **Impeditivo de configuração**: cadastrar os 7 planos (manual, seção 0) |
-| Oferta Fundadores | Limite de 30 imposto pelo banco; exige promoção "Parceiro fundador" ativa. **Produção tem 0 promoções** | **Impeditivo de configuração**: cadastrar a promoção (manual, seção 0) |
+| Planos e benefícios | Catálogo aprovado como referência na tela de Planos. **Produção tem 0 planos cadastrados** | **Impeditivo de configuração**: aplicar a configuração da seção 3.1 |
+| Oferta Fundadores | Limite de 30 imposto pelo banco; exige promoção "Parceiro fundador" ativa. **Produção tem 0 promoções** | **Impeditivo de configuração**: incluída na seção 3.1 |
 | Contratos e renovações | Rascunho a partir do aceite; "Renovar contrato"; aviso de revisão de benefícios ao encerrar | Ok |
 | Pagamentos e estornos | Pagamento idempotente (não duplica ao repetir); estorno vinculado, parcial e cumulativo | Ok |
 | Indicadores financeiros | MRR, ARR, recebido líquido, inadimplência, renovações, CSV | Ok |
 | Página Anuncie | Preços iguais ao catálogo aprovado (conferido na auditoria e mantido) | Ok |
 
+### 3.1 Configuração comercial proposta (prioritária)
+
+**Arquivos**, para revisão e aplicação coordenada pelo Codex. **Não aplicados:**
+- `supabase/seeds/catalogo-comercial-aprovado.sql`
+- `supabase/seeds/catalogo-comercial-aprovado.rollback.sql`
+- teste: `node supabase/seeds/teste-catalogo-comercial.mjs`
+
+**O que grava**
+
+| Plano | Público | Mensal | Anual | Benefícios |
+|---|---|---|---|---|
+| Gratuito | Profissional | 0,00 | 0,00 | 2 |
+| Essencial | Profissional | 49,90 | 499,00 | 4 |
+| Destaque | Profissional | 99,90 | 999,00 | 5 |
+| Premium | Profissional | 199,90 | 1.999,00 | 6 |
+| Empresa Essencial | Estabelecimento | 149,90 | — | 1 |
+| Empresa Destaque | Estabelecimento | 299,90 | — | 1 |
+| Empresa Premium | Estabelecimento | 499,90 | — | 1 |
+| Patrocínio institucional | Qualquer | sob proposta (a partir de 990,00, na descrição) | — | 1 |
+
+**Promoção "Profissionais Fundadores"**
+- tipo `founder`, ativa;
+- plano **Destaque**;
+- desconto fixo de R$ 30,00, chegando a **R$ 69,90**;
+- `max_redemptions` 30;
+- condições: "Plano Destaque por R$ 69,90 mensais durante 12 meses. Limitado aos primeiros 30 contratantes."
+
+**Fontes, sem nada inventado**
+- Preços mensais e textos dos benefícios: página `/anuncie/` publicada (idêntica em `690a82b` e na `main`).
+- Preços anuais: `APPROVED_CATALOG`.
+- Fundadores: `FOUNDER_OFFER`.
+- Quando a página diz "Benefícios do Essencial" ou "Benefícios do Destaque", os itens foram expandidos explicitamente.
+
+**Correspondência verificada**
+- Fundadores aparece na página como "Plano Destaque por 12 meses", e no catálogo como `basePlan: "Destaque"`. A promoção aponta para o Destaque.
+- 99,90 − 30,00 = 69,90, que é exatamente o valor exigido por `authz.guard_founder_contract`: R$ 69,90 mensais e término em início + 12 meses − 1 dia.
+- O limite efetivo de 30 é de `authz.founder_places`. O `max_redemptions` só espelha esse número.
+- Os benefícios contratuais do Fundadores são os do Destaque: 5 itens, testados.
+
+**Proteções**
+- Roda numa transação.
+- Recusa a aplicação se já houver plano ou promoção Fundadores, para não duplicar.
+- Confere 8 planos, 21 benefícios e a conta 99,90 − 30,00 = 69,90 com 30 vagas antes do `commit`.
+- A reversão é recusada se algum contrato já usar o catálogo; nesse caso, arquive em vez de remover.
+
+**Teste isolado (PGlite)**
+- As tabelas reproduzem as colunas e restrições lidas da produção.
+- Validados: aplicação, recusa da reaplicação, reversão recusada com contrato e reversão sem contrato.
+
 **Não impeditivos**, para o Codex avaliar depois do lançamento:
+0. **Nomes diferentes para o patrocínio.** A página diz "Patrocinador institucional"; o funil, "Patrocínio institucional". O plano usa o nome do funil, para o contrato encontrá-lo.
 1. **Fundadores sem plano-base.** O rascunho de contrato procura um plano chamado "Fundadores", que não existe no catálogo (Fundadores é promoção do plano Destaque). O contrato fica sem `plan_id`, embora a promoção e o limite funcionem. Sugestão: usar o plano "Destaque" quando a proposta for Fundadores.
 2. **Contrato mostrado como código.** No funil, o seletor "Contrato" mostra o identificador interno (UUID) em vez de um nome legível.
 3. **Manual antigo com dados errados.** `docs/admin/manual-painel.md` ainda traz preços antigos (linha 138) e "os 20 primeiros" Fundadores (linha 124). O novo manual operacional prevalece. Não editei o arquivo porque o Codex o alterou hoje.
@@ -92,6 +143,6 @@ Não toquei em `globals.css` nem em `portal-canonical.css`, que o Codex alterou 
 | 1 | Central de Publicação na `main`, com o site lendo o banco | Codex | Sim (etapa 10) |
 | 2 | Revisar e mesclar este branch (correção da cidade) | Iara (autorização) | Sim (acessibilidade) |
 | 3 | Promover a `main` consolidada (redesign e financeiro) para produção | Iara (autorização) e Codex | Sim |
-| 4 | Cadastrar os 7 planos e a promoção Fundadores em produção | Renata ou Iara | Sim (operação comercial) |
+| 4 | Autorizar e aplicar `supabase/seeds/catalogo-comercial-aprovado.sql` (8 planos, 21 benefícios, promoção Fundadores) | Iara (autorização) e Codex (aplicação) | Sim (operação comercial) |
 | 5 | Executar o checklist do manual operacional | Iara e Renata | Sim |
 | 6 | Não impeditivos da seção 3 | Codex | Não |

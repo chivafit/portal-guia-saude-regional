@@ -10,29 +10,45 @@ Detalhe de cada tela: `docs/admin/manual-painel.md`. **Atenção:** a seção 11
 
 Hoje o banco de produção tem **0 planos e 0 promoções**. Sem eles, os contratos ficam sem plano vinculado e não é possível fechar um Fundadores.
 
-1. **Comercial → Planos → Novo plano.** Cadastre cada plano com o **nome exatamente igual** ao da tabela, porque a proposta usa o nome para achar o plano:
+**Caminho recomendado:** a configuração pronta em `supabase/seeds/catalogo-comercial-aprovado.sql`, aplicada pelo Codex numa única operação, depois da sua autorização. Ela foi testada em ambiente isolado e confere as próprias contas antes de gravar. O passo a passo abaixo é o equivalente manual, pelo painel.
+
+1. **Comercial → Planos → Novo plano.** O nome precisa ser **exatamente igual** ao da tabela, porque a proposta usa o nome para achar o plano:
 
    | Nome do plano | Público | Mensal | Anual |
    |---|---|---|---|
-   | Gratuito | Profissional | (vazio) | (vazio) |
+   | Gratuito | Profissional | 0,00 | 0,00 |
    | Essencial | Profissional | 49,90 | 499,00 |
    | Destaque | Profissional | 99,90 | 999,00 |
    | Premium | Profissional | 199,90 | 1.999,00 |
    | Empresa Essencial | Estabelecimento | 149,90 | (vazio) |
    | Empresa Destaque | Estabelecimento | 299,90 | (vazio) |
    | Empresa Premium | Estabelecimento | 499,90 | (vazio) |
+   | Patrocínio institucional | Qualquer | (vazio) | (vazio) |
 
-   Patrocinador institucional é **sob proposta, a partir de R$ 990/mês**. Não tem plano fixo: use o valor negociado na proposta.
+   - **Patrocínio institucional:** na página aparece como "Patrocinador institucional", **a partir de R$ 990/mês**, sob proposta. O plano usa o nome que aparece no funil, e o valor vem da proposta.
+   - Os valores anuais são os do catálogo aprovado. A página `/anuncie/` mostra só o mensal.
 
-2. Em cada plano, **Adicionar benefício** com os itens da página Anuncie. Depois mude a situação para **Ativo**.
+2. Em cada plano, **Adicionar benefício** com os itens da página Anuncie:
+   - **Gratuito:** Nome, especialidade e contato básico; Presença na busca orgânica.
+   - **Essencial:** os do Gratuito, mais Perfil personalizado; Apresentação, galeria e redes sociais.
+   - **Destaque:** os do Essencial, mais Espaços patrocinados identificados.
+   - **Premium:** os do Destaque, mais Presença multicanal conforme disponibilidade.
+   - **Empresa Essencial:** Presença institucional.
+   - **Empresa Destaque:** Divulgação institucional ampliada.
+   - **Empresa Premium:** Campanhas combinadas.
+   - **Patrocínio institucional:** Proposta personalizada.
+
+   Depois mude a situação de cada plano para **Ativo**.
 3. **Comercial → Promoções → Nova promoção**:
    - nome "Profissionais Fundadores";
    - tipo **Parceiro fundador**;
    - plano **Destaque**;
-   - situação **Ativo**;
-   - início hoje.
+   - desconto em **valor (R$) de 30,00** (99,90 − 30,00 = 69,90);
+   - limite de **30**;
+   - condições: "Plano Destaque por R$ 69,90 mensais durante 12 meses. Limitado aos primeiros 30 contratantes.";
+   - situação **Ativo**.
 
-   O banco limita a **30 anunciantes**. Cada anunciante ocupa uma vaga, que continua ocupada mesmo se o contrato for cancelado.
+   O banco garante as regras: o contrato Fundadores só é aceito com R$ 69,90 mensais por exatamente 12 meses, e cada anunciante ocupa uma das 30 vagas, que continua ocupada mesmo se o contrato for cancelado.
 4. Confira em **Comercial → Planos** se os valores batem com a página `/anuncie/`.
 
 ## 1. Administrar o portal
@@ -141,7 +157,7 @@ Estabelecimentos seguem o mesmo caminho, em **Diretório → Estabelecimentos**.
 Faça com dados de teste numa **cópia isolada**, nunca no banco real. Ou faça em produção só depois de autorizar, usando um anunciante de teste que será arquivado.
 
 - [ ] Iara e Renata entram no painel; cada uma vê só o seu menu.
-- [ ] Os 7 planos e a promoção Fundadores estão cadastrados e conferem com `/anuncie/`.
+- [ ] Os 8 planos, os 21 benefícios e a promoção Fundadores estão cadastrados e conferem com `/anuncie/`.
 - [ ] Um profissional editado e marcado como pronto aparece no site depois da publicação.
 - [ ] Uma matéria, um podcast e uma revista de teste aparecem no site depois da publicação.
 - [ ] Ciclo comercial completo: anunciante → oportunidade → proposta em PDF → aceite → contrato em rascunho → vigente.
