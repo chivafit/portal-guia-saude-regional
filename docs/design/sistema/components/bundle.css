@@ -1,0 +1,100 @@
+/* Guia Saúde — componentes (CSS puro, só tokens). Prefixo gs-. Sem !important. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+.gs, .gs * { box-sizing: border-box; }
+.gs { font-family: var(--font-sans); color: var(--text); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.gs :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gs-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.gs-stack { display: grid; gap: var(--space-4); }
+.gs-icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Botão */
+.gs-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid transparent; font: 600 16px/1 var(--font-sans); cursor: pointer; text-decoration: none; transition: background-color 160ms ease; }
+.gs-btn--primary { background: var(--action); color: var(--text-on-dark); }
+.gs-btn--primary:hover { background: var(--action-hover); }
+.gs-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-control); }
+.gs-btn--secondary:hover { background: var(--surface-muted); }
+.gs-btn--ghost { background: transparent; color: var(--link); padding: 0 var(--space-3); }
+.gs-btn--ghost:hover { background: var(--action-soft); }
+.gs-btn--sm { min-height: 36px; padding: 0 var(--space-4); font-size: 14px; }
+.gs-btn[disabled] { background: var(--surface-muted); color: var(--text-muted); border-color: var(--divider); cursor: not-allowed; }
+
+/* Campo */
+.gs-field { display: grid; gap: var(--space-2); max-width: 420px; }
+.gs-label { font: 600 14px/20px var(--font-sans); color: var(--text); }
+.gs-hint { font: 400 14px/20px var(--font-sans); color: var(--text-muted); }
+.gs-input { width: 100%; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 400 16px/1.5 var(--font-sans); }
+.gs-input::placeholder { color: var(--text-muted); }
+.gs-field--error .gs-input { border-color: var(--danger); border-width: 2px; }
+.gs-error { display: flex; gap: var(--space-1); align-items: center; font: 500 14px/20px var(--font-sans); color: var(--danger); }
+.gs-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: 16px; cursor: pointer; }
+.gs-check input { width: 20px; height: 20px; accent-color: var(--action); margin: 0; }
+
+/* Busca */
+.gs-search { display: flex; gap: var(--space-2); padding: var(--space-2); background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-md); box-shadow: var(--shadow-1); max-width: 760px; flex-wrap: wrap; }
+.gs-search label { flex: 1 1 200px; display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); }
+.gs-search label + label { border-left: 1px solid var(--divider); }
+.gs-search input { border: 0; outline: 0; flex: 1; min-width: 0; font: 400 16px/1.5 var(--font-sans); color: var(--text); background: transparent; }
+.gs-search .gs-btn { flex: 0 0 auto; }
+
+/* Chips de filtro */
+.gs-chip { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1px solid var(--border-control); background: var(--surface); color: var(--text); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+.gs-chip[aria-pressed="true"] { background: var(--action-soft); color: var(--action-soft-text); border-color: var(--action-soft-text); }
+.gs-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-pill); font: 600 12px/1 var(--font-sans); letter-spacing: 0.02em; background: var(--action-soft); color: var(--action-soft-text); }
+.gs-badge--neutral { background: var(--surface-muted); color: var(--text-muted); }
+
+/* Cartão de profissional / estabelecimento */
+.gs-card { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); padding: var(--space-5); background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); max-width: 720px; }
+.gs-avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--action-soft); color: var(--action-soft-text); font: 700 24px/1 var(--font-sans); }
+.gs-avatar--org { border-radius: var(--radius-md); background: var(--surface-muted); color: var(--text-muted); }
+.gs-card h3 { margin: 0; font: 600 18px/28px var(--font-sans); }
+.gs-card h3 a { color: var(--text); text-decoration: none; }
+.gs-card h3 a:hover { text-decoration: underline; }
+.gs-meta { margin: 0; font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
+.gs-place { display: flex; gap: var(--space-2); margin: var(--space-3) 0 0; font-size: 16px; }
+.gs-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--divider); }
+@media (max-width: 560px) { .gs-card { grid-template-columns: 1fr; padding: var(--space-4); } .gs-actions .gs-btn { flex: 1 1 100%; } }
+
+/* Navegação */
+.gs-header { display: flex; align-items: center; gap: var(--space-5); min-height: 64px; padding: 0 var(--space-5); background: var(--surface); border-bottom: 1px solid var(--divider); }
+.gs-logo { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--text); font: 700 20px/1 var(--font-sans); letter-spacing: -0.04em; }
+.gs-nav { display: flex; gap: var(--space-1); margin-left: auto; flex-wrap: wrap; }
+.gs-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font: 500 16px/1 var(--font-sans); }
+.gs-nav a[aria-current="page"] { color: var(--action-soft-text); background: var(--action-soft); }
+.gs-tabbar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-top: 1px solid var(--divider); max-width: 430px; }
+.gs-tabbar a { display: grid; justify-items: center; gap: 2px; min-height: 56px; padding-top: var(--space-2); color: var(--text-muted); text-decoration: none; font: 500 12px/16px var(--font-sans); }
+.gs-tabbar a[aria-current="page"] { color: var(--action-soft-text); }
+
+/* Tabela (painel) */
+.gs-table-wrap { overflow-x: auto; border: 1px solid var(--divider); border-radius: var(--radius-md); background: var(--surface); }
+.gs-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gs-table th { text-align: left; font: 600 14px/20px var(--font-sans); color: var(--text-muted); background: var(--surface-muted); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--divider); white-space: nowrap; }
+.gs-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--divider); vertical-align: middle; }
+.gs-table tr:last-child td { border-bottom: 0; }
+.gs-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* Mensagens */
+.gs-alert { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); max-width: 560px; }
+.gs-alert p { margin: 0; }
+.gs-alert strong { display: block; }
+.gs-alert--success { background: var(--success-bg); color: var(--success); }
+.gs-alert--warning { background: var(--warning-bg); color: var(--warning); }
+.gs-alert--danger { background: var(--danger-bg); color: var(--danger); }
+.gs-alert--info { background: var(--info-bg); color: var(--info); }
+
+/* Modal */
+.gs-modal-scrim { display: grid; place-items: center; padding: var(--space-4); background: rgba(25, 45, 73, 0.48); min-height: 300px; }
+.gs-modal { width: min(440px, 100%); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.gs-modal h2 { margin: 0; font: 600 20px/28px var(--font-sans); }
+.gs-modal p { margin: 0; color: var(--text-muted); }
+.gs-modal footer { display: flex; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap; }
+
+/* Vazio e carregamento */
+.gs-empty { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; background: var(--surface); border: 1px dashed var(--border-control); border-radius: var(--radius-lg); max-width: 520px; }
+.gs-empty h3 { margin: 0; font: 600 18px/28px var(--font-sans); }
+.gs-empty p { margin: 0; color: var(--text-muted); max-width: 40ch; }
+.gs-skel { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-4); padding: var(--space-5); background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); max-width: 720px; }
+.gs-skel i { display: block; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-muted), var(--divider), var(--surface-muted)); background-size: 200% 100%; animation: gs-shimmer 1.4s linear infinite; }
+.gs-skel .av { width: 72px; height: 72px; border-radius: 50%; }
+@keyframes gs-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .gs-skel i { animation: none; } .gs-btn { transition: none; } }
