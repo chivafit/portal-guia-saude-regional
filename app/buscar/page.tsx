@@ -15,6 +15,7 @@ import { isFeaturedProfessional } from "@/lib/featured-professionals";
 import { publicProfessionals } from "@/lib/public-professionals";
 import { filterOrganizations, filterProfessionals, isFeaturedOrganization } from "@/lib/search";
 import { categoryOptionsFor } from "@/lib/service-taxonomy";
+import { track } from "@/lib/analytics/track";
 
 const PAGE_SIZE = 18;
 type SpecialtyIcon = ComponentType<{ size?: number; strokeWidth?: number }>;
@@ -36,6 +37,8 @@ function SearchDirectory(){
  const params=useSearchParams(),q=param(params.get("q")),profession=param(params.get("profissao")),specialty=param(params.get("especialidade")),category=param(params.get("categoria")),typeParam=param(params.get("tipo"));
  const type=({profissionais:"profissionais",professionals:"profissionais",empresas:"servicos",services:"servicos"}[typeParam]??"todos")as"todos"|"profissionais"|"servicos";const city="Piumhi";const[visibleCount,setVisibleCount]=useState(PAGE_SIZE);const pharmacyActive=type==="servicos"&&category==="farmacias";const examsActive=type==="servicos"&&q.toLocaleLowerCase("pt-BR")==="exames";const clinicsActive=type==="servicos"&&!pharmacyActive&&!examsActive;
  const filters={query:q,city,profession,specialty,category,type};const professionalSource=publicProfessionals;const organizationSource=organizations.filter(i=>i.city===city);const hasProfessionalFocus=Boolean(profession||specialty);const professionalResults=type==="servicos"?[]:filterProfessionals(professionalSource,filters);const organizationResults=type==="profissionais"||(type==="todos"&&hasProfessionalFocus)?[]:filterOrganizations(organizationSource,filters);const isLanding=!q&&!profession&&!specialty&&!category&&!params.get("bairro")&&params.get("contato")!=="1"&&params.get("destaque")!=="1"&&type==="todos";const categoryChoices=categoryOptionsFor(organizationSource).sort((a,b)=>b.count-a.count);const specialtyChoices=Array.from(new Set(filterProfessionals(professionalSource,{city}).map(i=>i.specialty).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ // Etapa 14: conta a busca quando a pessoa para de digitar (termo normalizado no servidor; sem identificar quem buscou).
+ const totalResults=professionalResults.length+organizationResults.length;useEffect(()=>{if(!q.trim())return;const timer=setTimeout(()=>track({kind:"search",page_type:"search",term:q,results:totalResults}),1500);return()=>clearTimeout(timer)},[q,totalResults]);
  useEffect(()=>{const timer=window.setTimeout(()=>setVisibleCount(PAGE_SIZE),0);return()=>window.clearTimeout(timer)},[q,profession,specialty,category,type]);
  function clearFilter(key:string){const s=new URLSearchParams(params.toString());s.delete(key);s.set("cidade","piumhi");return`/buscar?${s.toString()}`}
  const[orderBy,setOrderBy]=useState("relevancia");
