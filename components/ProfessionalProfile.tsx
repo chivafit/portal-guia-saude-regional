@@ -107,7 +107,7 @@ export function ProfessionalProfile({ initial, builtAt }: { initial: ProfileView
         <div className={s.main}>
           <section className={`${s.card} ${s.identity}`}>
             <div className={s.photo} aria-hidden="true">
-              {p.hasRealPhoto && p.imageUrl ? <ProfessionalImage src={p.imageUrl} sizes="(max-width: 900px) 112px, 152px" eager fetchPriority="high" /> : <span>{p.initials}</span>}
+              {p.hasRealPhoto && p.imageUrl ? <ProfessionalImage src={p.imageUrl} sizes="152px" eager fetchPriority="high" /> : <span>{p.initials}</span>}
             </div>
             <div className={s.idText}>
               <div className={s.kicker}>
