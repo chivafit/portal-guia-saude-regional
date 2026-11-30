@@ -22,7 +22,7 @@ return <><main className={`organization-page pf-page org-page${phoneHref||whatsa
     <div className="pf-topbar"><Link className="pf-icon-btn" href="/empresas" aria-label="Voltar para clínicas e serviços"><ArrowLeft size={20}/></Link></div>
     <div className="pf-grid">
       <div className="pf-main">
-        <div className={`pf-avatar org-avatar${cover?" has-image":""}`} aria-hidden="true" style={cover?{backgroundImage:`url(${cover})`}:undefined}>{!cover?<OrganizationIcon item={item} size={52}/>:null}</div>
+        <div className={`pf-avatar org-avatar${cover?" has-image":""}`} aria-hidden="true" style={cover?{backgroundImage:`url(${cover})`}:undefined}>{!cover?<OrganizationIcon item={{ category: item.category, categoryKey: item.categoryKey }} size={52}/>:null}</div>
         <article className="pf-card pf-identity">
           <p className="pf-eyebrow">{labels.area}{labels.area!==labels.network?` · ${labels.network}`:""}</p>
           <h1 className="pf-name">{item.name}</h1>

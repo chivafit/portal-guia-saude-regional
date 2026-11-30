@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MapPin, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { GuiaSaudeLogo } from "@/components/GuiaSaudeLogo";
+import styles from "./GlobalSiteHeader.module.css";
 
 const navigation = [
   { label: "Profissionais", href: "/buscar?cidade=piumhi&tipo=professionals" },
@@ -11,14 +12,16 @@ const navigation = [
   { label: "Conteúdos", href: "/materias" },
   { label: "Podcast", href: "/podcast" },
   { label: "Revista", href: "/revista" },
-  { label: "Anuncie", href: "/anuncie" },
 ];
 
 export function GlobalSiteHeader() {
   const pathname = usePathname();
 
-  // A home já possui o cabeçalho editorial próprio, exatamente igual ao aprovado.
-  if (pathname === "/") return null;
+  const isActive = (href: string) => {
+    if (href.includes("tipo=professionals")) return pathname.startsWith("/profissionais") || pathname.startsWith("/buscar");
+    if (href.includes("tipo=services")) return pathname.startsWith("/empresas");
+    return pathname.startsWith(href);
+  };
 
   return (
     <header className="global-site-header">
@@ -27,12 +30,12 @@ export function GlobalSiteHeader() {
           <GuiaSaudeLogo />
         </Link>
         <nav aria-label="Navegação principal">
-          {navigation.map((item) => <Link href={item.href} key={item.label} prefetch={item.href.startsWith("/anuncie") ? false : undefined}>{item.label}</Link>)}
+          {navigation.map((item) => <Link href={item.href} key={item.label} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>)}
         </nav>
         <Link className="desktop-search-link" href="/buscar" aria-label="Buscar">
           <Search size={19} />
         </Link>
-        <Link className="desktop-download" href="/anuncie" prefetch={false}>Anuncie</Link>
+        <Link className={styles.advertise} href="/anuncie" prefetch={false}>Anuncie</Link>
       </div>
 
       <div className="global-site-header-mobile">

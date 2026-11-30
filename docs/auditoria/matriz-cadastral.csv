@@ -1,0 +1,760 @@
+tipo_registro,slug,nome,prioridade,criterio_prioridade,achado,campo,detalhe
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-wallace-costa-mota-clinica-medica-piumhi,Dr. Wallace Costa Mota,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gabriel-wobeto-clinica-medica-piumhi,Dr. Gabriel Wobeto,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-gabriel-wobeto-clinica-medica-piumhi,Dr. Gabriel Wobeto,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-gabriel-wobeto-clinica-medica-piumhi,Dr. Gabriel Wobeto,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gabriel-wobeto-clinica-medica-piumhi,Dr. Gabriel Wobeto,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gabriel-wobeto-clinica-medica-piumhi,Dr. Gabriel Wobeto,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-paulo-henrique-faria-silva-oftalmologia-piumhi,Dr. Paulo Henrique Faria Silva,P3,"destaque; convidado de podcast",ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-paulo-henrique-faria-silva-oftalmologia-piumhi,Dr. Paulo Henrique Faria Silva,P3,"destaque; convidado de podcast",ausente,verificacao,perfil não verificado
+profissional,dr-paulo-henrique-faria-silva-oftalmologia-piumhi,Dr. Paulo Henrique Faria Silva,P3,"destaque; convidado de podcast",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-diego-mota-fernandes-ortopedia-piumhi,Dr. Diego Mota Fernandes,P3,"destaque; convidado de podcast",ausente,verificacao,perfil não verificado
+profissional,dr-diego-mota-fernandes-ortopedia-piumhi,Dr. Diego Mota Fernandes,P3,"destaque; convidado de podcast",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-wenner-terra-freitas-otorrinolaringologia-piumhi,Dr. Wenner Terra Freitas,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-wenner-terra-freitas-otorrinolaringologia-piumhi,Dr. Wenner Terra Freitas,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-wenner-terra-freitas-otorrinolaringologia-piumhi,Dr. Wenner Terra Freitas,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-elton-henrique-alves-cardiologia-piumhi,Dr. Elton Henrique Alves,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-elton-henrique-alves-cardiologia-piumhi,Dr. Elton Henrique Alves,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-elton-henrique-alves-cardiologia-piumhi,Dr. Elton Henrique Alves,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-elton-henrique-alves-cardiologia-piumhi,Dr. Elton Henrique Alves,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-everton-arantes-melo-cardiologia-piumhi,Dr. Éverton Arantes Melo,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-everton-arantes-melo-cardiologia-piumhi,Dr. Éverton Arantes Melo,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-everton-arantes-melo-cardiologia-piumhi,Dr. Éverton Arantes Melo,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi,Dra. Wanessa Dornela de Oliveira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-wanessa-dornela-de-oliveira-otorrinolaringologia-piumhi,Dra. Wanessa Dornela de Oliveira,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-wagner-de-oliveira-dornela-pediatria-piumhi,Dr. Wagner de Oliveira Dornela,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-wagner-de-oliveira-dornela-pediatria-piumhi,Dr. Wagner de Oliveira Dornela,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-wagner-de-oliveira-dornela-pediatria-piumhi,Dr. Wagner de Oliveira Dornela,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-wagner-de-oliveira-dornela-pediatria-piumhi,Dr. Wagner de Oliveira Dornela,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-wagner-de-oliveira-dornela-pediatria-piumhi,Dr. Wagner de Oliveira Dornela,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-jose-antonio-dias-dermatologia-piumhi,Dr. José Antônio Dias,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-jose-antonio-dias-dermatologia-piumhi,Dr. José Antônio Dias,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-jose-antonio-dias-dermatologia-piumhi,Dr. José Antônio Dias,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-jose-antonio-dias-dermatologia-piumhi,Dr. José Antônio Dias,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-jose-antonio-dias-dermatologia-piumhi,Dr. José Antônio Dias,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gilson-oliveira-implantodontia-piumhi,Dr. Gilson A. Oliveira,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gilson-oliveira-implantodontia-piumhi,Dr. Gilson A. Oliveira,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gilson-oliveira-implantodontia-piumhi,Dr. Gilson A. Oliveira,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-goncalo-da-rocha-rolla-odontologia-piumhi,Dr. Gonçalo da Rocha Rolla,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-goncalo-da-rocha-rolla-odontologia-piumhi,Dr. Gonçalo da Rocha Rolla,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-goncalo-da-rocha-rolla-odontologia-piumhi,Dr. Gonçalo da Rocha Rolla,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-goncalo-da-rocha-rolla-odontologia-piumhi,Dr. Gonçalo da Rocha Rolla,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,adenilson-leandro-ortodontia-piumhi,Adenilson Leandro,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,adenilson-leandro-ortodontia-piumhi,Adenilson Leandro,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,adenilson-leandro-ortodontia-piumhi,Adenilson Leandro,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,adenilson-leandro-ortodontia-piumhi,Adenilson Leandro,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-franceliz-moleta-odontologia-piumhi,Dra. Franceliz Moleta,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-franceliz-moleta-odontologia-piumhi,Dra. Franceliz Moleta,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-franceliz-moleta-odontologia-piumhi,Dra. Franceliz Moleta,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-franceliz-moleta-odontologia-piumhi,Dra. Franceliz Moleta,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,giuliano-souza-fisioterapia-piumhi,Giuliano Carlos de Souza,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,giuliano-souza-fisioterapia-piumhi,Giuliano Carlos de Souza,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,giuliano-souza-fisioterapia-piumhi,Giuliano Carlos de Souza,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,giuliano-souza-fisioterapia-piumhi,Giuliano Carlos de Souza,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,giovanna-oliveira-beraldo-fisioterapia-piumhi,Giovanna Oliveira Beraldo,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,giovanna-oliveira-beraldo-fisioterapia-piumhi,Giovanna Oliveira Beraldo,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,giovanna-oliveira-beraldo-fisioterapia-piumhi,Giovanna Oliveira Beraldo,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,marisa-de-fatima-ferreira-fisioterapia-piumhi,Marisa de Fátima Ferreira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,marisa-de-fatima-ferreira-fisioterapia-piumhi,Marisa de Fátima Ferreira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,jaqueline-viana-modesto-psicologia-piumhi,Jaqueline Viana Modesto,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,jaqueline-viana-modesto-psicologia-piumhi,Jaqueline Viana Modesto,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,jaqueline-viana-modesto-psicologia-piumhi,Jaqueline Viana Modesto,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,jaqueline-viana-modesto-psicologia-piumhi,Jaqueline Viana Modesto,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,cristina-sansoni-psicologia-piumhi,Cristina Sansoni,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,cristina-sansoni-psicologia-piumhi,Cristina Sansoni,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,cristina-sansoni-psicologia-piumhi,Cristina Sansoni,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,cristina-sansoni-psicologia-piumhi,Cristina Sansoni,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,amanda-morais-psicologia-piumhi,Amanda Morais,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,amanda-morais-psicologia-piumhi,Amanda Morais,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,amanda-morais-psicologia-piumhi,Amanda Morais,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,amanda-morais-psicologia-piumhi,Amanda Morais,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,kelly-cristina-do-prado-psicologia-piumhi,Kelly C. do Prado,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,kelly-cristina-do-prado-psicologia-piumhi,Kelly C. do Prado,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,kelly-cristina-do-prado-psicologia-piumhi,Kelly C. do Prado,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,kelly-cristina-do-prado-psicologia-piumhi,Kelly C. do Prado,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,erika-costa-psicologia-piumhi,Erika Costa,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,erika-costa-psicologia-piumhi,Erika Costa,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,erika-costa-psicologia-piumhi,Erika Costa,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,sandra-siris-faria-psicologia-piumhi,Sandra Siris de O. Faria,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,sandra-siris-faria-psicologia-piumhi,Sandra Siris de O. Faria,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,sandra-siris-faria-psicologia-piumhi,Sandra Siris de O. Faria,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,sandra-siris-faria-psicologia-piumhi,Sandra Siris de O. Faria,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,joao-paulo-soares-psicologia-piumhi,João Paulo Soares,P2,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,joao-paulo-soares-psicologia-piumhi,João Paulo Soares,P2,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,joao-paulo-soares-psicologia-piumhi,João Paulo Soares,P2,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,joao-paulo-soares-psicologia-piumhi,João Paulo Soares,P2,complemento,possivel_duplicidade,nome,mesmo primeiro e último nome que dr-joao-batista-soares-clinica-geral-piumhi — conferir
+profissional,karina-honorio-psicologia-piumhi,Karina Honório,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,karina-honorio-psicologia-piumhi,Karina Honório,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,karina-honorio-psicologia-piumhi,Karina Honório,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,debora-araujo-sulzbacher-psicologia-piumhi,Débora Araújo Sulzbacher,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,debora-araujo-sulzbacher-psicologia-piumhi,Débora Araújo Sulzbacher,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,debora-araujo-sulzbacher-psicologia-piumhi,Débora Araújo Sulzbacher,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,debora-araujo-sulzbacher-psicologia-piumhi,Débora Araújo Sulzbacher,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,maria-isabel-de-melo-psicologia-piumhi,Maria Isabel de Melo,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,maria-isabel-de-melo-psicologia-piumhi,Maria Isabel de Melo,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,maria-isabel-de-melo-psicologia-piumhi,Maria Isabel de Melo,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,jaqueline-dias-silva-psicologia-piumhi,Jaqueline Dias Silva,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,jaqueline-dias-silva-psicologia-piumhi,Jaqueline Dias Silva,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,jaqueline-dias-silva-psicologia-piumhi,Jaqueline Dias Silva,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,elisangela-lima-psicologia-piumhi,Elisângela Lima,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,elisangela-lima-psicologia-piumhi,Elisângela Lima,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,clarissa-freitas-psicologia-piumhi,Clarissa Freitas,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,clarissa-freitas-psicologia-piumhi,Clarissa Freitas,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,clarissa-freitas-psicologia-piumhi,Clarissa Freitas,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,aldo-jose-costa-psicologia-piumhi,Aldo José Costa,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,aldo-jose-costa-psicologia-piumhi,Aldo José Costa,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,aldo-jose-costa-psicologia-piumhi,Aldo José Costa,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,jose-ferreira-leite-psicologia-piumhi,José Ferreira Leite,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,jose-ferreira-leite-psicologia-piumhi,José Ferreira Leite,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,jose-ferreira-leite-psicologia-piumhi,José Ferreira Leite,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,jose-ferreira-leite-psicologia-piumhi,José Ferreira Leite,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,sandra-cristina-goncalves-psicologia-piumhi,Sandra Cristina Gonçalves,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,sandra-cristina-goncalves-psicologia-piumhi,Sandra Cristina Gonçalves,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,sandra-cristina-goncalves-psicologia-piumhi,Sandra Cristina Gonçalves,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,sandra-cristina-goncalves-psicologia-piumhi,Sandra Cristina Gonçalves,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-wanessa-terra-nutricao-piumhi,Dra. Wanessa Terra,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-wanessa-terra-nutricao-piumhi,Dra. Wanessa Terra,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-graziele-paiz-clinica-medica-piumhi,Dra. Graziele Paiz,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-graziele-paiz-clinica-medica-piumhi,Dra. Graziele Paiz,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-graziele-paiz-clinica-medica-piumhi,Dra. Graziele Paiz,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dra-graziele-paiz-clinica-medica-piumhi,Dra. Graziele Paiz,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,julia-augusta-oliveira-lopes-fonoaudiologia-piumhi,Júlia Augusta de Oliveira Lopes,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,julia-augusta-oliveira-lopes-fonoaudiologia-piumhi,Júlia Augusta de Oliveira Lopes,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,julia-augusta-oliveira-lopes-fonoaudiologia-piumhi,Júlia Augusta de Oliveira Lopes,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gabriel-tavares-pediatria-piumhi,Dr. Gabriel Tavares,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-gabriel-tavares-pediatria-piumhi,Dr. Gabriel Tavares,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-gabriel-tavares-pediatria-piumhi,Dr. Gabriel Tavares,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-gabriel-tavares-pediatria-piumhi,Dr. Gabriel Tavares,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gabriel-tavares-pediatria-piumhi,Dr. Gabriel Tavares,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,bruna-lopes-fisioterapia-piumhi,Bruna Lopes,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,bruna-lopes-fisioterapia-piumhi,Bruna Lopes,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,bruna-lopes-fisioterapia-piumhi,Bruna Lopes,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,bruna-lopes-fisioterapia-piumhi,Bruna Lopes,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,bruna-lopes-fisioterapia-piumhi,Bruna Lopes,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-andre-fares-dias-angiologia-piumhi,Dr. André Fares Dias,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-andre-fares-dias-angiologia-piumhi,Dr. André Fares Dias,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-andre-fares-dias-angiologia-piumhi,Dr. André Fares Dias,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-andre-fares-dias-angiologia-piumhi,Dr. André Fares Dias,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-ludimila-souza-endocrinologia-piumhi,Dra. Ludimila Souza e Silva,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-ludimila-souza-endocrinologia-piumhi,Dra. Ludimila Souza e Silva,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-ludimila-souza-endocrinologia-piumhi,Dra. Ludimila Souza e Silva,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dra-ludimila-souza-endocrinologia-piumhi,Dra. Ludimila Souza e Silva,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-jose-luiz-da-costa-neto-clinica-medica-piumhi,Dr. José Luiz da Costa Neto,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-jose-luiz-da-costa-neto-clinica-medica-piumhi,Dr. José Luiz da Costa Neto,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-jose-luiz-da-costa-neto-clinica-medica-piumhi,Dr. José Luiz da Costa Neto,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-jose-luiz-da-costa-neto-clinica-medica-piumhi,Dr. José Luiz da Costa Neto,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-jose-luiz-da-costa-neto-clinica-medica-piumhi,Dr. José Luiz da Costa Neto,P2,falta contato/registro/local,possivel_duplicidade,nome,mesmo primeiro e último nome que dr-jose-teodoro-alves-neto-cardiologia-piumhi — conferir
+profissional,dr-bernardo-guimaraes-maia-anestesiologia-piumhi,Dr. Bernardo Guimarães Maia,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-bernardo-guimaraes-maia-anestesiologia-piumhi,Dr. Bernardo Guimarães Maia,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-bernardo-guimaraes-maia-anestesiologia-piumhi,Dr. Bernardo Guimarães Maia,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-bernardo-guimaraes-maia-anestesiologia-piumhi,Dr. Bernardo Guimarães Maia,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-bernardo-guimaraes-maia-anestesiologia-piumhi,Dr. Bernardo Guimarães Maia,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi,Dr. Samuel de Oliveira Falcucci,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi,Dr. Samuel de Oliveira Falcucci,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi,Dr. Samuel de Oliveira Falcucci,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi,Dr. Samuel de Oliveira Falcucci,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-samuel-de-oliveira-falcucci-anestesiologia-piumhi,Dr. Samuel de Oliveira Falcucci,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-silvio-cesar-mastologia-piumhi,Dr. Silvio César,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-silvio-cesar-mastologia-piumhi,Dr. Silvio César,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-silvio-cesar-mastologia-piumhi,Dr. Silvio César,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-silvio-cesar-mastologia-piumhi,Dr. Silvio César,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-silvio-cesar-mastologia-piumhi,Dr. Silvio César,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi,Dra. Gabriela Gonçalves de Oliveira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi,Dra. Gabriela Gonçalves de Oliveira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi,Dra. Gabriela Gonçalves de Oliveira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,dra-gabriela-goncalves-de-oliveira-dermatologia-piumhi,Dra. Gabriela Gonçalves de Oliveira,P1,"destaque; convidado de podcast; falta contato/registro/local",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-sergio-medeiros-urologia-piumhi,Dr. Sérgio Medeiros,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-sergio-medeiros-urologia-piumhi,Dr. Sérgio Medeiros,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-sergio-medeiros-urologia-piumhi,Dr. Sérgio Medeiros,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-sergio-medeiros-urologia-piumhi,Dr. Sérgio Medeiros,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-sergio-medeiros-urologia-piumhi,Dr. Sérgio Medeiros,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-rogerio-castro-reis-reumatologia-piumhi,Dr. Rogério Castro Reis,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-rogerio-castro-reis-reumatologia-piumhi,Dr. Rogério Castro Reis,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-rogerio-castro-reis-reumatologia-piumhi,Dr. Rogério Castro Reis,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-rogerio-castro-reis-reumatologia-piumhi,Dr. Rogério Castro Reis,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-rogerio-castro-reis-reumatologia-piumhi,Dr. Rogério Castro Reis,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,miriam-terra-garcia-lopes-psicologia-piumhi,Miriam Terra Garcia Lopes,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,miriam-terra-garcia-lopes-psicologia-piumhi,Miriam Terra Garcia Lopes,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,miriam-terra-garcia-lopes-psicologia-piumhi,Miriam Terra Garcia Lopes,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,miriam-terra-garcia-lopes-psicologia-piumhi,Miriam Terra Garcia Lopes,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,miriam-terra-garcia-lopes-psicologia-piumhi,Miriam Terra Garcia Lopes,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-gabriel-gueba-ginecologia-piumhi,Dr. Gabriel Guêba,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-gabriel-gueba-ginecologia-piumhi,Dr. Gabriel Guêba,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gabriel-gueba-ginecologia-piumhi,Dr. Gabriel Guêba,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gabriel-gueba-ginecologia-piumhi,Dr. Gabriel Guêba,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gabriel-gueba-ginecologia-piumhi,Dr. Gabriel Guêba,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-laura-gomes-machado-pneumologia-piumhi,Dra. Laura Gomes Machado,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dra-laura-gomes-machado-pneumologia-piumhi,Dra. Laura Gomes Machado,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-luis-gustavo-belizario-xavier-radiologia-piumhi,Dr. Luis Gustavo Belizario Xavier,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-luis-gustavo-belizario-xavier-radiologia-piumhi,Dr. Luis Gustavo Belizario Xavier,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-luis-gustavo-belizario-xavier-radiologia-piumhi,Dr. Luis Gustavo Belizario Xavier,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-luis-gustavo-belizario-xavier-radiologia-piumhi,Dr. Luis Gustavo Belizario Xavier,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-fernanda-piazza-endocrinologia-piumhi,Dra. Fernanda Piazza,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-fernanda-piazza-endocrinologia-piumhi,Dra. Fernanda Piazza,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-fernanda-piazza-endocrinologia-piumhi,Dra. Fernanda Piazza,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-fernanda-piazza-endocrinologia-piumhi,Dra. Fernanda Piazza,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-fernanda-piazza-endocrinologia-piumhi,Dra. Fernanda Piazza,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-lorrane-moura-generalista-piumhi,Dra. Lorrane Moura,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-lorrane-moura-generalista-piumhi,Dra. Lorrane Moura,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-lorrane-moura-generalista-piumhi,Dra. Lorrane Moura,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-lorrane-moura-generalista-piumhi,Dra. Lorrane Moura,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-melissa-lopes-batista-medicina-do-trabalho-piumhi,Dra. Melissa Lopes Batista,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-melissa-lopes-batista-medicina-do-trabalho-piumhi,Dra. Melissa Lopes Batista,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-melissa-lopes-batista-medicina-do-trabalho-piumhi,Dra. Melissa Lopes Batista,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-melissa-lopes-batista-medicina-do-trabalho-piumhi,Dra. Melissa Lopes Batista,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-melissa-lopes-batista-medicina-do-trabalho-piumhi,Dra. Melissa Lopes Batista,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi,Dr. Ronaldo Saint Martin Ferreira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi,Dr. Ronaldo Saint Martin Ferreira,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi,Dr. Ronaldo Saint Martin Ferreira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi,Dr. Ronaldo Saint Martin Ferreira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-ronaldo-saint-martin-ferreira-ortodontia-piumhi,Dr. Ronaldo Saint Martin Ferreira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-humberto-leite-ginecologia-piumhi,Dr. Humberto Leite,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-humberto-leite-ginecologia-piumhi,Dr. Humberto Leite,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-humberto-leite-ginecologia-piumhi,Dr. Humberto Leite,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-humberto-leite-ginecologia-piumhi,Dr. Humberto Leite,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,ivana-mara-de-oliveira-rezende-fisioterapia-piumhi,Ivana Mara de Oliveira Rezende,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,ivana-mara-de-oliveira-rezende-fisioterapia-piumhi,Ivana Mara de Oliveira Rezende,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,ivana-mara-de-oliveira-rezende-fisioterapia-piumhi,Ivana Mara de Oliveira Rezende,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,nayara-garcia-pediatria-pneumologia-infantil-piumhi,Dra. Nayara Garcia,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,nayara-garcia-pediatria-pneumologia-infantil-piumhi,Dra. Nayara Garcia,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,nayara-garcia-pediatria-pneumologia-infantil-piumhi,Dra. Nayara Garcia,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,nayara-garcia-pediatria-pneumologia-infantil-piumhi,Dra. Nayara Garcia,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,nayara-garcia-pediatria-pneumologia-infantil-piumhi,Dra. Nayara Garcia,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,daisy-cristina-de-faria-nutricao-piumhi,Daisy Cristina de Faria,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,daisy-cristina-de-faria-nutricao-piumhi,Daisy Cristina de Faria,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,daisy-cristina-de-faria-nutricao-piumhi,Daisy Cristina de Faria,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,daisy-cristina-de-faria-nutricao-piumhi,Daisy Cristina de Faria,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,daisy-cristina-de-faria-nutricao-piumhi,Daisy Cristina de Faria,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,reinaldo-lopes-soares-ortodontia-piumhi,Dr. Reinaldo Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,reinaldo-lopes-soares-ortodontia-piumhi,Dr. Reinaldo Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,reinaldo-lopes-soares-ortodontia-piumhi,Dr. Reinaldo Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,reinaldo-lopes-soares-ortodontia-piumhi,Dr. Reinaldo Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,reinaldo-lopes-soares-ortodontia-piumhi,Dr. Reinaldo Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,victor-lopes-soares-ortodontia-piumhi,Dr. Víctor Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,victor-lopes-soares-ortodontia-piumhi,Dr. Víctor Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,victor-lopes-soares-ortodontia-piumhi,Dr. Víctor Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,victor-lopes-soares-ortodontia-piumhi,Dr. Víctor Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,victor-lopes-soares-ortodontia-piumhi,Dr. Víctor Lopes Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,karla-soares-lopes-teixeira-ortodontia-piumhi,Dra. Karla Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,karla-soares-lopes-teixeira-ortodontia-piumhi,Dra. Karla Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,karla-soares-lopes-teixeira-ortodontia-piumhi,Dra. Karla Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,karla-soares-lopes-teixeira-ortodontia-piumhi,Dra. Karla Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,resumo,resumo com menos de 40 caracteres
+profissional,karla-soares-lopes-teixeira-ortodontia-piumhi,Dra. Karla Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,verificacao,perfil não verificado
+profissional,dr-lucas-camargos-silva-felix-clinica-geral-piumhi,Dr. Lucas Camargos Silva Felix,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-lucas-camargos-silva-felix-clinica-geral-piumhi,Dr. Lucas Camargos Silva Felix,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-lucas-camargos-silva-felix-clinica-geral-piumhi,Dr. Lucas Camargos Silva Felix,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-hildebrando-rosa-junior-endocrinologia-piumhi,Dr. Hildebrando Rosa Junior,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-hildebrando-rosa-junior-endocrinologia-piumhi,Dr. Hildebrando Rosa Junior,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-hildebrando-rosa-junior-endocrinologia-piumhi,Dr. Hildebrando Rosa Junior,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-hildebrando-rosa-junior-endocrinologia-piumhi,Dr. Hildebrando Rosa Junior,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-hildebrando-rosa-junior-endocrinologia-piumhi,Dr. Hildebrando Rosa Junior,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi,Dra. Maria Alcantara de Oliveira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi,Dra. Maria Alcantara de Oliveira,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi,Dra. Maria Alcantara de Oliveira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi,Dra. Maria Alcantara de Oliveira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-maria-alcantara-de-oliveira-cirurgia-geral-piumhi,Dra. Maria Alcantara de Oliveira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gil-cesar-paiva-otorrinolaringologia-piumhi,Dr. Gil Cesar Paiva,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-jose-maria-veiga-azzi-radiologia-piumhi,Dr. José Maria Veiga Azzi,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-jose-maria-veiga-azzi-radiologia-piumhi,Dr. José Maria Veiga Azzi,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-jose-maria-veiga-azzi-radiologia-piumhi,Dr. José Maria Veiga Azzi,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-jose-maria-veiga-azzi-radiologia-piumhi,Dr. José Maria Veiga Azzi,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-jose-maria-veiga-azzi-radiologia-piumhi,Dr. José Maria Veiga Azzi,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-renato-antonio-soares-lima-medicina-de-familia-piumhi,Dr. Renato Antonio Soares Lima,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-renato-antonio-soares-lima-medicina-de-familia-piumhi,Dr. Renato Antonio Soares Lima,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-renato-antonio-soares-lima-medicina-de-familia-piumhi,Dr. Renato Antonio Soares Lima,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-renato-antonio-soares-lima-medicina-de-familia-piumhi,Dr. Renato Antonio Soares Lima,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-renato-antonio-soares-lima-medicina-de-familia-piumhi,Dr. Renato Antonio Soares Lima,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-amanda-s-matos-generalista-piumhi,Dra. Amanda S. Matos,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-amanda-s-matos-generalista-piumhi,Dra. Amanda S. Matos,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dra-amanda-s-matos-generalista-piumhi,Dra. Amanda S. Matos,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-arthur-santos-rezende-melo-generalista-piumhi,Dr. Arthur Santos Rezende Melo,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-arthur-santos-rezende-melo-generalista-piumhi,Dr. Arthur Santos Rezende Melo,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-arthur-santos-rezende-melo-generalista-piumhi,Dr. Arthur Santos Rezende Melo,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-saulo-rosa-ferreira-psiquiatria-piumhi,Dr. Saulo Rosa Ferreira,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-saulo-rosa-ferreira-psiquiatria-piumhi,Dr. Saulo Rosa Ferreira,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-rodrigo-lana-martins-clinica-geral-piumhi,Dr. Rodrigo Lana Martins,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-rodrigo-lana-martins-clinica-geral-piumhi,Dr. Rodrigo Lana Martins,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-rodrigo-lana-martins-clinica-geral-piumhi,Dr. Rodrigo Lana Martins,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-rodrigo-lana-martins-clinica-geral-piumhi,Dr. Rodrigo Lana Martins,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-rodrigo-lana-martins-clinica-geral-piumhi,Dr. Rodrigo Lana Martins,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-renata-oliveira-prado-odontologia-piumhi,Dra. Renata Prado,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-renata-oliveira-prado-odontologia-piumhi,Dra. Renata Prado,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-renata-oliveira-prado-odontologia-piumhi,Dra. Renata Prado,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-renata-oliveira-prado-odontologia-piumhi,Dra. Renata Prado,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-ana-paula-soares-salviano-odontologia-piumhi,Dra. Ana Paula Soares Salviano,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-ana-paula-soares-salviano-odontologia-piumhi,Dra. Ana Paula Soares Salviano,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-luisa-polcaro-odontologia-piumhi,Dra. Luisa Polcaro,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dra-luisa-polcaro-odontologia-piumhi,Dra. Luisa Polcaro,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-luisa-polcaro-odontologia-piumhi,Dra. Luisa Polcaro,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-luisa-polcaro-odontologia-piumhi,Dra. Luisa Polcaro,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-luisa-polcaro-odontologia-piumhi,Dra. Luisa Polcaro,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,roseli-soares-terra-odontologia-piumhi,Roseli Soares Terra,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,roseli-soares-terra-odontologia-piumhi,Roseli Soares Terra,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,roseli-soares-terra-odontologia-piumhi,Roseli Soares Terra,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-keila-faria-odontologia-piumhi,Dra. Keila Faria,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dra-keila-faria-odontologia-piumhi,Dra. Keila Faria,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-keila-faria-odontologia-piumhi,Dra. Keila Faria,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-keila-faria-odontologia-piumhi,Dra. Keila Faria,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-keila-faria-odontologia-piumhi,Dra. Keila Faria,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,philippe-andrade-nutricao-piumhi,Philippe Andrade,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,philippe-andrade-nutricao-piumhi,Philippe Andrade,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,philippe-andrade-nutricao-piumhi,Philippe Andrade,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,luana-cassini-nutricao-piumhi,Luana Cassini,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,luana-cassini-nutricao-piumhi,Luana Cassini,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,luana-cassini-nutricao-piumhi,Luana Cassini,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,luana-cassini-nutricao-piumhi,Luana Cassini,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,luana-cassini-nutricao-piumhi,Luana Cassini,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dayse-mara-rodrigues-nutricao-piumhi,Dayse Mara Rodrigues,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dayse-mara-rodrigues-nutricao-piumhi,Dayse Mara Rodrigues,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dayse-mara-rodrigues-nutricao-piumhi,Dayse Mara Rodrigues,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dayse-mara-rodrigues-nutricao-piumhi,Dayse Mara Rodrigues,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dayse-mara-rodrigues-nutricao-piumhi,Dayse Mara Rodrigues,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,deborah-faria-de-moura-psicologia-piumhi,Déborah Faria de Moura,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,deborah-faria-de-moura-psicologia-piumhi,Déborah Faria de Moura,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,deborah-faria-de-moura-psicologia-piumhi,Déborah Faria de Moura,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,luana-pessoa-costa-psicologia-piumhi,Luana Pessôa Costa,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,luana-pessoa-costa-psicologia-piumhi,Luana Pessôa Costa,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,luana-pessoa-costa-psicologia-piumhi,Luana Pessôa Costa,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,luana-pessoa-costa-psicologia-piumhi,Luana Pessôa Costa,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,luana-pessoa-costa-psicologia-piumhi,Luana Pessôa Costa,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-paulo-dos-reis-jardim-ortopedia-piumhi,Dr. Paulo Dos Reis Jardim,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-paulo-dos-reis-jardim-ortopedia-piumhi,Dr. Paulo Dos Reis Jardim,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-paulo-dos-reis-jardim-ortopedia-piumhi,Dr. Paulo Dos Reis Jardim,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-messias-eustaquio-faria-alergologia-piumhi,Dr. Messias Eustaquio Faria,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-messias-eustaquio-faria-alergologia-piumhi,Dr. Messias Eustaquio Faria,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-messias-eustaquio-faria-alergologia-piumhi,Dr. Messias Eustaquio Faria,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-hiago-antunis-silva-neurologia-piumhi,Dr. Hiago Antunis Silva,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-matheus-fonseca-cirurgia-geral-piumhi,Dr. Matheus Fonseca,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-matheus-fonseca-cirurgia-geral-piumhi,Dr. Matheus Fonseca,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-matheus-fonseca-cirurgia-geral-piumhi,Dr. Matheus Fonseca,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-gustavo-sansoni-soares-ortopedia-piumhi,Dr. Gustavo Sansoni Soares,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-gustavo-sansoni-soares-ortopedia-piumhi,Dr. Gustavo Sansoni Soares,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-gustavo-sansoni-soares-ortopedia-piumhi,Dr. Gustavo Sansoni Soares,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gustavo-sansoni-soares-ortopedia-piumhi,Dr. Gustavo Sansoni Soares,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-marcelo-messias-lopes-pediatria-piumhi,Dr. Marcelo Messias Lopes,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-marcelo-messias-lopes-pediatria-piumhi,Dr. Marcelo Messias Lopes,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-marcelo-messias-lopes-pediatria-piumhi,Dr. Marcelo Messias Lopes,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-saygra-batista-sousa-pediatria-piumhi,Dra. Saygra Batista Sousa,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-saygra-batista-sousa-pediatria-piumhi,Dra. Saygra Batista Sousa,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-cesar-francisco-batista-pediatria-piumhi,Dr. Cesar Francisco Batista,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-cesar-francisco-batista-pediatria-piumhi,Dr. Cesar Francisco Batista,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-jose-vaz-lara-pediatria-piumhi,Dr. José Vaz Lara,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-jose-vaz-lara-pediatria-piumhi,Dr. José Vaz Lara,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-jose-vaz-lara-pediatria-piumhi,Dr. José Vaz Lara,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-edson-antonio-julio-pediatria-piumhi,Dr. Edson Antonio Julio,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-edson-antonio-julio-pediatria-piumhi,Dr. Edson Antonio Julio,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-edson-antonio-julio-pediatria-piumhi,Dr. Edson Antonio Julio,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-eduardo-belizario-xavier-pediatria-piumhi,Dr. Eduardo Belizario Xavier,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-eduardo-belizario-xavier-pediatria-piumhi,Dr. Eduardo Belizario Xavier,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-nelson-soares-de-melo-oftalmologia-piumhi,Dr. Nelson Soares de Melo,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-nelson-soares-de-melo-oftalmologia-piumhi,Dr. Nelson Soares de Melo,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-nelson-soares-de-melo-oftalmologia-piumhi,Dr. Nelson Soares de Melo,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-nelson-soares-de-melo-oftalmologia-piumhi,Dr. Nelson Soares de Melo,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-nelson-soares-de-melo-oftalmologia-piumhi,Dr. Nelson Soares de Melo,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi,Dr. Luiz Felipe Bittencourt Eluf,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi,Dr. Luiz Felipe Bittencourt Eluf,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi,Dr. Luiz Felipe Bittencourt Eluf,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi,Dr. Luiz Felipe Bittencourt Eluf,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-luiz-felipe-bittencourt-eluf-medicina-do-trabalho-piumhi,Dr. Luiz Felipe Bittencourt Eluf,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-joao-batista-soares-clinica-geral-piumhi,Dr. João Batista Soares,P2,falta contato/registro/local,possivel_duplicidade,nome,mesmo primeiro e último nome que joao-paulo-soares-psicologia-piumhi — conferir
+profissional,dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi,Dr. Wesley Da Costa Mota,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi,Dr. Wesley Da Costa Mota,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi,Dr. Wesley Da Costa Mota,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi,Dr. Wesley Da Costa Mota,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-wesley-da-costa-mota-medicina-do-trabalho-piumhi,Dr. Wesley Da Costa Mota,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-ivo-de-andrade-generalista-piumhi,Dr. Ivo De Andrade,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-ivo-de-andrade-generalista-piumhi,Dr. Ivo De Andrade,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-ivo-de-andrade-generalista-piumhi,Dr. Ivo De Andrade,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-ivo-de-andrade-generalista-piumhi,Dr. Ivo De Andrade,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-ivo-de-andrade-generalista-piumhi,Dr. Ivo De Andrade,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-itamar-lopes-da-cunha-anestesiologia-piumhi,Dr. Itamar Lopes Da Cunha,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-itamar-lopes-da-cunha-anestesiologia-piumhi,Dr. Itamar Lopes Da Cunha,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-itamar-lopes-da-cunha-anestesiologia-piumhi,Dr. Itamar Lopes Da Cunha,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-itamar-lopes-da-cunha-anestesiologia-piumhi,Dr. Itamar Lopes Da Cunha,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-itamar-lopes-da-cunha-anestesiologia-piumhi,Dr. Itamar Lopes Da Cunha,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-raiza-luna-peixoto-anestesiologia-piumhi,Dra. Raiza Luna Peixoto,P3,destaque,ausente,endereco,1 local(is) sem endereço
+profissional,dra-raiza-luna-peixoto-anestesiologia-piumhi,Dra. Raiza Luna Peixoto,P3,destaque,ausente,verificacao,perfil não verificado
+profissional,dr-kenio-da-costa-lopes-medicina-de-familia-piumhi,Dr. Kenio Da Costa Lopes,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-kenio-da-costa-lopes-medicina-de-familia-piumhi,Dr. Kenio Da Costa Lopes,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-kenio-da-costa-lopes-medicina-de-familia-piumhi,Dr. Kenio Da Costa Lopes,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-kenio-da-costa-lopes-medicina-de-familia-piumhi,Dr. Kenio Da Costa Lopes,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-kenio-da-costa-lopes-medicina-de-familia-piumhi,Dr. Kenio Da Costa Lopes,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-heraldo-francisco-costa-ginecologia-piumhi,Dr. Heraldo Francisco Costa,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-heraldo-francisco-costa-ginecologia-piumhi,Dr. Heraldo Francisco Costa,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-heraldo-francisco-costa-ginecologia-piumhi,Dr. Heraldo Francisco Costa,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-heraldo-francisco-costa-ginecologia-piumhi,Dr. Heraldo Francisco Costa,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-mirian-sansoni-oftalmologia-piumhi,Dra. Mírian Sansoni,P3,"destaque; convidado de podcast",ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-mirian-sansoni-oftalmologia-piumhi,Dra. Mírian Sansoni,P3,"destaque; convidado de podcast",ausente,verificacao,perfil não verificado
+profissional,dra-mirian-sansoni-oftalmologia-piumhi,Dra. Mírian Sansoni,P3,"destaque; convidado de podcast",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-rodrigo-terra-lasmar-ortopedia-piumhi,Dr. Rodrigo Terra Lasmar,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-rodrigo-terra-lasmar-ortopedia-piumhi,Dr. Rodrigo Terra Lasmar,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-rodrigo-terra-lasmar-ortopedia-piumhi,Dr. Rodrigo Terra Lasmar,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,dr-rodrigo-terra-lasmar-ortopedia-piumhi,Dr. Rodrigo Terra Lasmar,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,cristiane-rezende-oliveira-endodontia-piumhi,Cristiane Rezende Oliveira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi,Cynthia Teixeira de Oliveira Valério,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi,Cynthia Teixeira de Oliveira Valério,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi,Cynthia Teixeira de Oliveira Valério,P3,complemento,ausente,verificacao,perfil não verificado
+profissional,cynthia-teixeira-de-oliveira-valerio-psicologia-piumhi,Cynthia Teixeira de Oliveira Valério,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-roberto-de-oliveira-santos-oftalmologia-piumhi,Dr. Roberto de Oliveira Santos,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-roberto-de-oliveira-santos-oftalmologia-piumhi,Dr. Roberto de Oliveira Santos,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-roberto-de-oliveira-santos-oftalmologia-piumhi,Dr. Roberto de Oliveira Santos,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-roberto-de-oliveira-santos-oftalmologia-piumhi,Dr. Roberto de Oliveira Santos,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi,Dr. Álvaro Ribeiro Vaz de Faria,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi,Dr. Álvaro Ribeiro Vaz de Faria,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi,Dr. Álvaro Ribeiro Vaz de Faria,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-alvaro-ribeiro-vaz-de-faria-oftalmologia-piumhi,Dr. Álvaro Ribeiro Vaz de Faria,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi,Dr. Nicollas Nunes Rabelo,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi,Dr. Nicollas Nunes Rabelo,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi,Dr. Nicollas Nunes Rabelo,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-nicollas-nunes-rabelo-neurologia-neurocirurgia-piumhi,Dr. Nicollas Nunes Rabelo,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,maria-carolina-tome-moura-terapia-ocupacional-piumhi,Maria Carolina Tomé Moura,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,maria-carolina-tome-moura-terapia-ocupacional-piumhi,Maria Carolina Tomé Moura,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,maria-carolina-tome-moura-terapia-ocupacional-piumhi,Maria Carolina Tomé Moura,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,katia-aparecida-soares-enfermagem-piumhi,Kátia Aparecida Soares,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,katia-aparecida-soares-enfermagem-piumhi,Kátia Aparecida Soares,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,katia-aparecida-soares-enfermagem-piumhi,Kátia Aparecida Soares,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-christopher-goncalves-clinica-medica-piumhi,Dr. Christopher Gonçalves,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-christopher-goncalves-clinica-medica-piumhi,Dr. Christopher Gonçalves,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-christopher-goncalves-clinica-medica-piumhi,Dr. Christopher Gonçalves,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-christopher-goncalves-clinica-medica-piumhi,Dr. Christopher Gonçalves,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-jose-teodoro-alves-neto-cardiologia-piumhi,Dr. José Teodoro Alves Neto,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-jose-teodoro-alves-neto-cardiologia-piumhi,Dr. José Teodoro Alves Neto,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-jose-teodoro-alves-neto-cardiologia-piumhi,Dr. José Teodoro Alves Neto,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-jose-teodoro-alves-neto-cardiologia-piumhi,Dr. José Teodoro Alves Neto,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-jose-teodoro-alves-neto-cardiologia-piumhi,Dr. José Teodoro Alves Neto,P2,falta contato/registro/local,possivel_duplicidade,nome,mesmo primeiro e último nome que dr-jose-luiz-da-costa-neto-clinica-medica-piumhi — conferir
+profissional,dr-luis-augusto-rodrigues-cardiologia-piumhi,Dr. Luis Augusto Rodrigues,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-luis-augusto-rodrigues-cardiologia-piumhi,Dr. Luis Augusto Rodrigues,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-luis-augusto-rodrigues-cardiologia-piumhi,Dr. Luis Augusto Rodrigues,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-luis-augusto-rodrigues-cardiologia-piumhi,Dr. Luis Augusto Rodrigues,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-arthur-costa-mota-oftalmologia-piumhi,Dr. Arthur Costa Mota,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-arthur-costa-mota-oftalmologia-piumhi,Dr. Arthur Costa Mota,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-arthur-costa-mota-oftalmologia-piumhi,Dr. Arthur Costa Mota,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-arthur-costa-mota-oftalmologia-piumhi,Dr. Arthur Costa Mota,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-lucia-alves-da-silva-lara-ginecologia-piumhi,Dra. Lucia Alves Da Silva Lara,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-lucia-alves-da-silva-lara-ginecologia-piumhi,Dra. Lucia Alves Da Silva Lara,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-lucia-alves-da-silva-lara-ginecologia-piumhi,Dra. Lucia Alves Da Silva Lara,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-lucia-alves-da-silva-lara-ginecologia-piumhi,Dra. Lucia Alves Da Silva Lara,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-decio-amaral-faria-ginecologia-piumhi,Dr. Decio Amaral Faria,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-decio-amaral-faria-ginecologia-piumhi,Dr. Decio Amaral Faria,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-decio-amaral-faria-ginecologia-piumhi,Dr. Decio Amaral Faria,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-decio-amaral-faria-ginecologia-piumhi,Dr. Decio Amaral Faria,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gustavo-craide-ortopedia-piumhi,Dr. Gustavo Craide,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gustavo-craide-ortopedia-piumhi,Dr. Gustavo Craide,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-gustavo-craide-ortopedia-piumhi,Dr. Gustavo Craide,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-joao-de-oliveira-terra-junior-ortopedia-piumhi,Dr. João de Oliveira Terra Junior,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-joao-de-oliveira-terra-junior-ortopedia-piumhi,Dr. João de Oliveira Terra Junior,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-joao-de-oliveira-terra-junior-ortopedia-piumhi,Dr. João de Oliveira Terra Junior,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-joao-de-oliveira-terra-junior-ortopedia-piumhi,Dr. João de Oliveira Terra Junior,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi,Dr. Angelo Gualberto de Macedo,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi,Dr. Angelo Gualberto de Macedo,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi,Dr. Angelo Gualberto de Macedo,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-angelo-gualberto-de-macedo-cirurgia-geral-piumhi,Dr. Angelo Gualberto de Macedo,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-antonio-carlos-de-faria-cirurgia-geral-piumhi,Dr. Antonio Carlos De Faria,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-antonio-carlos-de-faria-cirurgia-geral-piumhi,Dr. Antonio Carlos De Faria,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-antonio-carlos-de-faria-cirurgia-geral-piumhi,Dr. Antonio Carlos De Faria,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-antonio-carlos-de-faria-cirurgia-geral-piumhi,Dr. Antonio Carlos De Faria,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-adir-batista-medicina-do-trabalho-piumhi,Dr. Adir Batista,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-adir-batista-medicina-do-trabalho-piumhi,Dr. Adir Batista,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-adir-batista-medicina-do-trabalho-piumhi,Dr. Adir Batista,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-adir-batista-medicina-do-trabalho-piumhi,Dr. Adir Batista,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi,Dr. Marcelo Aparecido Pereira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi,Dr. Marcelo Aparecido Pereira,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi,Dr. Marcelo Aparecido Pereira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-marcelo-aparecido-pereira-medicina-do-trabalho-piumhi,Dr. Marcelo Aparecido Pereira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-fernanda-helena-craide-dermatologia-piumhi,Dra. Fernanda Helena Craide,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-fernanda-helena-craide-dermatologia-piumhi,Dra. Fernanda Helena Craide,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-fernanda-helena-craide-dermatologia-piumhi,Dra. Fernanda Helena Craide,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-julia-amelia-ricci-dermatologia-piumhi,Dra. Júlia Amélia Ricci,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-julia-amelia-ricci-dermatologia-piumhi,Dra. Júlia Amélia Ricci,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-julia-amelia-ricci-dermatologia-piumhi,Dra. Júlia Amélia Ricci,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-adriana-correa-diniz-dermatologia-piumhi,Dra. Adriana Correa Diniz,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-adriana-correa-diniz-dermatologia-piumhi,Dra. Adriana Correa Diniz,P2,falta contato/registro/local,ausente,endereco,1 local(is) sem endereço
+profissional,dra-adriana-correa-diniz-dermatologia-piumhi,Dra. Adriana Correa Diniz,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-vinicius-costa-mota-dermatologia-piumhi,Dr. Vinícius Costa Mota,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-vinicius-costa-mota-dermatologia-piumhi,Dr. Vinícius Costa Mota,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,talitha-cristina-da-silva-psicologia-piumhi,Talitha Cristina da Silva,P3,complemento,ausente,foto,usa iniciais (foto só com autorização)
+profissional,talitha-cristina-da-silva-psicologia-piumhi,Talitha Cristina da Silva,P3,complemento,ausente,resumo,resumo com menos de 40 caracteres
+profissional,talitha-cristina-da-silva-psicologia-piumhi,Talitha Cristina da Silva,P3,complemento,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,gabriela-araujo-fisioterapia-pelvica-piumhi,Gabriela Araújo,P3,"destaque; convidado de podcast",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,patricia-terra-odontologia-piumhi,Patrícia Terra,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,patricia-terra-odontologia-piumhi,Patrícia Terra,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,patricia-terra-odontologia-piumhi,Patrícia Terra,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,local,sem local de atendimento
+profissional,dra-simone-mota-bonisson-endocrinologia-piumhi,Dra. Simone Mota Bonisson,P3,"destaque; convidado de podcast",legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,rodrigo-soares-costa-radiologia-piumhi,Rodrigo Soares Costa,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,rodrigo-soares-costa-radiologia-piumhi,Rodrigo Soares Costa,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,rodrigo-soares-costa-radiologia-piumhi,Rodrigo Soares Costa,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,livia-pereira-implantodontia-piumhi,Lívia Pereira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,livia-pereira-implantodontia-piumhi,Lívia Pereira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,livia-pereira-implantodontia-piumhi,Lívia Pereira,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,local,sem local de atendimento
+profissional,daniela-melo-farmacia-piumhi,Daniela Melo,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,daniela-melo-farmacia-piumhi,Daniela Melo,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,daniela-melo-farmacia-piumhi,Daniela Melo,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,local,sem local de atendimento
+profissional,cintia-bonisson-psicanalise-piumhi,Cintia Bonisson,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,cintia-bonisson-psicanalise-piumhi,Cintia Bonisson,P1,"destaque; convidado de podcast; falta contato/registro/local",legitimo,registro,psicanálise não tem conselho profissional próprio
+profissional,cintia-bonisson-psicanalise-piumhi,Cintia Bonisson,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,local,sem local de atendimento
+profissional,dr-marcio-alves-da-cruz-junior-neurologia-piumhi,Dr. Marcio Alves da Cruz Junior,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-marcio-alves-da-cruz-junior-neurologia-piumhi,Dr. Marcio Alves da Cruz Junior,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,dr-marcio-alves-da-cruz-junior-neurologia-piumhi,Dr. Marcio Alves da Cruz Junior,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-sergio-paulo-mota-soares-oftalmologia-piumhi,Dr. Sérgio Paulo Mota Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-sergio-paulo-mota-soares-oftalmologia-piumhi,Dr. Sérgio Paulo Mota Soares,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,dra-larissa-vaz-ginecologia-piumhi,Dra. Larissa Vaz,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,contato,sem telefone e sem WhatsApp
+profissional,dra-larissa-vaz-ginecologia-piumhi,Dra. Larissa Vaz,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,registro,sem registro no conselho
+profissional,dra-larissa-vaz-ginecologia-piumhi,Dra. Larissa Vaz,P1,"destaque; convidado de podcast; falta contato/registro/local",ausente,endereco,1 local(is) sem endereço
+profissional,dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gessé Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gessé Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gessé Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gesse-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gessé Antônio Barrios de Jesus,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gilson Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gilson Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gilson Antônio Barrios de Jesus,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-gilson-antonio-barrios-de-jesus-radiologia-piumhi,Dr. Gilson Antônio Barrios de Jesus,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-humberto-franca-ferreira-radiologia-piumhi,Dr. Humberto França Ferreira,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-humberto-franca-ferreira-radiologia-piumhi,Dr. Humberto França Ferreira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-humberto-franca-ferreira-radiologia-piumhi,Dr. Humberto França Ferreira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-humberto-franca-ferreira-radiologia-piumhi,Dr. Humberto França Ferreira,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-matheus-lopes-sansoni-cirurgia-piumhi,Dr. Matheus Lopes Sansoni,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-matheus-lopes-sansoni-cirurgia-piumhi,Dr. Matheus Lopes Sansoni,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-matheus-lopes-sansoni-cirurgia-piumhi,Dr. Matheus Lopes Sansoni,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-matheus-lopes-sansoni-cirurgia-piumhi,Dr. Matheus Lopes Sansoni,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,adriana-oliveira-psicologia-piumhi,Adriana Oliveira,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,adriana-oliveira-psicologia-piumhi,Adriana Oliveira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,adriana-oliveira-psicologia-piumhi,Adriana Oliveira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,adriana-oliveira-psicologia-piumhi,Adriana Oliveira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-fernanda-mesquita-odontologia-piumhi,Dra. Fernanda Mesquita,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dra-fernanda-mesquita-odontologia-piumhi,Dra. Fernanda Mesquita,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-fernanda-mesquita-odontologia-piumhi,Dra. Fernanda Mesquita,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-fernanda-mesquita-odontologia-piumhi,Dra. Fernanda Mesquita,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-fernanda-mesquita-odontologia-piumhi,Dra. Fernanda Mesquita,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-andre-luiz-da-silva-clinica-geral-piumhi,Dr. André Luiz da Silva,P2,falta contato/registro/local,ausente,contato,sem telefone e sem WhatsApp
+profissional,dr-andre-luiz-da-silva-clinica-geral-piumhi,Dr. André Luiz da Silva,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-andre-luiz-da-silva-clinica-geral-piumhi,Dr. André Luiz da Silva,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-andre-luiz-da-silva-clinica-geral-piumhi,Dr. André Luiz da Silva,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-andre-luiz-da-silva-clinica-geral-piumhi,Dr. André Luiz da Silva,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-lancaster-de-souza-ortopedia-piumhi,Dr. Lancaster de Souza,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-lancaster-de-souza-ortopedia-piumhi,Dr. Lancaster de Souza,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-lancaster-de-souza-ortopedia-piumhi,Dr. Lancaster de Souza,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-lancaster-de-souza-ortopedia-piumhi,Dr. Lancaster de Souza,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dr-jose-orlando-da-silva-pereira-urologia-piumhi,Dr. José Orlando da Silva Pereira,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dr-jose-orlando-da-silva-pereira-urologia-piumhi,Dr. José Orlando da Silva Pereira,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dr-jose-orlando-da-silva-pereira-urologia-piumhi,Dr. José Orlando da Silva Pereira,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dr-jose-orlando-da-silva-pereira-urologia-piumhi,Dr. José Orlando da Silva Pereira,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dr-jose-orlando-da-silva-pereira-urologia-piumhi,Dr. José Orlando da Silva Pereira,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+profissional,dra-thayna-camargo-odontologia-piumhi,Dra. Thayna Camargo,P2,falta contato/registro/local,ausente,registro,sem registro no conselho
+profissional,dra-thayna-camargo-odontologia-piumhi,Dra. Thayna Camargo,P2,falta contato/registro/local,ausente,foto,usa iniciais (foto só com autorização)
+profissional,dra-thayna-camargo-odontologia-piumhi,Dra. Thayna Camargo,P2,falta contato/registro/local,ausente,resumo,resumo com menos de 40 caracteres
+profissional,dra-thayna-camargo-odontologia-piumhi,Dra. Thayna Camargo,P2,falta contato/registro/local,ausente,verificacao,perfil não verificado
+profissional,dra-thayna-camargo-odontologia-piumhi,Dra. Thayna Camargo,P2,falta contato/registro/local,legitimo,whatsapp,atende só por telefone (não é erro)
+estabelecimento,oraldents-piumhi,OralDents Piumhi,P3,complemento,ausente,horario,sem horário
+estabelecimento,oraldents-piumhi,OralDents Piumhi,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,instituto-nomma-piumhi,Instituto Nomma,P3,complemento,ausente,horario,sem horário
+estabelecimento,instituto-nomma-piumhi,Instituto Nomma,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,instituto-nomma-piumhi,Instituto Nomma,P3,complemento,ausente,site,sem site
+estabelecimento,centro-medico-odontologico-de-piumhi,Centro Médico Odontológico de Piumhi,P2,complemento,ausente,horario,sem horário
+estabelecimento,centro-medico-odontologico-de-piumhi,Centro Médico Odontológico de Piumhi,P2,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,centro-medico-odontologico-de-piumhi,Centro Médico Odontológico de Piumhi,P2,complemento,ausente,site,sem site
+estabelecimento,centro-medico-odontologico-de-piumhi,Centro Médico Odontológico de Piumhi,P2,complemento,possivel_duplicidade,telefone,mesmo telefone com nucleo-dermatologico-cirurgico-piumhi — confirmar
+estabelecimento,rizo-centro-odontologico-piumhi,Rizo Centro Odontológico,P3,complemento,ausente,horario,sem horário
+estabelecimento,rizo-centro-odontologico-piumhi,Rizo Centro Odontológico,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,rizo-centro-odontologico-piumhi,Rizo Centro Odontológico,P3,complemento,ausente,site,sem site
+estabelecimento,clinica-sao-rafael-unimed-piumhi,Clínica São Rafael (Unimed),P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-sao-rafael-unimed-piumhi,Clínica São Rafael (Unimed),P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-sao-rafael-unimed-piumhi,Clínica São Rafael (Unimed),P3,complemento,ausente,site,sem site
+estabelecimento,odant-medicina-diagnostica-piumhi,O'DANT Medicina Diagnóstica,P3,complemento,ausente,horario,sem horário
+estabelecimento,odant-medicina-diagnostica-piumhi,O'DANT Medicina Diagnóstica,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,nucleo-atencao-saude-unimed-piumhi,Núcleo de Atenção à Saúde Unimed Piumhi,P3,complemento,ausente,horario,sem horário
+estabelecimento,nucleo-atencao-saude-unimed-piumhi,Núcleo de Atenção à Saúde Unimed Piumhi,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,fisiocenter-piumhi,Fisiocenter — Fisioterapia e Quiropraxia,P3,complemento,ausente,horario,sem horário
+estabelecimento,fisiocenter-piumhi,Fisiocenter — Fisioterapia e Quiropraxia,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,fisiocenter-piumhi,Fisiocenter — Fisioterapia e Quiropraxia,P3,complemento,ausente,site,sem site
+estabelecimento,clinica-mais-saude-gms-piumhi,Clínica Mais Saúde GMS,P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-mais-saude-gms-piumhi,Clínica Mais Saúde GMS,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-mais-saude-gms-piumhi,Clínica Mais Saúde GMS,P3,complemento,ausente,site,sem site
+estabelecimento,recuperarte-fisioterapia-estetica-piumhi,Recuperarte Fisioterapia e Estética,P3,complemento,ausente,horario,sem horário
+estabelecimento,recuperarte-fisioterapia-estetica-piumhi,Recuperarte Fisioterapia e Estética,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,recuperarte-fisioterapia-estetica-piumhi,Recuperarte Fisioterapia e Estética,P3,complemento,ausente,site,sem site
+estabelecimento,life-mais-fisioterapia-pilates-piumhi,Life Mais Fisioterapia e Pilates,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,life-mais-fisioterapia-pilates-piumhi,Life Mais Fisioterapia e Pilates,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,life-mais-fisioterapia-pilates-piumhi,Life Mais Fisioterapia e Pilates,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,life-mais-fisioterapia-pilates-piumhi,Life Mais Fisioterapia e Pilates,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,phd-piumhi-hospital-dia,PHD Piumhi Hospital Dia,P3,complemento,ausente,horario,sem horário
+estabelecimento,phd-piumhi-hospital-dia,PHD Piumhi Hospital Dia,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-priorizze-piumhi,Clínica Priorizze,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,clinica-priorizze-piumhi,Clínica Priorizze,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,clinica-priorizze-piumhi,Clínica Priorizze,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-priorizze-piumhi,Clínica Priorizze,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,michelle-freire-pilates-fisioterapia-piumhi,Michelle Freire Pilates e Fisioterapia,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,michelle-freire-pilates-fisioterapia-piumhi,Michelle Freire Pilates e Fisioterapia,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,michelle-freire-pilates-fisioterapia-piumhi,Michelle Freire Pilates e Fisioterapia,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,michelle-freire-pilates-fisioterapia-piumhi,Michelle Freire Pilates e Fisioterapia,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,pulmocardio-fisioterapia-piumhi,Pulmocardio Clínica de Fisioterapia,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,pulmocardio-fisioterapia-piumhi,Pulmocardio Clínica de Fisioterapia,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,pulmocardio-fisioterapia-piumhi,Pulmocardio Clínica de Fisioterapia,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,pulmocardio-fisioterapia-piumhi,Pulmocardio Clínica de Fisioterapia,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,clinica-ophtalmocenter-piumhi,Clínica Ophtalmocenter,P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-ophtalmocenter-piumhi,Clínica Ophtalmocenter,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-do-coracao-piumhi,Clínica do Coração,P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-do-coracao-piumhi,Clínica do Coração,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-do-coracao-piumhi,Clínica do Coração,P3,complemento,ausente,site,sem site
+estabelecimento,nucleo-dermatologico-cirurgico-piumhi,Núcleo Dermatológico Cirúrgico,P2,complemento,ausente,horario,sem horário
+estabelecimento,nucleo-dermatologico-cirurgico-piumhi,Núcleo Dermatológico Cirúrgico,P2,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,nucleo-dermatologico-cirurgico-piumhi,Núcleo Dermatológico Cirúrgico,P2,complemento,ausente,site,sem site
+estabelecimento,nucleo-dermatologico-cirurgico-piumhi,Núcleo Dermatológico Cirúrgico,P2,complemento,possivel_duplicidade,telefone,mesmo telefone com centro-medico-odontologico-de-piumhi — confirmar
+estabelecimento,clinica-moviment-piumhi,Clínica Moviment (Pilates Studio),P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-moviment-piumhi,Clínica Moviment (Pilates Studio),P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-moviment-piumhi,Clínica Moviment (Pilates Studio),P3,complemento,ausente,site,sem site
+estabelecimento,sport-mais-academia-piumhi,Sport Mais Academia,P3,complemento,ausente,horario,sem horário
+estabelecimento,sport-mais-academia-piumhi,Sport Mais Academia,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,sport-mais-academia-piumhi,Sport Mais Academia,P3,complemento,ausente,site,sem site
+estabelecimento,rfitness-piumhi,RFitness Saúde & Bem-Estar,P3,complemento,ausente,horario,sem horário
+estabelecimento,rfitness-piumhi,RFitness Saúde & Bem-Estar,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,oficina-do-corpo-piumhi,Oficina do Corpo,P3,complemento,ausente,horario,sem horário
+estabelecimento,oficina-do-corpo-piumhi,Oficina do Corpo,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,oficina-do-corpo-piumhi,Oficina do Corpo,P3,complemento,ausente,site,sem site
+estabelecimento,mergulho-natacao-piumhi,Mergulho Natação,P3,complemento,ausente,horario,sem horário
+estabelecimento,mergulho-natacao-piumhi,Mergulho Natação,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,mergulho-natacao-piumhi,Mergulho Natação,P3,complemento,ausente,site,sem site
+estabelecimento,piumhi-tenis-clube-academia,Piumhi Tênis Clube — Academia,P3,complemento,ausente,horario,sem horário
+estabelecimento,piumhi-tenis-clube-academia,Piumhi Tênis Clube — Academia,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,academia-equilibrio-piumhi,Academia Equilíbrio,P3,complemento,ausente,horario,sem horário
+estabelecimento,academia-equilibrio-piumhi,Academia Equilíbrio,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,academia-equilibrio-piumhi,Academia Equilíbrio,P3,complemento,ausente,site,sem site
+estabelecimento,drogaria-americana-piumhi,Drogaria Americana,P3,complemento,ausente,horario,sem horário
+estabelecimento,drogaria-americana-piumhi,Drogaria Americana,P3,complemento,ausente,site,sem site
+estabelecimento,natus-farma-piumhi,Natus Farma,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,natus-farma-piumhi,Natus Farma,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,natus-farma-piumhi,Natus Farma,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,farmelhor-centro-piumhi,FarMelhor Centro,P3,complemento,ausente,horario,sem horário
+estabelecimento,farmelhor-centro-piumhi,FarMelhor Centro,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,drogamelo-piumhi,Drogamelo,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,drogamelo-piumhi,Drogamelo,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,drogamelo-piumhi,Drogamelo,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,drogamelo-piumhi,Drogamelo,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,drogarias-ultrapopular-piumhi,Drogarias Ultrapopular,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,drogarias-ultrapopular-piumhi,Drogarias Ultrapopular,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,drogarias-ultrapopular-piumhi,Drogarias Ultrapopular,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,drogarias-ultrapopular-piumhi,Drogarias Ultrapopular,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,poupa-minas-piumhi,Poupa Minas,P3,complemento,ausente,horario,sem horário
+estabelecimento,poupa-minas-piumhi,Poupa Minas,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,poupa-minas-piumhi,Poupa Minas,P3,complemento,ausente,site,sem site
+estabelecimento,farmalucas-piumhi,Farmalucas,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,farmalucas-piumhi,Farmalucas,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,farmalucas-piumhi,Farmalucas,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,farmalucas-piumhi,Farmalucas,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,drogamais-piumhi,Drogamais,P3,complemento,ausente,horario,sem horário
+estabelecimento,drogamais-piumhi,Drogamais,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,drogamais-piumhi,Drogamais,P3,complemento,ausente,site,sem site
+estabelecimento,biomagistral-farmaceutica-piumhi,Biomagistral Farmacêutica,P3,complemento,ausente,horario,sem horário
+estabelecimento,biomagistral-farmaceutica-piumhi,Biomagistral Farmacêutica,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,biomagistral-farmaceutica-piumhi,Biomagistral Farmacêutica,P3,complemento,ausente,site,sem site
+estabelecimento,rosa-farma-manipulacao-piumhi,Rosa Farma Manipulação,P3,complemento,ausente,horario,sem horário
+estabelecimento,rosa-farma-manipulacao-piumhi,Rosa Farma Manipulação,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,rosa-farma-manipulacao-piumhi,Rosa Farma Manipulação,P3,complemento,ausente,site,sem site
+estabelecimento,central-otica-piumhi,Central Ótica,P3,complemento,ausente,horario,sem horário
+estabelecimento,central-otica-piumhi,Central Ótica,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,central-otica-piumhi,Central Ótica,P3,complemento,ausente,site,sem site
+estabelecimento,entrefarma-piumhi,Entrefarma,P3,complemento,ausente,horario,sem horário
+estabelecimento,entrefarma-piumhi,Entrefarma,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,drogaria-nossa-senhora-livramento-piumhi,Drogaria Nossa Senhora do Livramento,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,drogaria-nossa-senhora-livramento-piumhi,Drogaria Nossa Senhora do Livramento,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,drogaria-nossa-senhora-livramento-piumhi,Drogaria Nossa Senhora do Livramento,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,drogaria-nossa-senhora-livramento-piumhi,Drogaria Nossa Senhora do Livramento,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,barufarma-piumhi,Barufarma,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,solucao-farma-piumhi,Solução Farma,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,certus-laboratorio-piumhi,Certus Laboratório,P3,complemento,ausente,horario,sem horário
+estabelecimento,certus-laboratorio-piumhi,Certus Laboratório,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,laboratorio-bioanalise-piumhi,Laboratório Bioanálise,P3,complemento,ausente,horario,sem horário
+estabelecimento,laboratorio-bioanalise-piumhi,Laboratório Bioanálise,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,primelab-piumhi,PrimeLab,P3,complemento,ausente,horario,sem horário
+estabelecimento,primelab-piumhi,PrimeLab,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,santa-casa-piumhi,Santa Casa de Misericórdia de Piumhi,P3,complemento,ausente,horario,sem horário
+estabelecimento,santa-casa-piumhi,Santa Casa de Misericórdia de Piumhi,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,centro-reabilitacao-hidroterapia-piumhi,Centro de Reabilitação e Hidroterapia José Rodrigues de Castro,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,centro-reabilitacao-hidroterapia-piumhi,Centro de Reabilitação e Hidroterapia José Rodrigues de Castro,P3,complemento,ausente,site,sem site
+estabelecimento,secretaria-municipal-saude-piumhi,Secretaria Municipal de Saúde de Piumhi,P3,complemento,ausente,horario,sem horário
+estabelecimento,secretaria-municipal-saude-piumhi,Secretaria Municipal de Saúde de Piumhi,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-bossuet-costa-piumhi,PSF Bossuet Costa,P3,complemento,ausente,horario,sem horário
+estabelecimento,psf-bossuet-costa-piumhi,PSF Bossuet Costa,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-bossuet-costa-piumhi,PSF Bossuet Costa,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,psf-inho-firmino-piumhi,PSF Inhô Firmino,P3,complemento,ausente,horario,sem horário
+estabelecimento,psf-inho-firmino-piumhi,PSF Inhô Firmino,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-inho-firmino-piumhi,PSF Inhô Firmino,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,psf-inho-firmino-piumhi,PSF Inhô Firmino,P3,complemento,legitimo,telefone,"provável central compartilhada com ubs-joao-guilherme-to-rural-piumhi, psf-joaquim-terra-dos-santos-piumhi — confirmar"
+estabelecimento,ubs-joao-guilherme-to-rural-piumhi,UBS João Guilherme Alves “Tó” e Rural,P3,complemento,ausente,horario,sem horário
+estabelecimento,ubs-joao-guilherme-to-rural-piumhi,UBS João Guilherme Alves “Tó” e Rural,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,ubs-joao-guilherme-to-rural-piumhi,UBS João Guilherme Alves “Tó” e Rural,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,ubs-joao-guilherme-to-rural-piumhi,UBS João Guilherme Alves “Tó” e Rural,P3,complemento,legitimo,telefone,"provável central compartilhada com psf-inho-firmino-piumhi, psf-joaquim-terra-dos-santos-piumhi — confirmar"
+estabelecimento,psf-joaquim-terra-dos-santos-piumhi,PSF Joaquim Terra dos Santos,P3,complemento,ausente,horario,sem horário
+estabelecimento,psf-joaquim-terra-dos-santos-piumhi,PSF Joaquim Terra dos Santos,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-joaquim-terra-dos-santos-piumhi,PSF Joaquim Terra dos Santos,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,psf-joaquim-terra-dos-santos-piumhi,PSF Joaquim Terra dos Santos,P3,complemento,legitimo,telefone,"provável central compartilhada com psf-inho-firmino-piumhi, ubs-joao-guilherme-to-rural-piumhi — confirmar"
+estabelecimento,psf-jose-martins-de-faria-piumhi,PSF José Martins de Faria,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,psf-jose-martins-de-faria-piumhi,PSF José Martins de Faria,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,psf-jose-martins-de-faria-piumhi,PSF José Martins de Faria,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-jose-martins-de-faria-piumhi,PSF José Martins de Faria,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,ubs-arlindo-barbosa-neto-piumhi,UBS Arlindo Barbosa Neto “Marcinho Contador”,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,ubs-arlindo-barbosa-neto-piumhi,UBS Arlindo Barbosa Neto “Marcinho Contador”,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,ubs-arlindo-barbosa-neto-piumhi,UBS Arlindo Barbosa Neto “Marcinho Contador”,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,ubs-mitermyer-alves-terra-piumhi,UBS Mitermyer Alves Terra,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,ubs-mitermyer-alves-terra-piumhi,UBS Mitermyer Alves Terra,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,ubs-mitermyer-alves-terra-piumhi,UBS Mitermyer Alves Terra,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,psf-sarah-vitoria-piumhi,PSF Sarah Vitória,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,psf-sarah-vitoria-piumhi,PSF Sarah Vitória,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,psf-sarah-vitoria-piumhi,PSF Sarah Vitória,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-sarah-vitoria-piumhi,PSF Sarah Vitória,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,psf-sudario-dos-santos-piumhi,PSF Sudário dos Santos,P3,complemento,ausente,horario,sem horário
+estabelecimento,psf-sudario-dos-santos-piumhi,PSF Sudário dos Santos,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,psf-sudario-dos-santos-piumhi,PSF Sudário dos Santos,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,ubs-totonha-tome-dona-tina-piumhi,UBS Totonha Tomé e Dona Tina,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,ubs-totonha-tome-dona-tina-piumhi,UBS Totonha Tomé e Dona Tina,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,ubs-totonha-tome-dona-tina-piumhi,UBS Totonha Tomé e Dona Tina,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,ubs-totonha-tome-dona-tina-piumhi,UBS Totonha Tomé e Dona Tina,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,caps-ii-piumhi,CAPS II Piumhi,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,caps-ii-piumhi,CAPS II Piumhi,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,caps-ad-desafio-piumhi,CAPS AD Desafio,P3,complemento,ausente,horario,sem horário
+estabelecimento,caps-ad-desafio-piumhi,CAPS AD Desafio,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,caps-ad-desafio-piumhi,CAPS AD Desafio,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,servico-municipal-diagnostico-piumhi,Serviço Municipal de Diagnóstico por Imagem e Exames Laboratoriais,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,servico-municipal-diagnostico-piumhi,Serviço Municipal de Diagnóstico por Imagem e Exames Laboratoriais,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,ceo-socrates-alves-da-costa-piumhi,Centro de Especialidades Odontológicas Sócrates Alves da Costa,P3,complemento,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,ceo-socrates-alves-da-costa-piumhi,Centro de Especialidades Odontológicas Sócrates Alves da Costa,P3,complemento,legitimo,site,unidade pública sem site próprio
+estabelecimento,central-municipal-vacinacao-piumhi,Central Municipal de Vacinação Julieta Luiza da Silveira Castro,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,central-municipal-vacinacao-piumhi,Central Municipal de Vacinação Julieta Luiza da Silveira Castro,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,central-municipal-vacinacao-piumhi,Central Municipal de Vacinação Julieta Luiza da Silveira Castro,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,central-municipal-vacinacao-piumhi,Central Municipal de Vacinação Julieta Luiza da Silveira Castro,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,farmacia-municipal-helvidio-menezes-piumhi,Farmácia Municipal Helvídio Menezes,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,farmacia-municipal-helvidio-menezes-piumhi,Farmácia Municipal Helvídio Menezes,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,farmacia-municipal-helvidio-menezes-piumhi,Farmácia Municipal Helvídio Menezes,P2,falta contato/endereço,legitimo,logotipo,unidade pública sem logotipo próprio
+estabelecimento,farmacia-municipal-helvidio-menezes-piumhi,Farmácia Municipal Helvídio Menezes,P2,falta contato/endereço,legitimo,site,unidade pública sem site próprio
+estabelecimento,clinica-olhos-roberto-santos-piumhi,Clínica de Olhos Dr. Roberto Santos,P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-olhos-roberto-santos-piumhi,Clínica de Olhos Dr. Roberto Santos,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,clinica-sao-judas-tadeu-piumhi,Clínica São Judas Tadeu,P3,complemento,ausente,horario,sem horário
+estabelecimento,clinica-sao-judas-tadeu-piumhi,Clínica São Judas Tadeu,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,borboletando-piumhi,Borboletando Clínica Multidisciplinar de Reabilitação,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,borboletando-piumhi,Borboletando Clínica Multidisciplinar de Reabilitação,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,borboletando-piumhi,Borboletando Clínica Multidisciplinar de Reabilitação,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,borboletando-piumhi,Borboletando Clínica Multidisciplinar de Reabilitação,P2,falta contato/endereço,ausente,site,sem site
+estabelecimento,ws-medicos-piumhi,WS Médicos Associados,P3,complemento,ausente,horario,sem horário
+estabelecimento,ws-medicos-piumhi,WS Médicos Associados,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,ws-medicos-piumhi,WS Médicos Associados,P3,complemento,ausente,site,sem site
+estabelecimento,orthoclinicas-piumhi,ORTHOclínicas Piumhi,P3,complemento,ausente,horario,sem horário
+estabelecimento,orthoclinicas-piumhi,ORTHOclínicas Piumhi,P3,complemento,ausente,logotipo,logotipo genérico
+estabelecimento,orthoclinicas-piumhi,ORTHOclínicas Piumhi,P3,complemento,ausente,site,sem site
+estabelecimento,clinapsi-piumhi,Clinapsi Clínica de Psicologia,P2,falta contato/endereço,ausente,contato,sem telefone e sem WhatsApp
+estabelecimento,clinapsi-piumhi,Clinapsi Clínica de Psicologia,P2,falta contato/endereço,ausente,horario,sem horário
+estabelecimento,clinapsi-piumhi,Clinapsi Clínica de Psicologia,P2,falta contato/endereço,ausente,logotipo,logotipo genérico
+estabelecimento,clinapsi-piumhi,Clinapsi Clínica de Psicologia,P2,falta contato/endereço,ausente,site,sem site

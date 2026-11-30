@@ -1,3 +1,4 @@
+import { dataSourceMode, sourceArticleProfile } from "@/lib/source";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Mic2, Stethoscope } from "lucide-react";
@@ -18,7 +19,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const suggestions = (related.length ? related : articles.filter((item) => item.slug !== article.slug)).slice(0, 3);
   const body = article.body ?? [article.excerpt];
   const cover = articleImage(article);
-  const professionalSlug = article.professionalSlug ?? episode?.professionalSlugs?.[0];
+  const professionalSlug = dataSourceMode === "snapshot"
+    ? sourceArticleProfile(article.slug)
+    : article.professionalSlug ?? episode?.professionalSlugs?.[0];
   const professional = professionalSlug ? publicProfessionals.find((item) => item.slug === professionalSlug) : undefined;
 
   return <main className="native-article-screen">

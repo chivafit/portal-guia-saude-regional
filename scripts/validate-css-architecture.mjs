@@ -6,10 +6,10 @@ const appDir = path.join(root, "app");
 const layout = fs.readFileSync(path.join(appDir, "layout.tsx"), "utf8");
 const imports = [...layout.matchAll(/import\s+["']\.\/(.+?\.css)["'];/g)].map((match) => match[1]);
 const failures = [];
-const expected = ["globals.css", "portal-canonical.css"];
+const expected = ["ds/tokens.css", "globals.css", "portal-canonical.css"];
 
 if (JSON.stringify(imports) !== JSON.stringify(expected)) {
-  failures.push(`O layout deve carregar somente ${expected.join(" e ")}; encontrados: ${imports.join(", ")}.`);
+  failures.push(`O layout deve carregar somente ${expected.join(", ")}, nesta ordem; encontrados: ${imports.join(", ")}.`);
 }
 
 for (const file of expected) {

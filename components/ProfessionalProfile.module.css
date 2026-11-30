@@ -1,0 +1,107 @@
+/* Perfil profissional — design system Guia Saúde. Só tokens de app/ds/tokens.css. */
+.page { min-height: 100vh; background: var(--gs-page); color: var(--gs-ink); }
+.page a { text-decoration: none; }
+.page :focus-visible { outline: 2px solid var(--gs-focus); outline-offset: 2px; }
+.wrap { width: min(100% - 48px, var(--gs-container)); margin: 0 auto; padding: 24px 0 72px; }
+
+.topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.iconBtn { width: 44px; height: 44px; border-radius: 999px; background: var(--gs-surface); color: var(--gs-ink); display: none; place-items: center; box-shadow: var(--gs-elevation-1); flex: 0 0 auto; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--gs-ink); min-width: 0; }
+.crumbs a { color: var(--gs-link); }
+.crumbs span[aria-hidden] { color: var(--gs-ink-muted); }
+.topActions { display: none; margin-left: auto; gap: 8px; }
+.round :global(button) { width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: var(--gs-surface); color: var(--gs-ink); display: grid; place-items: center; box-shadow: var(--gs-elevation-1); }
+.round :global(button span:not(.sr-only)) { display: none; }
+.round :global(.profile-share button) { font-size: 0; }
+.round :global(.profile-share > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.rail { flex: 1 1 340px; min-width: 0; position: sticky; top: 24px; }
+
+.card { padding: 28px; border-radius: 28px; background: var(--gs-surface); box-shadow: var(--gs-elevation-2); }
+.h2 { margin: 0 0 16px; font-size: 20px; line-height: 26px; font-weight: 500; color: var(--gs-ink); }
+.text { margin: 0; color: var(--gs-ink-muted); font-size: 15px; line-height: 23px; }
+
+.identity { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.photo { width: 152px; height: 152px; border-radius: 20px; overflow: hidden; background: var(--gs-brand-soft); color: var(--gs-brand); display: grid; place-items: center; flex: 0 0 auto; font-size: 36px; font-weight: 600; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.idText { flex: 1 1 320px; min-width: 0; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--gs-brand); font-size: 12px; line-height: 16px; font-weight: 600; }
+.reg { display: inline-flex; align-items: center; gap: 4px; color: var(--gs-ink); font-weight: 600; }
+.reg svg { color: var(--gs-brand); }
+.name { margin: 8px 0 12px; font-size: 36px; line-height: 42px; font-weight: 500; letter-spacing: -0.02em; color: var(--gs-ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills span { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: var(--gs-page); font-size: 13px; color: var(--gs-ink); }
+.pills svg { color: var(--gs-ink-muted); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--gs-brand-soft); color: var(--gs-link); font-size: 14px; }
+.about + .about { margin-top: 20px; }
+.about h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--gs-ink); }
+
+.location { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--gs-divider); }
+.location:first-of-type { border-top: 0; padding-top: 0; }
+.location strong { display: block; font-weight: 600; }
+.location strong a { color: var(--gs-ink); }
+.location > div > span { display: block; color: var(--gs-ink-muted); font-size: 14px; }
+.locIcon { width: 40px; height: 40px; border-radius: 12px; background: var(--gs-brand-soft); color: var(--gs-brand); display: grid; place-items: center; flex: 0 0 auto; }
+.locLinks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.locLinks a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--gs-link); font-size: 14px; font-weight: 600; }
+
+.podcast { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px 28px; border-radius: 28px; background: var(--gs-surface); box-shadow: var(--gs-elevation-2); color: var(--gs-ink); }
+.podcast > span:nth-child(2) { flex: 1 1 240px; min-width: 0; }
+.podcast small { display: block; color: var(--gs-brand); font-size: 12px; font-weight: 600; }
+.podcast strong { display: block; font-weight: 500; }
+.podcastIcon { width: 44px; height: 44px; border-radius: 12px; background: var(--gs-brand-soft); color: var(--gs-brand); display: grid; place-items: center; }
+.podcastCta { display: inline-flex; align-items: center; gap: 4px; color: var(--gs-brand); font-size: 14px; font-weight: 600; }
+
+.source { margin: 4px 0 0; color: var(--gs-ink-muted); font-size: 13px; line-height: 19px; }
+.source a { color: var(--gs-link); text-decoration: underline; }
+.update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; border-radius: 28px; background: var(--gs-brand-soft); }
+.update .h2 { margin-bottom: 4px; }
+.update a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--gs-surface); color: var(--gs-ink); font-weight: 600; font-size: 14px; }
+
+.contact { padding: 24px; box-shadow: var(--gs-elevation-3); display: flex; flex-direction: column; gap: 20px; }
+.contact .h2 { margin: 0; }
+.contactMobile { display: none; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 500; font-size: 15px; }
+.primary { background: var(--gs-brand); color: var(--gs-on-brand); box-shadow: var(--gs-shadow-brand); }
+.primary:hover { background: var(--gs-brand-hover); color: var(--gs-on-brand); }
+.dark { background: var(--gs-brand-deep); color: var(--gs-on-brand); }
+.dark:hover { color: var(--gs-on-brand); }
+.soft { background: var(--gs-page); color: var(--gs-ink); }
+.facts { margin: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 20px; border-top: 1px solid var(--gs-divider); }
+.facts > div { display: flex; gap: 12px; }
+.facts > div > svg { color: var(--gs-brand); margin-top: 2px; flex: 0 0 auto; }
+.facts dt { font-size: 12px; font-weight: 600; color: var(--gs-ink-muted); }
+.facts dd { margin: 0; font-size: 14px; line-height: 20px; }
+.note { margin: 0; font-size: 12px; line-height: 17px; color: var(--gs-ink-muted); }
+
+.actionbar { display: none; }
+
+@media (max-width: 900px) {
+  .wrap { width: auto; padding: 16px 16px 120px; }
+  .iconBtn, .topActions { display: flex; }
+  .iconBtn { display: grid; }
+  .crumbs { display: none; }
+  .rail { display: none; }
+  .contactMobile { display: flex; box-shadow: none; }
+  .contactMobile .actions { display: none; }
+  .contactMobile .facts { padding-top: 0; border-top: 0; }
+  .card { padding: 20px; border-radius: 24px; box-shadow: none; }
+  .identity { flex-direction: column; text-align: center; gap: 8px; }
+  .idText { flex: 0 0 auto; width: 100%; }
+  .photo { width: 112px; height: 112px; font-size: 28px; }
+  .kicker, .pills { justify-content: center; }
+  /* !important só para vencer as regras legadas h1/h2 com !important no celular; sai junto com o legado. */
+  .name { font-size: 24px !important; line-height: 28px !important; font-weight: 700; margin: 6px 0 8px; }
+  .h2 { font-size: 17px !important; line-height: 22px !important; font-weight: 600; margin-bottom: 12px; }
+  .tags span { min-height: 32px; font-size: 13px; padding: 0 12px; }
+  .podcast { padding: 14px 16px; border-radius: 20px; background: var(--gs-brand-soft); box-shadow: none; }
+  .podcastCta { display: none; }
+  .update { padding: 20px; }
+  .actionbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--gs-surface); border-top: 1px solid var(--gs-divider); }
+  .actionbar .btn { flex: 1; min-height: 52px; font-weight: 600; }
+}

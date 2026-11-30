@@ -1,4 +1,4 @@
-export function GuiaSaudeLogo({ compact = false, footer = false, lightFooter = false }: { compact?: boolean; footer?: boolean; lightFooter?: boolean }) {
+export function GuiaSaudeLogo({ compact = false, footer = false, lightFooter = false, symbolOnly = false }: { compact?: boolean; footer?: boolean; lightFooter?: boolean; symbolOnly?: boolean }) {
   return (
     <span className={`${compact ? "guia-logo guia-logo-compact" : "guia-logo"}${footer ? " guia-logo-footer" : ""}${lightFooter ? " guia-logo-light-footer" : ""}`} aria-label="Guia Saúde">
       <svg className="guia-logo-symbol" viewBox="0 0 96 96" role="img" aria-label="Símbolo Guia Saúde">
@@ -7,7 +7,7 @@ export function GuiaSaudeLogo({ compact = false, footer = false, lightFooter = f
         <path d="M48 43c9-8 22-9 31-2 9 7 11 19 5 29-7 11-20 17-32 12-10-4-16-14-15-24 1-6 5-11 11-15Z" fill="url(#guia-c)" opacity=".92"/>
         <path d="M35 36c8-8 21-9 30-3 8 6 11 16 7 25-4 9-14 15-24 14-10-1-18-8-20-17-2-7 1-14 7-19Z" fill="#F6F8FC" opacity=".82"/>
       </svg>
-      <span className="guia-logo-wordmark" aria-hidden="true">Guia Saúde</span>
+      {!symbolOnly && <span className="guia-logo-wordmark" aria-hidden="true">Guia Saúde</span>}
     </span>
   );
 }

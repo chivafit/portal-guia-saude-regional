@@ -108,6 +108,15 @@ O calendário mostra o mês. Se dois plantões da mesma farmácia se sobrepusere
 
 ## 11. Comercial e financeiro
 
+### Funil comercial
+
+O funil exige acesso de gestão comercial e depende da liberação do CRM. Se aparecer **Funil indisponível**, registre a mensagem para a administração e use **Tentar novamente** após a confirmação de liberação.
+
+1. Crie a oportunidade e registre a próxima ação e a data do retorno para que ela apareça na agenda.
+2. Registre cada contato no histórico da oportunidade. Inclua somente as informações necessárias para acompanhar a negociação.
+3. Abra a proposta da oportunidade, revise valor, periodicidade, entregas e validade e use **Arquivar nova revisão**. Para compartilhar um PDF, visualize a revisão arquivada e salve pela janela de impressão.
+4. Quando o cliente confirmar, abra **Registrar aceite** na revisão correspondente e informe quem aceitou e a referência da evidência. O registro guarda o aceite administrativo. A formalização do contrato e o lançamento do pagamento seguem pelos módulos comerciais.
+
 > Não há cobrança automática. O painel registra o que foi combinado e pago; nada é cobrado do cliente pelo sistema.
 
 - **Planos comerciais:** crie o plano (nome, público, preço mensal e anual). Ele começa como **Rascunho**; mude a situação para **Ativo** quando for vender e para **Arquivado** quando sair de linha (contratos antigos não mudam). Plano gratuito: deixe o preço vazio.
@@ -169,3 +178,21 @@ Mais detalhes em `docs/auth/guia-simples-acesso.md`.
 - **Trocou uma imagem:** a anterior está na biblioteca, com o status “arquivado”; restaure-a e selecione de novo no cadastro.
 - **Mudou um texto:** a aba **Histórico** mostra o que mudou e quando. Copie o valor anterior se ele aparecer, ou peça à equipe técnica para consultar a auditoria.
 - **Excluir definitivamente:** o painel não faz. Isso é proposital: tudo fica arquivado e recuperável.
+
+### Do aceite ao financeiro
+
+Na oportunidade, vincule o anunciante e arquive a revisão com as condições acordadas. Registre o aceite efetivamente recebido na revisão correspondente. Use **Gerar contrato em rascunho**, escolha a data inicial e, para Fundadores, a promoção vigente. O contrato mantém vínculo com a revisão e abre como rascunho. Use **Lançar pagamento manual** para conferir contrato, valor e vencimento no financeiro antes de salvar. O sistema não envia cobrança nem ativa contrato ao registrar aceite.
+
+## Pagamentos na homologação do controle híbrido
+
+Abra Pagamentos a partir de um contrato. Informe vencimento, valor e situação. Escolha Pago somente após confirmar a baixa e preencha a data efetiva do pagamento. Em caso de falha de rede, recarregue na mesma aba e repita os mesmos dados. O sistema reaproveita o identificador da tentativa e apresenta o registro gravado se a confirmação anterior se perdeu.
+
+A referência livre continua disponível para informações operacionais. Use os campos bancários apenas depois de verificar o comprovante e identificar o código de escopo aprovado para emissor e conta recebedora. Uma referência já usada no mesmo escopo gera bloqueio. Em alerta de possível repetição sem referência confiável, confira contrato, valor e data. Se forem duas baixas distintas, registre uma justificativa objetiva, sem dados pessoais ou bancários. A identidade de quem confirma e o horário ficam associados à baixa.
+
+A operação em produção depende da aprovação da taxonomia de escopos, do ensaio de permissões e do controle obrigatório de promoção. A regra não faz conciliação bancária.
+
+### Escopos bancários e estornos
+
+O papel Financeiro consulta e cadastra escopos por instituição e conta recebedora. Use um código operacional e uma identificação interna da conta. A referência bancária confirmada usa esse código e o identificador do comprovante. A justificativa de baixa semelhante é consultável pela equipe autorizada e mantém autoria e data. A retenção definitiva segue para validação jurídica e contábil.
+
+Para registrar um estorno, abra Financeiro, selecione a baixa original e informe valor, data efetiva e motivo. O estorno é uma operação vinculada e mantém a baixa original. Estornos parciais acumulam até o valor original. O recebido líquido é reduzido no período da data efetiva do estorno. O MRR, ARR e as pendências contratuais seguem seus critérios próprios. O retorno operacional pausa novos estornos e preserva o histórico e os indicadores.
