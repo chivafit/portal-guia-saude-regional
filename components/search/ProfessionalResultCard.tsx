@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProfessionalImage } from "@/components/ProfessionalImage";
-import { ProfessionIcon } from "@/components/ProfessionIcon";
+import { initialsFor, isGeneratedImage } from "@/lib/avatars";
 import type { FavoriteProfessional } from "@/lib/favorites";
 import styles from "./ProfessionalResultCard.module.css";
 
@@ -19,7 +19,6 @@ export function ProfessionalResultCard({
   kicker,
   featured,
   imageUrl,
-  profession,
   meta,
   contact,
   favorite,
@@ -30,7 +29,8 @@ export function ProfessionalResultCard({
   kicker: string;
   featured: boolean;
   imageUrl?: string;
-  profession: string;
+  /** Mantido para compatibilidade com quem chama; o fallback usa as iniciais. */
+  profession?: string;
   meta: string[];
   contact: ResultContact | null;
   favorite: FavoriteProfessional;
@@ -40,8 +40,9 @@ export function ProfessionalResultCard({
   const isWhatsapp = contact?.label === "WhatsApp";
   return (
     <article className={styles.card}>
+      <div className={styles.inner}>
       <div className={styles.photo}>
-        {imageUrl ? <ProfessionalImage src={imageUrl} sizes="96px" eager={eager} /> : <ProfessionIcon profession={profession} />}
+        {imageUrl && !isGeneratedImage(imageUrl) ? <ProfessionalImage src={imageUrl} sizes="96px" eager={eager} /> : <span className={styles.initials} aria-hidden="true">{initialsFor(name)}</span>}
       </div>
       <div className={styles.body}>
         <div className={styles.kicker}>
@@ -73,6 +74,7 @@ export function ProfessionalResultCard({
         <div className={styles.save}>
           <FavoriteButton professional={favorite} compact />
         </div>
+      </div>
       </div>
     </article>
   );

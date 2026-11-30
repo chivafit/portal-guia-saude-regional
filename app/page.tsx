@@ -1,5 +1,4 @@
-import { DesktopHome } from "@/components/DesktopHome";
-import { HealthOSHome } from "@/components/HealthOSHome";
+import { PortalHome } from "@/components/home/PortalHome";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
@@ -9,10 +8,5 @@ export const metadata = pageMetadata(
 );
 
 export default function Home() {
-  return (
-    <>
-      <DesktopHome />
-      <HealthOSHome />
-    </>
-  );
+  return <PortalHome />;
 }
