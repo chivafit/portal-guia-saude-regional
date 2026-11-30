@@ -17,10 +17,10 @@ const validProfiles = (data: unknown): data is LiveProfiles =>
 export function LiveProfilePage() {
   const params = useSearchParams();
   const slug = params.get("s") ?? "";
-  const [state, setState] = useState<{ view?: ProfileView; missing?: boolean; offline?: boolean }>({});
+  const [state, setState] = useState<{ view?: ProfileView; missing?: boolean }>({});
 
   useEffect(() => {
-    if (!SLUG.test(slug)) { setState({ missing: true }); return; }
+    if (!SLUG.test(slug)) return;
     let active = true;
     let found = false;
     void isNativeApp().then(async (native) => {
@@ -31,16 +31,19 @@ export function LiveProfilePage() {
         const view = data.profiles[target?.split("/").filter(Boolean)[1] ?? slug] ?? data.profiles[slug];
         if (view) { found = true; setState({ view: { ...view, imageUrl: liveImage(view.imageUrl) } }); }
       });
-      if (active && !found) setState({ missing: true, offline: !navigator.onLine });
+      if (!active || found) return;
+      // Sem internet e sem cache: tenta a página do perfil que veio no pacote do app.
+      if (!navigator.onLine) { window.location.replace(`/profissionais/${slug}/`); return; }
+      setState({ missing: true });
     });
     return () => { active = false; };
   }, [slug]);
 
   if (state.view) return <ProfessionalProfile initial={state.view} builtAt="" favoriteHref={`/perfil/?s=${slug}`} />;
-  if (state.missing) return (
+  if (state.missing || !SLUG.test(slug)) return (
     <main className="not-found-page"><section className="shell">
       <h1>Perfil indisponível</h1>
-      <p>{state.offline ? "Sem conexão. Conecte-se à internet para ver este perfil." : "Este perfil não está mais publicado no Guia Saúde."}</p>
+      <p>Este perfil não está mais publicado no Guia Saúde.</p>
       <div><Link href="/buscar/">Encontrar profissionais</Link>{SLUG.test(slug) ? <a href={`${LIVE_BASE}/profissionais/${slug}/`} target="_blank" rel="noopener">Abrir no site</a> : null}</div>
     </section></main>
   );

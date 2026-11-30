@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Etapa 15: links do guia abrem no app (Universal Links, verificados por /.well-known/apple-app-site-association). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:www.guiasaude.app.br</string>
+		<string>applinks:guiasaude.app.br</string>
+	</array>
+</dict>
+</plist>
