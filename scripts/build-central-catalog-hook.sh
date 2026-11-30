@@ -14,6 +14,11 @@ export CENTRAL_REVIEWED_CODE_SHA="${CF_PAGES_COMMIT_SHA:-}" VERCEL_ENV=preview
 unset CENTRAL_REVIEWED_CATALOG_FILE SUPABASE_SERVICE_ROLE_KEY SUPABASE_SECRET_KEY
 
 if bash scripts/build-reviewed-catalog.sh; then
+  for route in admin painel api atualizar-fotos confirmar-email login minha-conta recuperar-senha redefinir-senha aceitar-convite configurar-mfa CNAME; do
+    rm -rf -- "out/$route"
+  done
+  printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > out/_headers
+  printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
   # This receipt describes successful compilation, not activation by Cloudflare.
   node scripts/central-build-job.mjs complete "$digest" "$job_id" ready
 else
