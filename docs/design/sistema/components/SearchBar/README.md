@@ -1,8 +1,8 @@
-# SearchBar
+Campo de busca em pílula, a peça central da home e do diretório.
 
-A busca principal: **o quê** (especialidade, nome ou serviço) + **onde** (cidade) + botão.
+**O consumidor fornece:** o placeholder (diga o que se pode buscar: "Especialidade, profissional ou serviço"), a ação do botão e, no diretório, a cidade selecionada.
 
-- Na home ocupa a primeira dobra; nas páginas internas fica no cabeçalho.
-- No celular os dois campos empilham e o botão ocupa a largura toda.
-- Sugestões num painel `surface` com `shadow-2`, agrupadas: Especialidades, Profissionais, Estabelecimentos.
-- O campo "onde" mostra a cidade atual. Hoje só Piumhi tem dados.
+- Hero da home: ícone de lupa `brand`, campo e botão primário "Buscar →". Logo abaixo, chips rápidos (`gs-chip gs-chip-quick`) com as especialidades mais buscadas.
+- Diretório: acrescente o seletor de cidade (`gs-search-city`, ícone de pin) separado por uma linha `line`.
+- No mobile a busca vira um campo branco `radius-md` sem botão, com o botão de filtros ao lado.
+- Placeholder em `muted`, não em azul: azul parece texto já digitado.

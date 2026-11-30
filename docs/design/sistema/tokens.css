@@ -1,133 +1,49 @@
 /*
- * Guia Saúde — Design system (proposta, versão 0.1, 30/11/2026)
- *
- * Espelho de tokens.json (fonte da verdade, publicado no design system) com o prefixo --gs-
- * usado no código do site. Os valores são os mesmos.
- *
- * PROPOSTA PARA APROVAÇÃO. Não é importada pelo site. Quando aprovada, entra como
- * camada `tokens` (ver docs/auditoria/2026-11-29-diagnostico-integral.md, seção 5.2)
- * e os tokens antigos (--hos-*, --gs-*, --app-*…) passam a apontar para estes.
- *
- * Regras:
- *  - Um único prefixo: --gs-.
- *  - Componentes usam só tokens semânticos (--gs-text, --gs-action…), nunca cores cruas.
- *  - Contrastes conferidos (WCAG 2.2 AA): texto ≥ 4,5:1; bordas de controle e foco ≥ 3:1.
- *  - O logotipo mantém as cores originais em todas as paletas.
+ * Guia Saúde — fundação de tokens do design system (paleta A, Azul Guia).
+ * Fonte: design system "Guia Saúde" (docs/design/sistema/). Carregado antes das camadas antigas.
+ * Regra: código novo usa só estes tokens; as camadas antigas migram por componente
+ * (docs/auditoria/2026-11-29-diagnostico-integral.md, seção 5.2).
+ * Cortes de tela: 360, 768, 1024 e 1280px.
  */
-
 :root {
-  /* ---------------------------------------------------------------- Marca (fixa) */
-  --gs-logo-navy: #192d49;
-  --gs-logo-blue: #3459d6;
-  --gs-logo-mid: #6482e1;   /* só no logotipo: 3,6:1 no branco, não serve para texto */
-  --gs-logo-light: #b1c1f5; /* só no logotipo e em fundos */
+  /* Marca e ação */
+  --gs-brand: #2f50c8;          /* botão principal, busca, eyebrows, ícones. Branco em cima: 6,8:1 */
+  --gs-brand-hover: #2747b8;    /* hover/pressionado do principal */
+  --gs-brand-deep: #192d49;     /* marinho: títulos, botão escuro, chip selecionado */
+  --gs-brand-soft: #e8eeff;     /* quadrados de ícone, chips de área, selo Destaque */
+  --gs-brand-light: #b1c1f5;    /* texto secundário e foco sobre brand-deep */
+  --gs-logo-blue: #3459d6;      /* só logotipo e foco */
+  --gs-logo-mid: #6482e1;       /* só logotipo: proibido em texto */
 
-  /* ------------------------------------------------------------- Neutros (fixos) */
-  --gs-gray-0: #ffffff;
-  --gs-gray-25: #f5f7fb;  /* fundo da página */
-  --gs-gray-50: #eef2f7;  /* superfície alternativa */
-  --gs-gray-100: #e3e8ef;
-  --gs-gray-200: #d5dce6; /* divisória (decorativa) */
-  --gs-gray-400: #6b778a; /* borda de controle: 4,5:1 no branco */
-  --gs-gray-600: #556275; /* texto secundário: 6,2:1 no branco, 5,8:1 no fundo */
-  --gs-gray-900: #192d49; /* texto principal: 13,9:1 */
+  /* Superfícies e texto */
+  --gs-page: #f6f8fc;
+  --gs-surface: #ffffff;
+  --gs-surface-muted: #eef2f7;
+  --gs-ink: #192d49;
+  --gs-ink-muted: #556275;      /* texto secundário: 6,2:1 em surface, 5,8:1 em page */
+  --gs-on-brand: #ffffff;
+  --gs-link: #2747b8;           /* links em texto corrido, sublinhados */
 
-  /* --------------------------------------------------------- Semânticos (fixos) */
-  --gs-bg: var(--gs-gray-25);
-  --gs-surface: var(--gs-gray-0);
-  --gs-surface-muted: var(--gs-gray-50);
-  --gs-text: var(--gs-gray-900);
-  --gs-text-muted: var(--gs-gray-600);
-  --gs-text-on-dark: #ffffff;
-  --gs-divider: var(--gs-gray-200);
-  --gs-border-control: var(--gs-gray-400);
-  --gs-link: #2747b8;            /* 7,8:1 */
-  --gs-focus: #3459d6;           /* anel de foco: 5,9:1 */
+  /* Bordas e foco */
+  --gs-divider: #d5dce6;        /* decorativo */
+  --gs-border-control: #6b778a; /* campos e botões de contorno: 4,5:1 */
+  --gs-focus: #3459d6;          /* anel de 2px com 2px de folga */
 
-  --gs-success: #17703a;  --gs-success-bg: #e7f5ec;
-  --gs-warning: #8a5a00;  --gs-warning-bg: #fdf3dc;
-  --gs-danger:  #b42318;  --gs-danger-bg:  #fdecea;
-  --gs-info:    #2747b8;  --gs-info-bg:    #e8eeff;
+  /* Estados (sempre com ícone e palavra) */
+  --gs-success: #17703a; --gs-success-bg: #e7f5ec;
+  --gs-warning: #8a5a00; --gs-warning-bg: #fdf3dc;
+  --gs-danger: #b42318;  --gs-danger-bg: #fdecea;
+  --gs-info: #2747b8;    --gs-info-bg: #e8eeff;
 
-  /* ---------------------------------------------- Paleta A (padrão): Azul Guia */
-  --gs-action: #2f50c8;          /* 6,8:1 com texto branco */
-  --gs-action-hover: #2747b8;
-  --gs-action-soft: #e8eeff;     /* fundo de chip/selo ativo */
-  --gs-action-soft-text: #2747b8;
-  --gs-on-action: #ffffff;
-  --gs-highlight: #3459d6;       /* destaque editorial */
+  /* Profundidade */
+  --gs-elevation-1: 0 5px 16px rgba(25, 45, 73, .045);
+  --gs-elevation-2: 0 10px 28px rgba(25, 45, 73, .07);
+  --gs-elevation-3: 0 18px 48px rgba(25, 45, 73, .10);
+  --gs-elevation-modal: 0 8px 24px rgba(25, 45, 73, .12);
+  --gs-shadow-brand: 0 10px 24px rgba(47, 80, 200, .28);
 
-  /* ------------------------------------------------------------- Tipografia */
-  --gs-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --gs-font-display: var(--gs-font); /* alternativa em avaliação: serifa só em títulos */
-  /* 8 tamanhos. Corpo nunca abaixo de 16px no celular; mínimo absoluto 12px. */
-  --gs-text-xs: 0.75rem;   /* 12 — selos, legendas */
-  --gs-text-sm: 0.875rem;  /* 14 — metadados */
-  --gs-text-md: 1rem;      /* 16 — corpo */
-  --gs-text-lg: 1.125rem;  /* 18 — corpo de leitura, nome no cartão */
-  --gs-text-xl: 1.25rem;   /* 20 — títulos de cartão/seção pequena */
-  --gs-text-2xl: 1.5rem;   /* 24 — títulos de seção */
-  --gs-text-3xl: 2rem;     /* 32 — título de página (celular: 28) */
-  --gs-text-4xl: 2.5rem;   /* 40 — título da home no desktop */
-  --gs-leading-tight: 1.2;
-  --gs-leading-normal: 1.5;
-  --gs-weight-regular: 400;
-  --gs-weight-medium: 500;
-  --gs-weight-semibold: 600;
-  --gs-weight-bold: 700;
-
-  /* ------------------------------------------------------- Espaço (base 4) */
-  --gs-space-1: 4px;
-  --gs-space-2: 8px;
-  --gs-space-3: 12px;
-  --gs-space-4: 16px;
-  --gs-space-5: 24px;
-  --gs-space-6: 32px;
-  --gs-space-7: 48px;
-  --gs-space-8: 64px;
-
-  /* ---------------------------------------------------- Forma e elevação */
-  --gs-radius-sm: 6px;   /* campos, chips quadrados */
-  --gs-radius-md: 10px;  /* botões, cartões pequenos */
-  --gs-radius-lg: 16px;  /* cartões, modais */
-  --gs-radius-pill: 999px;
-  --gs-shadow-1: 0 1px 2px rgba(25, 45, 73, 0.06), 0 1px 3px rgba(25, 45, 73, 0.08);
-  --gs-shadow-2: 0 8px 24px rgba(25, 45, 73, 0.12);
-  --gs-focus-ring: 0 0 0 3px var(--gs-surface), 0 0 0 5px var(--gs-focus);
-
-  /* ------------------------------------------------ Layout e interação */
-  --gs-container: 1200px;
-  --gs-gutter-mobile: 16px;
-  --gs-gutter-desktop: 24px;
-  --gs-columns-mobile: 4;
-  --gs-columns-tablet: 8;
-  --gs-columns-desktop: 12;
-  /* Cortes (usar em @media; variáveis não funcionam em media query):
-     sm 360px · md 768px · lg 1024px · xl 1280px */
-  --gs-target-min: 24px;     /* WCAG 2.5.8 */
-  --gs-target-contact: 44px; /* telefone, WhatsApp, mapa, filtros no celular */
-  --gs-duration: 160ms;
-  --gs-ease: cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* ---------------------------------------- Paleta B: Azul + verde-água (ação) */
-[data-paleta="b"] {
-  --gs-action: #0b6b63;        /* 6,4:1 com texto branco */
-  --gs-action-hover: #08564f;
-  --gs-action-soft: #e3f4f1;
-  --gs-action-soft-text: #08564f;
-  --gs-highlight: #0b6b63;
-}
-
-/* --------------------------------------------- Paleta C: Azul + coral (ação) */
-[data-paleta="c"] {
-  --gs-action: #b4441f;        /* 5,5:1 com texto branco */
-  --gs-action-hover: #9a3818;
-  --gs-action-soft: #fdeee8;
-  --gs-action-soft-text: #9a3818;
-  --gs-highlight: #b4441f;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root { --gs-duration: 0ms; }
+  /* Toque e layout */
+  --gs-target-min: 24px;
+  --gs-target-contact: 44px;
+  --gs-container: 1180px;
 }
