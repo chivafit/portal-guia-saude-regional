@@ -13,7 +13,7 @@ Implementa a área do profissional, do estabelecimento e do anunciante descrita 
 
 Nada muda no guia sem a equipe:
 - pedidos e fotos chegam em **Atendimento → Solicitações**;
-- as fotos aparecem também em **Biblioteca de mídia → Envios**;
+- as fotos aparecem também em **Biblioteca de mídia → Envios para moderação**;
 - renovação e mudança de plano entram no **funil** como oportunidade "(painel)", com retorno em 2 dias.
 
 ## Banco (`supabase/migrations/20261201100000_etapa13_area_titular.sql`)
