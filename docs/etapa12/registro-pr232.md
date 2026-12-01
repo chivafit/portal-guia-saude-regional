@@ -26,7 +26,7 @@ No PostgreSQL local, em uma única transação descartável, verifiquei EXECUTE 
 
 O SHA funcional do PR #232 não contém Stripe Checkout, Billing nem webhook Stripe. Os artefatos de Sandbox de outras branches são evidência separada. A jornada integrada exige identificar o candidato Stripe aprovado e definir sua associação ao candidato comercial antes de executar o ciclo completo. Não houve cobrança real.
 
-A evidência visual já aprovada permanece restrita a Anunciantes. Galeria das demais telas pendente. O Preview informado READY e os resultados anteriores continuam vinculados a `db2fd7f`.
+Chrome autenticado com dados sintéticos verificou Contratos, Pagamentos, Financeiro, Planos, Benefícios, Promoções, Espaços publicitários, Veiculações e Indicadores em 390, 430, 768, 1024 e 1440 px. Nas 45 observações, o título esperado estava presente e a raiz apresentou zero overflow horizontal. Capturas e validação visual dos estados preenchidos continuam pendentes. O Preview informado READY e os resultados anteriores continuam vinculados a `db2fd7f`.
 
 A barreira de release permanece fechada. Antes de preparar um staged definitivo, resolver o alinhamento, restaurar a cópia compatível, ensaiar o fluxo Stripe no SHA candidato e obter revisão independente com os achados resolvidos. Na janela autorizada, confirmar backup recuperável, hashes, permissões e versão de retorno, aplicar somente versões aprovadas, executar gate e promover exatamente o staged homologado. Em regressão do frontend, voltar ao deploy compatível anterior. Para recuperação do banco, usar somente um procedimento previamente ensaiado que preserve o histórico.
 
