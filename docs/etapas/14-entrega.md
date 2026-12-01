@@ -44,7 +44,7 @@ Sem `NEXT_PUBLIC_ANALYTICS_URL` no build, nada é enviado e nada é injetado. O 
 1. Merge do PR.
 2. Aplicar a migration `20261202100000_etapa14_analytics.sql`, com autorização.
 3. Publicar a Edge Function `collect` com `verify_jwt = false`, com autorização.
-4. Aprovar o texto da Política de Privacidade (abaixo) e publicá-lo.
+4. Publicar a Política de Privacidade aprovada (já incorporada em `app/privacidade/page.tsx`).
 5. Definir, na Vercel, em Production: `NEXT_PUBLIC_ANALYTICS_URL=https://mzhoocsabzcfrcyuhjoa.supabase.co/functions/v1/collect`. Depois, nova publicação.
 6. Aceite:
    - abrir alguns perfis, clicar em contatos e buscar um termo inexistente;
@@ -63,7 +63,7 @@ Sem `NEXT_PUBLIC_ANALYTICS_URL` no build, nada é enviado e nada é injetado. O 
 - `tests/analytics/analytics.test.ts`: tipo de página, canal do link, "não rastrear", sanitização do coletor, origens, trecho do Anuncie e CSV do relatório.
 - Build com a medição apontada para um endereço de teste, conferido no navegador. Detalhes no PR.
 
-## Proposta de texto para a Política de Privacidade (para aprovação jurídica)
+## Texto da Política de Privacidade (aprovado em 01/12/2026, incorporado em `/privacidade/`)
 
 > **Medição de uso do portal.** Para entender quais páginas e serviços são mais procurados e melhorar o Guia Saúde, contamos de forma agregada as páginas visitadas, os cliques em botões de contato (telefone, WhatsApp, mapa), as buscas realizadas e indicadores de velocidade das páginas. Essa medição não usa cookies, não cria identificador do visitante e não guarda endereço IP, tipo de aparelho ou navegador. Termos de busca que contenham números de telefone ou documentos são descartados. Os dados são tratados com base no legítimo interesse (art. 7º, IX, da LGPD), ficam em nossa própria infraestrutura e não são compartilhados com terceiros. Os registros diários são apagados após 90 dias, e os totais consolidados são mantidos por até 5 anos. Se o seu navegador enviar o sinal "não rastrear" (Do Not Track ou Global Privacy Control), nenhuma medição é feita. Profissionais e anunciantes veem apenas os totais do próprio cadastro.
 
