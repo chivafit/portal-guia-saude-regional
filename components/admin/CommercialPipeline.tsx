@@ -12,14 +12,34 @@ type Opportunity = { id:string; name:string; contact:string|null; stage:string; 
 type Contact = {id:string; opportunity_id:string; note:string; created_at:string};
 async function load() {
   const db=getSupabase();
-  const [a,advertisers,contracts]=await Promise.all([db.from("crm_opportunities").select("id,name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id").order("created_at",{ascending:false}).limit(200),db.from("advertisers").select("id,name").order("name").limit(500),db.from("commercial_contracts").select("id,advertiser_id").limit(500)]);
-  if(a.error) throw a.error;
-  if(advertisers.error) throw advertisers.error;
-  if(contracts.error) throw contracts.error;
-  return { opportunities:a.data as Opportunity[], advertisers:advertisers.data, contracts:contracts.data };
+  const opportunities:Opportunity[]=[];
+  const advertisers:{id:string;name:string}[]=[];
+  const contracts:{id:string;advertiser_id:string}[]=[];
+  const size=200;
+  for(let offset=0;;offset+=size){
+    const r=await db.from("crm_opportunities").select("id,name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id").order("created_at",{ascending:false}).order("id").range(offset,offset+size-1);
+    if(r.error)throw r.error;
+    opportunities.push(...r.data as Opportunity[]);
+    if(r.data.length<size)break;
+  }
+  for(let offset=0;;offset+=size){
+    const r=await db.from("advertisers").select("id,name").order("name").order("id").range(offset,offset+size-1);
+    if(r.error)throw r.error;
+    advertisers.push(...r.data);
+    if(r.data.length<size)break;
+  }
+  for(let offset=0;;offset+=size){
+    const r=await db.from("commercial_contracts").select("id,advertiser_id").order("id").range(offset,offset+size-1);
+    if(r.error)throw r.error;
+    contracts.push(...r.data);
+    if(r.data.length<size)break;
+  }
+  return {opportunities,advertisers,contracts};
 }
 export function CommercialPipeline() {
   const {data,loading,error,reload}=useQuery("crm-pipeline",load);
+  const founders=useQuery("crm-founder-summary",async()=>{const r=await getSupabase().rpc("crm_founder_summary");if(r.error)throw r.error;return r.data as {capacity:number;reserved:number;available:number;active:number};});
+  const [ownerFilter,setOwnerFilter]=useState("");
   const [name,setName]=useState("");
   const [contact,setContact]=useState("");
   const [selected,setSelected]=useState("");
@@ -41,19 +61,20 @@ export function CommercialPipeline() {
     finally {setBusy(false);}
   }
   const today=brazilDate();
-  const metrics=data?crmMetrics(data.opportunities,today):null;
+  const visible=(data?.opportunities??[]).filter(o=>!ownerFilter||o.owner_name===ownerFilter);
+  const metrics=data?crmMetrics(visible,today):null;
   const money=(cents:number)=>(cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
   function openDetails(o:Opportunity){setSelected(o.id);setHistoryPage(0);setNote("");setEdit({...o});setAmount(o.amount_cents===null?"":String(o.amount_cents/100));}
-  return <><DirectoryProspects onAdded={reload}/><Card title="Funil de oportunidades">
+  return <><Card title="Programa Fundadores">{founders.loading?<p>Carregando vagas…</p>:founders.error||!founders.data?<p>Resumo indisponível. <button onClick={founders.reload}>Tentar novamente</button></p>:<><div className="ga-stats ga-stats-three"><Stat label="Vagas reservadas" value={founders.data.reserved}/><Stat label="Vagas disponíveis" value={founders.data.available}/><Stat label="Anunciantes ativos" value={founders.data.active}/></div><p>R$ 69,90 mensais por 12 meses. Reservas canceladas não liberam vaga automaticamente.</p><button onClick={founders.reload}>Atualizar vagas</button></>}</Card><DirectoryProspects onAdded={reload}/><Card title="Funil de oportunidades">
     {loading ? <p>Carregando oportunidades…</p> : error || !data ? <><p>Funil indisponível. A estrutura do CRM precisa estar homologada no banco.</p><button type="button" onClick={reload}>Tentar novamente</button></> : <>
-      {metrics && <><div className="ga-stats ga-stats-three"><Stat label="Oportunidades abertas" value={metrics.open}/><Stat label="Valor potencial em aberto" value={money(metrics.pipelineCents)}/><Stat label="Fechadas (ganhas)" value={metrics.won}/><Stat label="Conversão entre encerradas" value={metrics.conversion===null?"—":metrics.conversion.toFixed(1)+"%"}/><Stat label="Retornos atrasados" value={metrics.overdue}/><Stat label="Retornos hoje" value={metrics.today}/></div><p className="ga-muted">Indicadores das oportunidades carregadas, até 200. Valor potencial não é receita. Conversão = ganhas / (ganhas + perdidas).</p><h3>Agenda de retornos</h3>{metrics.agenda.length===0?<p>Nenhum retorno agendado.</p>:<div style={{overflowX:"auto"}}><table className="ga-table"><thead><tr><th>Data</th><th>Oportunidade</th><th>Responsável</th><th>Próxima ação</th><th>Situação</th></tr></thead><tbody>{metrics.agenda.map(o=><tr key={o.id}><td>{o.follow_up_on!.split("-").reverse().join("/")}</td><td><button type="button" onClick={()=>openDetails(o)}>{o.name}</button></td><td>{o.owner_name||"—"}</td><td>{o.next_action||"—"}</td><td>{o.follow_up_on!<today?"Atrasado":o.follow_up_on===today?"Hoje":"Agendado"}</td></tr>)}</tbody></table></div>}</>}
+      <label>Responsável comercial <select value={ownerFilter} onChange={e=>setOwnerFilter(e.target.value)}><option value="">Todos</option>{Array.from(new Set(data.opportunities.map(o=>o.owner_name).filter((x):x is string=>!!x))).sort().map(x=><option key={x}>{x}</option>)}</select></label>{metrics && <><div className="ga-stats ga-stats-three"><Stat label="Oportunidades abertas" value={metrics.open}/><Stat label="Valor potencial em aberto" value={money(metrics.pipelineCents)}/><Stat label="Fechadas (ganhas)" value={metrics.won}/><Stat label="Conversão entre encerradas" value={metrics.conversion===null?"—":metrics.conversion.toFixed(1)+"%"}/><Stat label="Retornos atrasados" value={metrics.overdue}/><Stat label="Retornos hoje" value={metrics.today}/></div><p className="ga-muted">Indicadores da carteira carregada, respeitando o filtro de responsável. Valor potencial não é receita. Conversão = ganhas / (ganhas + perdidas).</p><h3>Agenda de retornos</h3>{metrics.agenda.length===0?<p>Nenhum retorno agendado.</p>:<div style={{overflowX:"auto"}}><table className="ga-table"><thead><tr><th>Data</th><th>Oportunidade</th><th>Responsável</th><th>Próxima ação</th><th>Situação</th></tr></thead><tbody>{metrics.agenda.map(o=><tr key={o.id}><td>{o.follow_up_on!.split("-").reverse().join("/")}</td><td><button type="button" onClick={()=>openDetails(o)}>{o.name}</button></td><td>{o.owner_name||"—"}</td><td>{o.next_action||"—"}</td><td>{o.follow_up_on!<today?"Atrasado":o.follow_up_on===today?"Hoje":"Agendado"}</td></tr>)}</tbody></table></div>}</>}
       <form onSubmit={async e=>{e.preventDefault();if(await mutate(()=>getSupabase().from("crm_opportunities").insert({name:name.trim(),contact:contact.trim()||null}))){setName("");setContact("");}}}>
         <label>Nome da oportunidade <input required maxLength={160} value={name} onChange={e=>setName(e.target.value)} /></label>
         <label>Contato <input maxLength={200} value={contact} onChange={e=>setContact(e.target.value)} /></label>
         <button className="ga-button is-primary" disabled={busy||!name.trim()}>Adicionar oportunidade</button>
       </form>
       <div className="ga-crm-board" tabIndex={0} aria-label="Etapas do funil comercial">
-        {stages.map(([stage,label])=><section className="ga-crm-lane" key={stage} aria-label={label}><h3>{label} <span>{data.opportunities.filter(o=>o.stage===stage).length}</span></h3>{!data.opportunities.some(o=>o.stage===stage)&&<p className="ga-crm-empty">Nenhuma oportunidade</p>}{data.opportunities.filter(o=>o.stage===stage).map(o=><article key={o.id} className="ga-crm-card">
+        {stages.map(([stage,label])=><section className="ga-crm-lane" key={stage} aria-label={label}><h3>{label} <span>{visible.filter(o=>o.stage===stage).length}</span></h3>{!visible.some(o=>o.stage===stage)&&<p className="ga-crm-empty">Nenhuma oportunidade</p>}{visible.filter(o=>o.stage===stage).map(o=><article key={o.id} className="ga-crm-card">
           <strong>{o.name}</strong><p>{o.contact}</p><p>{o.owner_name || "Sem responsável"} · {o.plan_name || "Sem plano"}</p><p>{o.amount_cents===null?"Sem valor":(o.amount_cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}</p>{o.follow_up_on && <p>Retorno: {o.follow_up_on.split("-").reverse().join("/")}</p>}
           <label>Etapa <select disabled={busy} value={o.stage} onChange={e=>{const value=e.target.value;void mutate(()=>getSupabase().from("crm_opportunities").update({stage:value}).eq("id",o.id).select("id").single());}}>{stages.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
           <button type="button" onClick={()=>openDetails(o)}>Detalhes e histórico</button>
@@ -74,7 +95,7 @@ export function CommercialPipeline() {
           <button className="ga-button" disabled={busy||!note.trim()}>Registrar contato</button>
         </form>
       </section>}
-      <p>Exibindo até 200 oportunidades. Histórico paginado por oportunidade. Fechar uma oportunidade não cria contrato nem receita.</p>
+      <p>Exibindo oportunidades da carteira. Histórico paginado por oportunidade. Fechar uma oportunidade não cria contrato nem receita.</p>
     </>}
     {message && <p role="alert">{message}</p>}
   </Card></>;
