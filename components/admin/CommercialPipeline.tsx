@@ -1,4 +1,5 @@
 "use client";
+import { DirectoryProspects } from "./DirectoryProspects";
 import { CommercialProposal } from "./CommercialProposal";
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
@@ -43,7 +44,7 @@ export function CommercialPipeline() {
   const metrics=data?crmMetrics(data.opportunities,today):null;
   const money=(cents:number)=>(cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
   function openDetails(o:Opportunity){setSelected(o.id);setHistoryPage(0);setNote("");setEdit({...o});setAmount(o.amount_cents===null?"":String(o.amount_cents/100));}
-  return <Card title="Funil de oportunidades">
+  return <><DirectoryProspects onAdded={reload}/><Card title="Funil de oportunidades">
     {loading ? <p>Carregando oportunidades…</p> : error || !data ? <><p>Funil indisponível. A estrutura do CRM precisa estar homologada no banco.</p><button type="button" onClick={reload}>Tentar novamente</button></> : <>
       {metrics && <><div className="ga-stats ga-stats-three"><Stat label="Oportunidades abertas" value={metrics.open}/><Stat label="Valor potencial em aberto" value={money(metrics.pipelineCents)}/><Stat label="Fechadas (ganhas)" value={metrics.won}/><Stat label="Conversão entre encerradas" value={metrics.conversion===null?"—":metrics.conversion.toFixed(1)+"%"}/><Stat label="Retornos atrasados" value={metrics.overdue}/><Stat label="Retornos hoje" value={metrics.today}/></div><p className="ga-muted">Indicadores das oportunidades carregadas, até 200. Valor potencial não é receita. Conversão = ganhas / (ganhas + perdidas).</p><h3>Agenda de retornos</h3>{metrics.agenda.length===0?<p>Nenhum retorno agendado.</p>:<div style={{overflowX:"auto"}}><table className="ga-table"><thead><tr><th>Data</th><th>Oportunidade</th><th>Responsável</th><th>Próxima ação</th><th>Situação</th></tr></thead><tbody>{metrics.agenda.map(o=><tr key={o.id}><td>{o.follow_up_on!.split("-").reverse().join("/")}</td><td><button type="button" onClick={()=>openDetails(o)}>{o.name}</button></td><td>{o.owner_name||"—"}</td><td>{o.next_action||"—"}</td><td>{o.follow_up_on!<today?"Atrasado":o.follow_up_on===today?"Hoje":"Agendado"}</td></tr>)}</tbody></table></div>}</>}
       <form onSubmit={async e=>{e.preventDefault();if(await mutate(()=>getSupabase().from("crm_opportunities").insert({name:name.trim(),contact:contact.trim()||null}))){setName("");setContact("");}}}>
@@ -76,5 +77,5 @@ export function CommercialPipeline() {
       <p>Exibindo até 200 oportunidades. Histórico paginado por oportunidade. Fechar uma oportunidade não cria contrato nem receita.</p>
     </>}
     {message && <p role="alert">{message}</p>}
-  </Card>;
+  </Card></>;
 }
