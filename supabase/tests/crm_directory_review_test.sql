@@ -4,6 +4,9 @@ do $$
 declare
   account uuid := gen_random_uuid();
   editor uuid := gen_random_uuid();
+  finance uuid := gen_random_uuid();
+  unassigned uuid := gen_random_uuid();
+  duplicate_id uuid := gen_random_uuid();
   city uuid;
   directory_id uuid := gen_random_uuid();
   public_service uuid := gen_random_uuid();
@@ -23,10 +26,10 @@ declare
   today date := (statement_timestamp() at time zone 'America/Sao_Paulo')::date;
 begin
   select id into strict city from public.cities where slug = 'piumhi';
-  insert into auth.users(id, email) values (account, 'crm-review@example.test'), (editor, 'crm-editor-review@example.test');
-  insert into public.user_profiles(user_id, full_name) values (account, 'Comercial QA'), (editor, 'Editor QA')
+  insert into auth.users(id, email) values (account, 'crm-review@example.test'), (editor, 'crm-editor-review@example.test'), (finance, 'crm-finance-review@example.test'), (unassigned, 'crm-unassigned-review@example.test');
+  insert into public.user_profiles(user_id, full_name) values (account, 'Comercial QA'), (editor, 'Editor QA'), (finance, 'Financeiro QA'), (unassigned, 'Sem papel QA')
     on conflict (user_id) do nothing;
-  insert into public.user_roles(user_id, role_key) values (account, 'commercial'), (editor, 'editor');
+  insert into public.user_roles(user_id, role_key) values (account, 'commercial'), (editor, 'editor'), (finance, 'finance');
   insert into public.organizations(id, city_id, slug, name, category, category_key, subcategories, published, editorial_status)
     values (directory_id, city, 'crm-review-qa-clinica', 'Clínica CRM QA', 'Clínica', 'clinicas', '{}', true, 'published'),
       (public_service, city, 'crm-review-qa-sus', 'Clínica SUS QA', 'Clínica', 'clinicas', array['ReDe PúBlIcA · SUS'], true, 'published');
@@ -68,6 +71,30 @@ begin
   assert public.commercial_create_payment(payment_id, payment_data) = payment_id;
   assert public.commercial_create_payment(payment_id, payment_data) = payment_id;
   assert (select count(*) from public.commercial_payments where contract_id = contract) = 1;
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',finance,'role','authenticated','aal','aal2')::text,true);
+  insert into public.commercial_payments(id,contract_id,due_date,amount,status,paid_at,method,duplicate_justification)
+    values (duplicate_id,contract,today,10,'paid',today,'pix','Segundo lançamento legítimo fictício');
+  set local role authenticated;
+  assert (select count(*) from public.finance_payment_duplicate_reviews r where r.payment_id=duplicate_id)=1;
+  begin
+    perform duplicate_justification from public.commercial_payments where id=duplicate_id;
+    raise exception 'Leitura direta da justificativa liberada';
+  exception when insufficient_privilege then null;
+  end;
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',unassigned,'role','authenticated','aal','aal2')::text,true);
+  assert not exists (select 1 from public.finance_payment_duplicate_reviews r where r.payment_id=duplicate_id);
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',account,'role','authenticated','aal','aal2')::text,true);
+  assert not exists (select 1 from public.finance_payment_duplicate_reviews r where r.payment_id=duplicate_id);
+  reset role;
+  set local role anon;
+  begin
+    perform 1 from public.finance_payment_duplicate_reviews r where r.payment_id=duplicate_id;
+    raise exception 'Leitura anônima da justificativa liberada';
+  exception when insufficient_privilege then null;
+  end;
+  reset role;
+  perform set_config('request.jwt.claims',jsonb_build_object('sub',account,'role','authenticated','aal','aal2')::text,true);
+
   update public.commercial_contracts set status = 'active', ends_on = today where id = contract;
 
   perform set_config('TimeZone', case when (statement_timestamp() at time zone 'Pacific/Kiritimati')::date <> today

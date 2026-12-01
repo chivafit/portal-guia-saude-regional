@@ -80,6 +80,8 @@ begin
   select id into org_a from public.organizations where slug = 'drogaria-americana-piumhi';
   select id into org_b from public.organizations where slug = 'santa-casa-piumhi';
   select id into art from public.articles where slug = 'prevencao-na-rotina';
+  -- Estas verificações de leitura privada devem independer do catálogo da instância.
+  update public.professionals set editorial_status = 'draft', published = false where id in (prof_a, prof_b);
   -- Escopo por cidade: admin limitado à cidade de prof_a; prof_b passa a uma cidade de teste.
   select city_id into city_a from public.professionals where id = prof_a;
   insert into public.cities (slug, name, state) values ('qa-cidade-teste', 'QA Cidade', 'MG') returning id into city_qa;
@@ -92,7 +94,7 @@ begin
   insert into public.advertiser_memberships (user_id, advertiser_id, status) values (av, adv_a, 'active'), (av2, adv_b, 'active');
 
   -- ---------------- visitante / API sem autorização ----------------
-  perform pg_temp.chk('anon: profissionais não publicados invisíveis', null, 'select 1 from public.professionals', '0');
+  perform pg_temp.chk('anon: profissionais não publicados invisíveis', null, format('select 1 from public.professionals where id in (%L, %L)', prof_a, prof_b), '0');
   perform pg_temp.chk('anon: papéis bloqueados', null, 'select 1 from public.user_roles', 'erro');
   perform pg_temp.chk('anon: auditoria bloqueada', null, 'select 1 from public.audit_logs', 'erro');
   perform pg_temp.chk('anon: my_access bloqueado', null, 'select public.my_access()', 'erro');
@@ -101,9 +103,10 @@ begin
   perform pg_temp.chk('anon: solicitação LGPD bloqueada', null, 'insert into public.privacy_requests (request_type) values (''access'')', 'erro');
 
   -- ---------------- superadministrador e administrador ----------------
-  perform pg_temp.chk('superadmin: 20 permissões', pg_temp.cl(sa), 'select jsonb_array_elements(public.my_access() -> ''permissions'')', '20');
+  perform pg_temp.chk('superadmin: permissões base e finance.manage da Etapa 12', pg_temp.cl(sa), 'select jsonb_array_elements(public.my_access() -> ''permissions'')', '21');
+  perform pg_temp.chk('superadmin: finance.manage explícita', pg_temp.cl(sa), 'select 1 where (public.my_access() -> ''permissions'') ? ''finance.manage''', '1');
   perform pg_temp.chk('superadmin: lê auditoria', pg_temp.cl(sa), 'select 1 from public.audit_logs limit 1', '1');
-  perform pg_temp.chk('admin: lê cadastros não publicados', pg_temp.cl(ad), 'select 1 from public.professionals', '150');
+  perform pg_temp.chk('admin: lê cadastros não publicados', pg_temp.cl(ad), format('select 1 from public.professionals where id in (%L, %L)', prof_a, prof_b), '2');
   perform pg_temp.chk('admin: edita profissional', pg_temp.cl(ad), format('update public.professionals set bio = ''x'' where id = %L', prof_a), 'ok:1');
   perform pg_temp.chk('admin: publica matéria', pg_temp.cl(ad), format('update public.articles set published = true where id = %L', art), 'ok:1');
   perform pg_temp.chk('admin: não lê auditoria', pg_temp.cl(ad), 'select 1 from public.audit_logs', '0');
@@ -118,7 +121,7 @@ begin
   perform pg_temp.chk('editor: sem upload de fotos de profissionais', pg_temp.cl(ed), 'insert into storage.objects (bucket_id, name) values (''professional-photos'', ''qa/a.webp'')', 'erro');
 
   -- ---------------- comercial ----------------
-  perform pg_temp.chk('comercial: vê anunciantes', pg_temp.cl(co), 'select 1 from public.advertisers', '2');
+  perform pg_temp.chk('comercial: vê anunciantes', pg_temp.cl(co), format('select 1 from public.advertisers where id in (%L, %L)', adv_a, adv_b), '2');
   perform pg_temp.chk('comercial: altera destaque comercial', pg_temp.cl(co), 'select public.commercial_set_highlight(''organization'', ''drogaria-americana-piumhi'', true, true)', '1');
   update public.organizations set featured = true, featured_kind = 'editorial' where id = org_b;  -- desfeito no fim
   perform pg_temp.chk('comercial: não remove destaque editorial', pg_temp.cl(co),
@@ -223,8 +226,8 @@ begin
 
   -- ---------------- MFA obrigatório para a equipe ----------------
   update public.security_settings set require_mfa_for_staff = true;
-  perform pg_temp.chk('MFA exigido: superadmin em aal1 sem leitura privada', pg_temp.cl(sa), 'select 1 from public.professionals', '0');
-  perform pg_temp.chk('MFA exigido: superadmin em aal2 com leitura', pg_temp.cl(sa, 'aal2'), 'select 1 from public.professionals', '150');
+  perform pg_temp.chk('MFA exigido: superadmin em aal1 sem leitura privada', pg_temp.cl(sa), format('select 1 from public.professionals where id in (%L, %L)', prof_a, prof_b), '0');
+  perform pg_temp.chk('MFA exigido: superadmin em aal2 com leitura', pg_temp.cl(sa, 'aal2'), format('select 1 from public.professionals where id in (%L, %L)', prof_a, prof_b), '2');
   perform pg_temp.chk('MFA exigido: profissional (não equipe) segue com acesso', pg_temp.cl(pr), format('select 1 from public.professionals where id = %L', prof_a), '1');
 
   -- ---------------- resultado ----------------

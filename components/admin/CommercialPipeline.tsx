@@ -8,20 +8,22 @@ import { Card, Stat, Pagination, useQuery } from "./ui";
 
 const stages = [["prospecting","Prospecção"],["contacted","Contato realizado"],["proposal","Proposta enviada"],["negotiation","Negociação"],["won","Fechado"],["lost","Perdido"]] as const;
 import { APPROVED_CATALOG } from '@/lib/admin/approved-commercial-catalog';
+import { readCrmPortfolio } from "@/lib/admin/crm-pagination";
 type Opportunity = { id:string; name:string; contact:string|null; stage:string; plan_name:string|null; amount_cents:number|null; next_action:string|null; follow_up_on:string|null; owner_name:string|null; advertiser_id:string|null; contract_id:string|null };
 type Contact = {id:string; opportunity_id:string; note:string; created_at:string};
 async function load() {
   const db=getSupabase();
-  const opportunities:Opportunity[]=[];
   const advertisers:{id:string;name:string}[]=[];
   const contracts:{id:string;advertiser_id:string}[]=[];
   const size=200;
-  for(let offset=0;;offset+=size){
-    const r=await db.from("crm_opportunities").select("id,name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id").order("created_at",{ascending:false}).order("id").range(offset,offset+size-1);
-    if(r.error)throw r.error;
-    opportunities.push(...r.data as Opportunity[]);
-    if(r.data.length<size)break;
-  }
+  const portfolio = await readCrmPortfolio<Opportunity & { created_at: string }>((after, limit) => {
+    const query = db.from("crm_opportunities")
+      .select("id,name,contact,stage,plan_name,amount_cents,next_action,follow_up_on,owner_name,advertiser_id,contract_id,created_at")
+      .order("id").limit(limit);
+    return after === null ? query : query.gt("id", after);
+  });
+  const opportunities = portfolio.sort((a, b) =>
+    Date.parse(b.created_at) - Date.parse(a.created_at) || a.id.localeCompare(b.id));
   for(let offset=0;;offset+=size){
     const r=await db.from("advertisers").select("id,name").order("name").order("id").range(offset,offset+size-1);
     if(r.error)throw r.error;

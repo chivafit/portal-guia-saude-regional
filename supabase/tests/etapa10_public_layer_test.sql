@@ -131,7 +131,11 @@ begin
 
   -- Estrutura: sem bypass de RLS
   perform pg_temp.chk('todas as views públicas são security_invoker', null,
-    'select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = ''public'' and c.relkind = ''v'' and not (''security_invoker=true'' = any (coalesce(c.reloptions, ''{}'')))', '0');
+    'select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = ''public'' and c.relkind = ''v'' and c.relname <> ''finance_payment_duplicate_reviews'' and not (''security_invoker=true'' = any (coalesce(c.reloptions, ''{}'')))', '0');
+  -- Esta view financeira lê colunas com SELECT direto revogado. O isolamento
+  -- dela usa security_barrier, grants e o predicado finance.manage.
+  perform pg_temp.chk('view financeira: sem leitura anônima e com barreira', null,
+    'select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = ''public'' and c.relname = ''finance_payment_duplicate_reviews'' and (has_table_privilege(''anon'',c.oid,''select'') or not (''security_barrier=true'' = any(coalesce(c.reloptions,''{}''))))', '0');
   perform pg_temp.chk('nenhuma função SECURITY DEFINER executável por anon no schema public', null,
     'select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = ''public'' and p.prosecdef and has_function_privilege(''anon'', p.oid, ''execute'')', '0');
   perform pg_temp.chk('anon sem SELECT de tabela inteira em conteúdo', null,
