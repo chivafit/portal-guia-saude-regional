@@ -1,5 +1,19 @@
 # Ativação das etapas 14 e 15 em produção — requisitos para o Codex
 
+> **Atualização de 01/12/2026.**
+> - A Iara aprovou o **texto da Política de Privacidade**. A página `/privacidade/` atualizada está no PR da entrega final e é publicada junto com o site no pacote C.
+> - Os pacotes A, B e C continuam dependendo da **autorização de publicação da Iara**, que vale para todos de uma vez.
+> - O roteiro de aceite da equipe está em `docs/operacao/roteiro-aceite-operacional.md`. As etapas **C3** e **G5** pedem uma publicação do site durante o aceite.
+> - O kit das lojas está em `docs/lojas.md`, `docs/lojas-contas.md` e `docs/ios-mac.md`. Quando a Iara enviar `ANDROID_CERT_SHA256` e `APPLE_TEAM_ID`, cadastre os dois na Vercel (Production) e publique, também com autorização dela.
+
+## Ordem sugerida, depois da autorização
+
+1. Pacote A (migrations 14 e 15) → conferências.
+2. Pacote B (Edge Function `collect`) → teste com `curl`.
+3. Pacote C: publicar a `main` com a política nova e `NEXT_PUBLIC_ANALYTICS_URL`.
+4. Durante o aceite operacional: publicações sob demanda (C3 e G5).
+5. Valores das lojas: cadastrar `ANDROID_CERT_SHA256` e `APPLE_TEAM_ID` na Vercel e publicar.
+
 Este documento é a entrega ao Codex, que cuida da infraestrutura e da publicação. Ele lista o que precisa ser feito para ativar as etapas 14 e 15. Nada aqui foi aplicado em produção.
 
 Cada passo depende de autorização da Iara, e os passos estão agrupados para pedir uma autorização só. Os detalhes estão em `14-entrega.md`, `13-entrega.md` e na seção "Etapa 15" de `../mobile-apps.md`.
@@ -37,7 +51,7 @@ curl -i -X POST -H "Origin: https://www.guiasaude.app.br" -H "content-type: text
 ## Pacote de autorização C — ligar a medição no site (depois de A e B e do texto jurídico)
 
 1. Vercel, Production: `NEXT_PUBLIC_ANALYTICS_URL=https://mzhoocsabzcfrcyuhjoa.supabase.co/functions/v1/collect`.
-2. Publicar a política de privacidade com o texto aprovado (`14-entrega.md`, seção da Política). O texto também deve mencionar os favoritos sincronizados com a conta (etapa 15).
+2. A política de privacidade aprovada já está no código (`app/privacidade/page.tsx`), com medição de uso, favoritos sincronizados e contas convidadas. Ela vai junto na publicação.
 3. Nova publicação. Depois, em **Indicadores → Uso do portal**, clicar em **Atualizar números** e conferir se as contagens batem com uma navegação de teste.
 4. **Resumo diário:** enquanto `pg_cron` estiver adiado, a Central de Publicação pode chamar `analytics_rollup()` a cada publicação, com chave de serviço. A função é idempotente e recalcula só os últimos 90 dias. Esse ponto é opcional: o botão do painel faz o mesmo.
 
