@@ -12,6 +12,14 @@ declare
   opportunity uuid;
   proposal uuid;
   contract uuid;
+  payment_id uuid := gen_random_uuid();
+  payment_data jsonb;
+  founder_advertiser uuid;
+  founder_plan uuid;
+  founder_promotion uuid;
+  founder_opportunity uuid;
+  founder_proposal uuid;
+  founder_contract uuid;
   today date := (statement_timestamp() at time zone 'America/Sao_Paulo')::date;
 begin
   select id into strict city from public.cities where slug = 'piumhi';
@@ -55,6 +63,11 @@ begin
   contract := public.crm_create_contract_draft(proposal, today, null);
   assert public.crm_create_contract_draft(proposal, today, null) = contract;
   assert exists (select 1 from public.commercial_contracts k where k.id = contract and k.professional_id = professional and k.amount = 10);
+  payment_data := jsonb_build_object('contract_id', contract, 'due_date', today,
+    'amount', 10, 'status', 'paid', 'paid_at', today, 'method', 'pix');
+  assert public.commercial_create_payment(payment_id, payment_data) = payment_id;
+  assert public.commercial_create_payment(payment_id, payment_data) = payment_id;
+  assert (select count(*) from public.commercial_payments where contract_id = contract) = 1;
   update public.commercial_contracts set status = 'active', ends_on = today where id = contract;
 
   perform set_config('TimeZone', case when (statement_timestamp() at time zone 'Pacific/Kiritimati')::date <> today
@@ -68,6 +81,25 @@ begin
     raise exception 'Cliente vigente recebido como prospect';
   exception when check_violation then null;
   end;
-  raise notice 'CRM diretório: permissões, reconciliação auditada, pontuação, contrato idempotente e fuso confirmados';
+  -- The capacity exercise may already have populated slots in this disposable database.
+  select coalesce((select f.advertiser_id from authz.founder_places f
+    where not exists (select 1 from public.advertisers a where a.id = f.advertiser_id) limit 1), gen_random_uuid())
+    into founder_advertiser;
+  insert into public.advertisers(id, name) values (founder_advertiser, 'Anunciante Fundadores QA');
+  insert into public.commercial_plans(name, status) values ('Destaque', 'active') on conflict (name) do update set status = 'active';
+  select id into strict founder_plan from public.commercial_plans where name = 'Destaque' and active;
+  insert into public.commercial_promotions(name, kind, plan_id, status)
+    values ('Fundadores QA', 'founder', founder_plan, 'active') returning id into founder_promotion;
+  insert into public.crm_opportunities(name, advertiser_id, directory_organization_id)
+    values ('Clínica CRM QA', founder_advertiser, directory_id) returning id into founder_opportunity;
+  insert into public.crm_proposals(opportunity_id, customer, plan, amount_cents, billing, validity, benefits)
+    values (founder_opportunity, 'Anunciante Fundadores QA', 'Fundadores', 6990, 'Mensal', today, 'Benefício fictício')
+    returning id into founder_proposal;
+  insert into public.crm_acceptances(proposal_id, accepted_by_name, evidence) values (founder_proposal, 'QA', 'Aceite fictício');
+  founder_contract := public.crm_create_contract_draft(founder_proposal, today, founder_promotion);
+  assert exists (select 1 from public.commercial_contracts k where k.id = founder_contract
+    and k.organization_id = directory_id and k.plan_id = founder_plan and k.promotion_id = founder_promotion
+    and k.amount = 69.90 and k.billing_cycle = 'monthly' and k.ends_on = (today + interval '12 months')::date - 1);
+  raise notice 'CRM diretório: permissões, reconciliação, pontuação, contrato, pagamento, Fundadores e fuso confirmados';
 end $$;
 rollback;
