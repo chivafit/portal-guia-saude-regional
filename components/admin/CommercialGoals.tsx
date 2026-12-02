@@ -7,7 +7,7 @@ import { Card, Stat, useQuery } from "./ui";
 
 type Goal = { id: string; period_start: string; scope: "collective" | "individual"; responsible_name: string | null; indicator: string; target_cents: number };
 type FinanceSummary = { mrr?: number; arr?: number; received_this_month?: number; overdue_total?: number };
-type GoalChange = { id: number; goal_id: string; action: string; changed_at: string; changed_by: string | null; old_target_cents: number | null; new_target_cents: number; old_indicator: string | null; new_indicator: string };
+type GoalChange = { id: number; goal_id: string; action: string; changed_at: string; changed_by: string | null; old_period_start: string | null; new_period_start: string; old_scope: string | null; new_scope: string; old_responsible_name: string | null; new_responsible_name: string | null; old_target_cents: number | null; new_target_cents: number; old_indicator: string | null; new_indicator: string };
 const monthName = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
 const saoPauloMonth = () => {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).formatToParts(new Date());
@@ -38,7 +38,7 @@ export function CommercialGoals() {
   });
   const visibleIds = visible.map((goal) => goal.id);
   const history = useQuery(selectedPeriod && visibleIds.length ? "commercial-goal-history:" + selectedPeriod + ":" + visibleIds.join(",") : null, async () => {
-    const result = await getSupabase().from("crm_commercial_goal_history").select("id,goal_id,action,changed_at,changed_by,responsible_name,old_target_cents,new_target_cents,old_indicator,new_indicator").in("goal_id", visibleIds).order("changed_at", { ascending: false }).limit(50);
+    const result = await getSupabase().from("crm_commercial_goal_history").select("id,goal_id,action,changed_at,changed_by,old_period_start,new_period_start,old_scope,new_scope,old_responsible_name,new_responsible_name,old_target_cents,new_target_cents,old_indicator,new_indicator").in("goal_id", visibleIds).order("changed_at", { ascending: false }).limit(50);
     if (result.error) throw result.error;
     return result.data as GoalChange[];
   });
@@ -86,7 +86,7 @@ export function CommercialGoals() {
       </form>
       {message && <p role="status">{message}</p>}
       <h3>Histórico de alterações do período</h3>
-      {history.loading ? <p role="status">Carregando histórico…</p> : history.error ? <p role="alert">Não foi possível carregar o histórico.</p> : (history.data?.length ?? 0) === 0 ? <p>Sem alterações neste período.</p> : <ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.changed_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} · {item.action === "insert" ? "Criada" : "Alterada"} por {item.changed_by ?? "sistema"} · {item.old_indicator ?? "—"} → {item.new_indicator} · {formatCents(item.old_target_cents)} → {formatCents(item.new_target_cents)}</li>)}</ul>}
+      {history.loading ? <p role="status">Carregando histórico…</p> : history.error ? <p role="alert">Não foi possível carregar o histórico.</p> : (history.data?.length ?? 0) === 0 ? <p>Sem alterações neste período.</p> : <ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.changed_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} · {item.action === "insert" ? "Criada" : "Alterada"} por {item.changed_by ?? "sistema"} · {item.old_indicator ?? "—"} → {item.new_indicator} · {item.old_responsible_name ?? "Equipe"} → {item.new_responsible_name ?? "Equipe"} · {formatCents(item.old_target_cents)} → {formatCents(item.new_target_cents)}</li>)}</ul>}
     </>}
   </Card>;
 }
