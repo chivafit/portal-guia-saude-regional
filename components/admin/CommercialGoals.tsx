@@ -2,6 +2,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { getSupabase } from "@/lib/supabase/client";
 import { formatCents } from "@/lib/admin/format";
+import { calculateGoalProgress } from "@/lib/admin/commercial-goals";
 import { Card, Stat, useQuery } from "./ui";
 
 type Goal = { id: string; period_start: string; scope: "collective" | "individual"; responsible_name: string | null; indicator: string; target_cents: number };
@@ -56,8 +57,9 @@ export function CommercialGoals() {
       {visible.map((goal) => {
         const raw = selectedPeriod !== currentMonth || actuals.error ? null : goal.indicator === "mrr" ? actuals.data?.mrr : goal.indicator === "arr" ? actuals.data?.arr : goal.indicator === "received" ? actuals.data?.received_this_month : goal.indicator === "delinquency" ? actuals.data?.overdue_total : null;
         const realized = typeof raw === "number" && Number.isFinite(raw) ? Math.round(raw * 100) : null;
-        const attainment = realized === null ? null : goal.target_cents === 0 ? (realized === 0 ? 100 : null) : (realized / goal.target_cents) * 100;
-        const remaining = realized === null ? null : Math.max(0, goal.target_cents - realized);
+        const progress = calculateGoalProgress(goal.target_cents, realized);
+        const attainment = progress?.attainmentPercent ?? null;
+        const remaining = progress?.remainingCents ?? null;
         return <section key={goal.id} aria-label={`${goal.scope === "collective" ? "Meta coletiva" : `Meta de ${goal.responsible_name}`} ${goal.indicator.toUpperCase()}`}>
           <div className="ga-stats ga-stats-three"><Stat label={`Meta ${goal.scope === "collective" ? "coletiva" : goal.responsible_name} · ${goal.indicator.toUpperCase()}`} value={formatCents(goal.target_cents)} /><Stat label="Realizado no período" value={actuals.loading && selectedPeriod === currentMonth ? "Carregando…" : formatCents(realized)} /><Stat label="Atingimento" value={attainment === null ? "—" : `${attainment.toFixed(1)}%`} /></div>
           <p>Restante para a meta: {formatCents(remaining)}.</p>
