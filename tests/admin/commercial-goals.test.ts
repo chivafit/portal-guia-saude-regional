@@ -12,10 +12,9 @@ test("formats cent values in BRL, including negative and null values", () => {
 });
 
 test("parses goal targets as strict decimal currency in integer cents", () => {
-  assert.equal(parseGoalTargetCents("3596,50"), 359650);
   assert.equal(parseGoalTargetCents("3596.50"), 359650);
   assert.equal(parseGoalTargetCents("0"), 0);
-  for (const invalid of ["", "-1", "1.001", "1,001", "1e3", "R$ 10", "90071992547409.92"]) {
+  for (const invalid of ["", "-1", "1.001", "3596,50", "1,001", "1e3", "R$ 10", "90071992547409.92"]) {
     assert.equal(parseGoalTargetCents(invalid), null, invalid);
   }
 });
