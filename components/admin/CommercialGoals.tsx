@@ -5,6 +5,7 @@ import { formatCents } from "@/lib/admin/format";
 import { Card, Stat, useQuery } from "./ui";
 
 type Goal = { id: string; period_start: string; scope: "collective" | "individual"; responsible_name: string | null; indicator: string; target_cents: number };
+type FinanceSummary = { mrr?: number; arr?: number; received_this_month?: number; overdue_total?: number };
 type GoalChange = { id: number; action: string; changed_at: string; responsible_name: string | null; old_target_cents: number | null; new_target_cents: number };
 const monthName = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -23,6 +24,13 @@ export function CommercialGoals() {
   const periods = useMemo(() => Array.from(new Set((goals.data ?? []).map((goal) => goal.period_start))), [goals.data]);
   const selectedPeriod = period || periods[0] || "";
   const visible = (goals.data ?? []).filter((goal) => goal.period_start === selectedPeriod);
+  const now = new Date();
+  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+  const actuals = useQuery(selectedPeriod === currentMonth ? `commercial-goal-actuals:${currentMonth}` : null, async () => {
+    const result = await getSupabase().rpc("admin_finance_summary");
+    if (result.error) throw result.error;
+    return result.data as FinanceSummary;
+  });
   const history = useQuery(selectedPeriod ? `commercial-goal-history:${selectedPeriod}` : null, async () => {
     const result = await getSupabase().from("crm_commercial_goal_history").select("id,action,changed_at,responsible_name,old_target_cents,new_target_cents,goal:crm_commercial_goals!inner(period_start)").eq("goal.period_start", selectedPeriod).order("changed_at", { ascending: false }).limit(50);
     if (result.error) throw result.error;
@@ -45,9 +53,18 @@ export function CommercialGoals() {
   return <Card title="Metas comerciais · planejamento persistido">
     {goals.loading ? <p role="status">Carregando metas…</p> : goals.error ? <p role="alert">Metas indisponíveis. Verifique a migration e sua permissão comercial.</p> : <>
       <label>Período cadastrado <select aria-label="Período das metas" value={selectedPeriod} onChange={(event) => setPeriod(event.target.value)}><option value="">Selecione</option>{periods.map((value) => <option key={value} value={value}>{monthName.format(new Date(`${value}T00:00:00Z`))}</option>)}</select></label>
-      <div className="ga-stats ga-stats-three">{visible.filter((goal) => goal.scope === "collective" && goal.indicator === "mrr").map((goal) => <Stat key={goal.id} label="Meta coletiva de MRR" value={formatCents(goal.target_cents)} />)}</div>
+      {visible.map((goal) => {
+        const raw = selectedPeriod !== currentMonth || actuals.error ? null : goal.indicator === "mrr" ? actuals.data?.mrr : goal.indicator === "arr" ? actuals.data?.arr : goal.indicator === "received" ? actuals.data?.received_this_month : goal.indicator === "delinquency" ? actuals.data?.overdue_total : null;
+        const realized = typeof raw === "number" && Number.isFinite(raw) ? Math.round(raw * 100) : null;
+        const attainment = realized === null ? null : goal.target_cents === 0 ? (realized === 0 ? 100 : null) : (realized / goal.target_cents) * 100;
+        const remaining = realized === null ? null : Math.max(0, goal.target_cents - realized);
+        return <section key={goal.id} aria-label={`${goal.scope === "collective" ? "Meta coletiva" : `Meta de ${goal.responsible_name}`} ${goal.indicator.toUpperCase()}`}>
+          <div className="ga-stats ga-stats-three"><Stat label={`Meta ${goal.scope === "collective" ? "coletiva" : goal.responsible_name} · ${goal.indicator.toUpperCase()}`} value={formatCents(goal.target_cents)} /><Stat label="Realizado no período" value={actuals.loading && selectedPeriod === currentMonth ? "Carregando…" : formatCents(realized)} /><Stat label="Atingimento" value={attainment === null ? "—" : `${attainment.toFixed(1)}%`} /></div>
+          <p>Restante para a meta: {formatCents(remaining)}.</p>
+        </section>;
+      })}
       {visible.length === 0 ? <p>Nenhuma meta cadastrada para este período.</p> : <div style={{ overflowX: "auto" }}><table className="ga-table"><thead><tr><th>Escopo</th><th>Indicador</th><th>Responsável</th><th>Meta</th><th>Ação</th></tr></thead><tbody>{visible.map((goal) => <tr key={goal.id}><td>{goal.scope === "collective" ? "Coletiva" : "Individual"}</td><td>{goal.indicator.toUpperCase()}</td><td>{goal.responsible_name ?? "Equipe"}</td><td>{formatCents(goal.target_cents)}</td><td><button type="button" onClick={() => editGoal(goal)}>Editar</button></td></tr>)}</tbody></table></div>}
-      <p className="ga-muted">O realizado, ARR, recebimentos, inadimplência, cancelamentos, estornos e renovações ficam indisponíveis até validar uma apuração financeira por competência. Valor potencial do funil não é receita.</p>
+      <p className="ga-muted">MRR e ARR são fotografias dos contratos ativos no momento da consulta. Recebido soma pagamentos pagos por data de baixa no mês atual. Inadimplência soma parcelas pendentes vencidas. Meses históricos e renovação por competência permanecem indisponíveis. O valor potencial do funil não é receita.</p>
       <form onSubmit={save}>
         <h3>Cadastrar ou editar meta</h3>
         <label>Mês <input type="month" required value={period} onChange={(event) => setPeriod(event.target.value)} /></label>
