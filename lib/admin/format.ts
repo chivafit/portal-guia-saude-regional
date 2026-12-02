@@ -139,3 +139,8 @@ const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" 
 export function formatMoney(value: number | null | undefined): string {
   return value === null || value === undefined || Number.isNaN(value) ? "—" : BRL.format(value);
 }
+
+/** Formats integer cents with the shared Brazilian currency formatter. */
+export function formatCents(value: number | null | undefined): string {
+  return value === null || value === undefined || !Number.isSafeInteger(value) ? "—" : formatMoney(value / 100);
+}
