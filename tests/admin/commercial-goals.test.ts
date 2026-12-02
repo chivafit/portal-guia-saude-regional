@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateGoalProgress } from "@/lib/admin/commercial-goals";
+import { calculateGoalProgress, parseGoalTargetCents } from "@/lib/admin/commercial-goals";
 import { formatCents } from "@/lib/admin/format";
 
 test("formats cent values in BRL, including negative and null values", () => {
@@ -9,6 +9,15 @@ test("formats cent values in BRL, including negative and null values", () => {
   assert.equal(formatCents(null), "—");
   assert.equal(formatCents(Number.NaN), "—");
   assert.equal(formatCents(1.5), "—");
+});
+
+test("parses goal targets as strict decimal currency in integer cents", () => {
+  assert.equal(parseGoalTargetCents("3596,50"), 359650);
+  assert.equal(parseGoalTargetCents("3596.50"), 359650);
+  assert.equal(parseGoalTargetCents("0"), 0);
+  for (const invalid of ["", "-1", "1.001", "1,001", "1e3", "R$ 10", "90071992547409.92"]) {
+    assert.equal(parseGoalTargetCents(invalid), null, invalid);
+  }
 });
 
 test("calculates attainment and remaining amount from integer cents", () => {
